@@ -97,7 +97,7 @@ jobs:
           ls -lh android/app/src/main/jniLibs/*/libapkpatch.so
 
       - name: Fetch bundled extensions (hash-verified)
-              run: python3 tools/fetch_bundled_extensions.py
+        run: python3 tools/fetch_bundled_extensions.py
 
       - name: Install dependencies
         run: flutter pub get
