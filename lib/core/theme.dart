@@ -64,7 +64,7 @@ class SoftTokens extends ThemeExtension<SoftTokens> {
     shadowLight: Color(0xFFFFFFFF),
     inset: Color(0xFFDCE2EE),
     textPrimary: Color(0xFF1B2432),
-    textSecondary: Color(0xFF46536A),
+    textSecondary: Color(0xFF2F3D52),
     accent: Color(0xFFFFC21C),
     onAccent: Color(0xFF201600),
     accentInk: Color(0xFF7C4D00),
@@ -202,7 +202,7 @@ SoftTokens _tokens({
   shadowLight: _shift(base, dark ? 0.055 : 0.045),
   inset: _shift(base, dark ? -0.03 : -0.035),
   textPrimary: dark ? const Color(0xFFF2F4F8) : const Color(0xFF1B2432),
-  textSecondary: dark ? const Color(0xFFB9C2D2) : const Color(0xFF3E4C63),
+  textSecondary: dark ? const Color(0xFFB9C2D2) : const Color(0xFF2F3D52),
   accent: accent,
   onAccent: onAccent,
   accentInk: accentInk,
@@ -375,12 +375,43 @@ ThemeData buildTheme({
     extensions: [t],
     scaffoldBackgroundColor: t.base,
     canvasColor: t.base,
-    textTheme: base.textTheme.apply(
-      fontFamily: _font,
-      fontFamilyFallback: _fontFallback,
-      bodyColor: t.textPrimary,
-      displayColor: t.textPrimary,
-    ),
+    textTheme: base.textTheme
+        .apply(
+          fontFamily: _font,
+          fontFamilyFallback: _fontFallback,
+          bodyColor: t.textPrimary,
+          displayColor: t.textPrimary,
+        )
+        .copyWith(
+          titleMedium: base.textTheme.titleMedium?.copyWith(
+            fontFamily: _font,
+            fontFamilyFallback: _fontFallback,
+            color: t.textPrimary,
+            fontWeight: FontWeight.w700,
+          ),
+          titleSmall: base.textTheme.titleSmall?.copyWith(
+            fontFamily: _font,
+            fontFamilyFallback: _fontFallback,
+            color: t.textPrimary,
+            fontWeight: FontWeight.w700,
+          ),
+          bodyMedium: base.textTheme.bodyMedium?.copyWith(
+            fontFamily: _font,
+            fontFamilyFallback: _fontFallback,
+            color: t.textPrimary,
+          ),
+          bodySmall: base.textTheme.bodySmall?.copyWith(
+            fontFamily: _font,
+            fontFamilyFallback: _fontFallback,
+            color: t.textSecondary,
+          ),
+          labelLarge: base.textTheme.labelLarge?.copyWith(
+            fontFamily: _font,
+            fontFamilyFallback: _fontFallback,
+            color: t.textPrimary,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
     splashFactory: NoSplash.splashFactory,
     highlightColor: Colors.transparent,
     hoverColor: Colors.transparent,
@@ -662,10 +693,10 @@ class SoftSurface extends StatelessWidget {
                     ]
                   : [
                       Color.alphaBlend(
-                        Colors.white.withValues(alpha: dark ? 0.10 : 0.38),
+                        Colors.white.withValues(alpha: dark ? 0.10 : 0.16),
                         t.base,
-                      ).withValues(alpha: dark ? 0.66 : 0.58),
-                      t.base.withValues(alpha: dark ? 0.52 : 0.44),
+                      ).withValues(alpha: dark ? 0.66 : 0.82),
+                      t.base.withValues(alpha: dark ? 0.52 : 0.72),
                     ],
             )
           : null,
@@ -942,11 +973,13 @@ class EmptyState extends StatelessWidget {
     required this.icon,
     required this.message,
     this.action,
+    this.detail = '',
   });
 
   final IconData icon;
   final String message;
   final Widget? action;
+  final String detail;
 
   @override
   Widget build(BuildContext context) {
@@ -973,6 +1006,18 @@ class EmptyState extends StatelessWidget {
                 height: 1.55,
               ),
             ),
+            if (detail.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                detail,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: t.textSecondary.withValues(alpha: 0.75),
+                  fontSize: 11,
+                  height: 1.4,
+                ),
+              ),
+            ],
             if (action != null) ...[const SizedBox(height: 18), action!],
           ],
         ),
@@ -987,17 +1032,22 @@ class ErrorState extends StatelessWidget {
     required this.s,
     required this.message,
     required this.onRetry,
+    this.detail = '',
   });
 
   final S s;
   final String message;
   final VoidCallback onRetry;
 
+  /// Raw technical detail, rendered small under the friendly message.
+  final String detail;
+
   @override
   Widget build(BuildContext context) {
     return EmptyState(
       icon: Icons.cloud_off_rounded,
       message: message,
+      detail: detail,
       action: FilledButton.icon(
         onPressed: onRetry,
         icon: const Icon(Icons.refresh_rounded),
@@ -1160,6 +1210,13 @@ class CountBadge extends StatelessWidget {
   }
 }
 
+/// Clearance scrollable content needs above the floating tab bar,
+/// including the system navigation-bar inset (gesture / 3-button).
+/// v1.1.0 clipped tab labels under the system bar on Galaxy S25
+/// (edge-to-edge, fixed 20px margin ignored viewPadding).
+double bottomBarClearance(BuildContext context) =>
+    112 + MediaQuery.viewPaddingOf(context).bottom;
+
 /// Floating Soft UI bottom bar: raised same-color surface, spring-sliding
 /// yellow indicator, selected icon/label in dark on-accent.
 class GlassBottomBar extends StatelessWidget {
@@ -1177,36 +1234,41 @@ class GlassBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.soft;
+    final navInset = MediaQuery.viewPaddingOf(context).bottom;
     if (t.glass) {
       // Package tab bar: premium glass platter + jelly indicator.
-      return GlassTabBar.bottom(
-        tabs: [
-          for (var i = 0; i < items.length; i++)
-            GlassTab(
-              icon: Icon(i == index ? items[i].activeIcon : items[i].icon),
-              label: items[i].label,
-            ),
-        ],
-        selectedIndex: index,
-        onTabSelected: onChanged,
-        horizontalPadding: 16,
-        verticalPadding: 20,
-        barHeight: 68,
-        barBorderRadius: t.radius(30),
-        indicatorColor: t.accent,
-        selectedIconColor: t.onAccent,
-        selectedLabelColor: t.onAccent,
-        unselectedIconColor: t.textSecondary,
-        unselectedLabelColor: t.textSecondary,
-        quality: switch (t.glassQuality) {
-          'standard' => GlassQuality.standard,
-          'minimal' => GlassQuality.minimal,
-          _ => GlassQuality.premium,
-        },
+      // Sit fully above the system navigation bar.
+      return Padding(
+        padding: EdgeInsets.only(bottom: navInset),
+        child: GlassTabBar.bottom(
+          tabs: [
+            for (var i = 0; i < items.length; i++)
+              GlassTab(
+                icon: Icon(i == index ? items[i].activeIcon : items[i].icon),
+                label: items[i].label,
+              ),
+          ],
+          selectedIndex: index,
+          onTabSelected: onChanged,
+          horizontalPadding: 16,
+          verticalPadding: 20,
+          barHeight: 68,
+          barBorderRadius: t.radius(30),
+          indicatorColor: t.accent,
+          selectedIconColor: t.onAccent,
+          selectedLabelColor: t.onAccent,
+          unselectedIconColor: t.textSecondary,
+          unselectedLabelColor: t.textSecondary,
+          quality: switch (t.glassQuality) {
+            'standard' => GlassQuality.standard,
+            'minimal' => GlassQuality.minimal,
+            _ => GlassQuality.premium,
+          },
+        ),
       );
     }
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+      padding: EdgeInsets.fromLTRB(16, 0, 16, 12 + navInset),
       child: GlassSurface(
         radius: 30,
         child: SizedBox(

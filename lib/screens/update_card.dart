@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -53,6 +54,8 @@ class _UpdateCardState extends State<UpdateCard> {
       });
     } on UpdateFailure catch (e) {
       _fail(e.code);
+    } on TimeoutException {
+      _fail('timeout');
     } on SocketException {
       _fail('network');
     } catch (_) {
@@ -100,6 +103,8 @@ class _UpdateCardState extends State<UpdateCard> {
       });
     } on UpdateFailure catch (e) {
       _fail(e.code);
+    } on TimeoutException {
+      _fail('timeout');
     } on SocketException {
       _fail('network');
     } catch (_) {
@@ -150,6 +155,9 @@ class _UpdateCardState extends State<UpdateCard> {
         'قناة التحديثات غير منشورة بعد؛ لا إصدار متاحًا حاليًا.',
         'The update channel is not published yet; no release is available.',
       );
+    }
+    if (code == 'timeout') {
+      return s.errorTimeout;
     }
     return s.t(
       'تعذّر إتمام التحديث. تحقق من الاتصال وحاول مجددًا؛ التنزيل يستأنف من حيث توقف.',

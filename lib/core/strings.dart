@@ -107,6 +107,15 @@ class S {
     'تعذر الاتصال. تحقق من الإنترنت وحاول مجددًا.',
     'Could not connect. Check your internet and try again.',
   );
+  String get errorTimeout => t(
+    'انتهت مهلة الاتصال. الشبكة بطيئة أو المصدر لا يرد؛ حاول مجددًا.',
+    'The connection timed out. The network is slow or the source is not responding; try again.',
+  );
+  String get errorHttp => t(
+    'المصدر رفض الطلب أو غير متاح حاليًا. حاول لاحقًا أو جرّب مصدرًا آخر.',
+    'The source refused the request or is unavailable right now. Try later or use another source.',
+  );
+  String get errorDetails => t('التفاصيل التقنية', 'Technical details');
   String get errorRateLimited => t(
     'طلبات كثيرة بسرعة. انتظر قليلًا ثم حاول مجددًا.',
     'Too many requests. Wait a moment and try again.',

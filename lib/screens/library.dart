@@ -303,7 +303,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         ],
                       )
                     : ListView(
-                        padding: const EdgeInsets.only(top: 6, bottom: 120),
+                        padding: EdgeInsets.only(
+                          top: 6,
+                          bottom: bottomBarClearance(context),
+                        ),
                         children: [
                           for (final manga in items)
                             MangaListTile(

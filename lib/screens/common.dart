@@ -7,25 +7,31 @@ import '../core/strings.dart';
 import '../core/theme.dart';
 import 'manga_details.dart';
 
-/// Localized, recoverable message for a source failure. Raw exceptions
-/// never reach the screen.
+/// Localized, recoverable message for a source failure. The main
+/// message is always friendly ar/en; raw exception text is only
+/// available via [sourceErrorDetail] for small secondary display.
 String sourceErrorMessage(S s, Object error) {
-  if (error is SourceException) {
-    final base = switch (error.kind) {
-      SourceErrorKind.network => s.errorNetwork,
-      SourceErrorKind.rateLimited => s.errorRateLimited,
-      SourceErrorKind.notFound => s.errorNotFound,
-      _ => s.errorGeneric,
-    };
-    // Technical detail is shown small under the localized message so a
-    // failure is diagnosable (v1.0.0 hid the real cause behind the
-    // generic message and every install looked identical).
-    final detail = error.detail.trim();
-    if (detail.isEmpty) return base;
-    final short = detail.length > 220 ? '${detail.substring(0, 220)}…' : detail;
-    return '$base\n($short)';
-  }
-  return '${s.errorGeneric}\n($error)';
+  final kind = error is SourceException
+      ? (error.kind == SourceErrorKind.unknown
+            ? classifyErrorMessage(error.detail)
+            : error.kind)
+      : classifyErrorMessage('$error');
+  return switch (kind) {
+    SourceErrorKind.network => s.errorNetwork,
+    SourceErrorKind.timeout => s.errorTimeout,
+    SourceErrorKind.http => s.errorHttp,
+    SourceErrorKind.rateLimited => s.errorRateLimited,
+    SourceErrorKind.notFound => s.errorNotFound,
+    _ => s.errorGeneric,
+  };
+}
+
+/// Technical detail for diagnostics, shown small under the friendly
+/// message (never as the main message).
+String sourceErrorDetail(Object error) {
+  final detail = error is SourceException ? error.detail.trim() : '$error';
+  if (detail.isEmpty) return '';
+  return detail.length > 220 ? '${detail.substring(0, 220)}…' : detail;
 }
 
 String statusLabel(S s, MangaStatus status) => switch (status) {
@@ -240,7 +246,9 @@ class MangaGrid extends StatelessWidget {
         final columns = (constraints.maxWidth / 128).floor().clamp(3, 6);
         return GridView.count(
           crossAxisCount: columns,
-          padding: padding ?? const EdgeInsets.fromLTRB(16, 8, 16, 120),
+          padding:
+              padding ??
+              EdgeInsets.fromLTRB(16, 8, 16, bottomBarClearance(context)),
           mainAxisSpacing: 14,
           crossAxisSpacing: 12,
           childAspectRatio: 0.52,
@@ -258,7 +266,12 @@ void showMessage(BuildContext context, String message) {
       SnackBar(
         content: Text(message),
         behavior: SnackBarBehavior.floating,
-        margin: const EdgeInsets.fromLTRB(16, 0, 16, 96),
+        margin: EdgeInsets.fromLTRB(
+          16,
+          0,
+          16,
+          96 + MediaQuery.viewPaddingOf(context).bottom,
+        ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     );

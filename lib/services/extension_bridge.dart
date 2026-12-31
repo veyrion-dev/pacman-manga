@@ -95,10 +95,8 @@ class ExtensionBridge {
         'Extension hosting needs the Android build of the app.',
       );
     } on PlatformException catch (e) {
-      throw SourceException(
-        SourceErrorKind.unknown,
-        e.message ?? 'Extension error',
-      );
+      final message = e.message ?? 'Extension error';
+      throw SourceException(classifyErrorMessage(message), message);
     }
   }
 

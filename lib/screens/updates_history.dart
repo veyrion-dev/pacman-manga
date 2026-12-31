@@ -116,7 +116,7 @@ class _UpdatesScreenState extends State<UpdatesScreen> {
                   ),
                 )
               : ListView(
-                  padding: const EdgeInsets.only(bottom: 120),
+                  padding: EdgeInsets.only(bottom: bottomBarClearance(context)),
                   children: [
                     for (final group in groups.entries) ...[
                       SectionTitle(group.key),
@@ -215,7 +215,10 @@ class HistoryScreen extends StatelessWidget {
           body: entries.isEmpty
               ? EmptyState(icon: Icons.history_rounded, message: s.emptyHistory)
               : ListView.builder(
-                  padding: const EdgeInsets.only(top: 6, bottom: 120),
+                  padding: EdgeInsets.only(
+                    top: 6,
+                    bottom: bottomBarClearance(context),
+                  ),
                   itemCount: entries.length,
                   itemBuilder: (context, index) {
                     final entry = entries[index];

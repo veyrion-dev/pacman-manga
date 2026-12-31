@@ -35,7 +35,9 @@
 - **إحصائيات** برسم دائري لوقت القراءة لكل عمل.
 - **واجهة Soft UI بزجاج سائل** على طريقة آيفون في كل منحنيات التطبيق
   (قابل للإيقاف من الإعدادات)، **6 ثيمات ألوان** و**3 أشكال** (ناعم،
-  حاد، كبسولة)، وضع فاتح وداكن، عربي RTL وإنجليزي LTR.
+  حاد، كبسولة)، وضع فاتح وداكن بتباين نص واضح، عربي RTL وإنجليزي LTR،
+  وشريط سفلي يحترم منطقة تنقّل النظام، ورسائل خطأ مفهومة بالعربية
+  والإنجليزية عند فشل الشبكة أو المصدر.
 - **تحديثات داخل التطبيق**: فحص تلقائي لإصدارات جديدة، وتنزيل باتش
   صغير لكل معمارية (ApkDiffPatch) مع تحقق SHA-256 والتوقيع قبل
   التثبيت، ورجوع تلقائي للملف الكامل عند أي فشل. لا يُثبَّت أي تحديث
@@ -138,7 +140,10 @@ stay on your device.
 - **Statistics** with a donut chart of reading time per title.
 - **Soft UI with iPhone-style Liquid Glass** on every app shape (can be
   turned off in Settings), **6 colour themes** and **3 shape styles**
-  (soft, sharp, pill), light and dark, Arabic RTL and English LTR.
+  (soft, sharp, pill), light and dark with clear text contrast, Arabic
+  RTL and English LTR, a bottom bar that respects the system
+  navigation area, and friendly Arabic/English error messages when the
+  network or a source fails.
 - **In-app updates**: automatic checks for new releases, small
   per-architecture delta patches (ApkDiffPatch) with SHA-256 and
   signature verification before install, and automatic fallback to the

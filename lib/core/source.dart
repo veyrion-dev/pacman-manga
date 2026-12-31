@@ -2,7 +2,52 @@ import 'models.dart';
 
 /// Typed source errors. UI maps [kind] to a localized, recoverable message;
 /// raw exceptions never reach the screen.
-enum SourceErrorKind { network, http, rateLimited, parse, notFound, unknown }
+enum SourceErrorKind {
+  network,
+  timeout,
+  http,
+  rateLimited,
+  parse,
+  notFound,
+  unknown,
+}
+
+/// Classify a raw platform/network error message into a friendly kind.
+/// Extension host errors arrive as PlatformException text such as
+/// `Unable to resolve host "api.azorafly.com": No address associated
+/// with hostname` — users must see a localized explanation, never that.
+SourceErrorKind classifyErrorMessage(String message) {
+  final m = message.toLowerCase();
+  if (m.contains('429') ||
+      m.contains('too many requests') ||
+      m.contains('rate limit')) {
+    return SourceErrorKind.rateLimited;
+  }
+  if (m.contains('timeout') ||
+      m.contains('timed out') ||
+      m.contains('deadline')) {
+    return SourceErrorKind.timeout;
+  }
+  if (m.contains('unable to resolve host') ||
+      m.contains('unknownhost') ||
+      m.contains('no address associated') ||
+      m.contains('socket') ||
+      m.contains('connection') ||
+      m.contains('network') ||
+      m.contains('dns') ||
+      m.contains('failed host lookup')) {
+    return SourceErrorKind.network;
+  }
+  if (m.contains('404') || m.contains('not found')) {
+    return SourceErrorKind.notFound;
+  }
+  if (RegExp(r'\b(401|403|500|502|503|504)\b').hasMatch(m) ||
+      m.contains('cloudflare') ||
+      m.contains('http')) {
+    return SourceErrorKind.http;
+  }
+  return SourceErrorKind.unknown;
+}
 
 class SourceException implements Exception {
   const SourceException(this.kind, [this.detail = '']);

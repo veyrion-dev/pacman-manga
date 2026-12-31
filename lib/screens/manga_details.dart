@@ -436,6 +436,7 @@ class _MangaDetailsScreenState extends State<MangaDetailsScreen> {
                     child: ErrorState(
                       s: s,
                       message: sourceErrorMessage(s, _error!),
+                      detail: sourceErrorDetail(_error!),
                       onRetry: _refresh,
                     ),
                   ),

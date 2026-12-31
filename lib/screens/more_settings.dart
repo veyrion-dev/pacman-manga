@@ -12,6 +12,7 @@ import 'dart:math' as math;
 
 import '../core/models.dart';
 import '../core/profile.dart';
+import '../core/source.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
@@ -35,7 +36,7 @@ class MoreScreen extends StatelessWidget {
         builder: (context, _) {
           final activeDownloads = scope.downloads.tasks.length;
           return ListView(
-            padding: const EdgeInsets.only(bottom: 120),
+            padding: EdgeInsets.only(bottom: bottomBarClearance(context)),
             children: [
               const ProfileHeader(),
               _tile(
@@ -314,7 +315,13 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                       ),
                       if (task.error.isNotEmpty)
                         Text(
-                          task.error,
+                          sourceErrorMessage(
+                            s,
+                            SourceException(
+                              classifyErrorMessage(task.error),
+                              task.error,
+                            ),
+                          ),
                           style: TextStyle(
                             fontSize: 12,
                             color: Theme.of(context).colorScheme.error,
@@ -514,7 +521,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           padding: const EdgeInsets.all(12),
                           depth: settings.themeId == def.id ? 2 : 5,
                           child: SizedBox(
-                            width: 118,
+                            width: 152,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -532,8 +539,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                     Expanded(
                                       child: Text(
                                         def.name(s.ar),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        maxLines: 2,
+                                        softWrap: true,
                                         style: const TextStyle(
                                           fontSize: 12.5,
                                           fontWeight: FontWeight.w700,
@@ -1291,11 +1298,15 @@ class ProfileHeader extends StatelessWidget {
         children: [
           Icon(icon, size: 19, color: t.accentInk),
           const SizedBox(height: 6),
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              value,
+              maxLines: 1,
+              softWrap: false,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+            ),
           ),
           Text(label, style: TextStyle(fontSize: 12.5, color: t.textSecondary)),
         ],

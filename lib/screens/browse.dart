@@ -149,7 +149,7 @@ class _SourcesTab extends StatelessWidget {
           ),
         ];
         return ListView.builder(
-          padding: const EdgeInsets.only(bottom: 120),
+          padding: EdgeInsets.only(bottom: bottomBarClearance(context)),
           itemCount: items.length,
           itemBuilder: (context, i) => items[i],
         );
@@ -505,8 +505,16 @@ class _SourcesTab extends StatelessWidget {
         );
         imported++;
       }
-    } on FormatException catch (e) {
-      if (context.mounted) showMessage(context, e.message);
+    } on FormatException {
+      if (context.mounted) {
+        showMessage(
+          context,
+          s.t(
+            'الملف غير قابل للقراءة كعمل مانجا.',
+            'That file could not be read as a manga title.',
+          ),
+        );
+      }
       return;
     } catch (e) {
       if (context.mounted) showMessage(context, sourceErrorMessage(s, e));
@@ -738,7 +746,7 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
             ..._repoSection(scope, s, repo, installedByPkg),
         ];
         return ListView.builder(
-          padding: const EdgeInsets.only(bottom: 120),
+          padding: EdgeInsets.only(bottom: bottomBarClearance(context)),
           itemCount: items.length,
           itemBuilder: (context, i) => items[i],
         );
@@ -904,6 +912,7 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
           child: ErrorState(
             s: s,
             message: sourceErrorMessage(s, error),
+            detail: sourceErrorDetail(error),
             onRetry: () => unawaited(_loadRepo(repo.url)),
           ),
         )
@@ -1207,6 +1216,7 @@ class _SourceBrowseScreenState extends State<SourceBrowseScreen> {
       return ErrorState(
         s: s,
         message: sourceErrorMessage(s, _error!),
+        detail: sourceErrorDetail(_error!),
         onRetry: _reset,
       );
     }
@@ -1575,7 +1585,7 @@ class _HiddenTab extends StatelessWidget {
           ],
         ];
         return ListView.builder(
-          padding: const EdgeInsets.only(bottom: 120),
+          padding: EdgeInsets.only(bottom: bottomBarClearance(context)),
           itemCount: items.length,
           itemBuilder: (context, i) => items[i],
         );
