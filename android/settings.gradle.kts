@@ -27,6 +27,11 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven { url = uri("https://jitpack.io") }
+        // Flutter engine artifacts (io.flutter:flutter_embedding_*):
+        // PREFER_SETTINGS ignores the project repositories the Flutter
+        // Gradle plugin adds, so plugin subprojects (android_file_picker)
+        // cannot resolve the embedding unless it is declared here too.
+        maven { url = uri("https://storage.googleapis.com/download.flutter.io") }
     }
 }
 
