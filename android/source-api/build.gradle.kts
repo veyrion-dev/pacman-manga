@@ -13,7 +13,7 @@ plugins {
 // classes at load time, so bump these together with upstream.
 android {
     namespace = "eu.kanade.tachiyomi.source"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26
