@@ -215,28 +215,44 @@ jobs:
           MANIFEST_ARGS=()
           for abi in arm64-v8a armeabi-v7a x86_64; do
             APK="dist/pacman-manga-v${VERSION}-${abi}.apk"
-            third_party/ApkDiffPatch/ApkNormalized "$APK" "dist/normalized-${abi}.apk"
-            "$BUILD_TOOLS/zipalign" -p -f 4 "dist/normalized-${abi}.apk" "dist/aligned-${abi}.apk"
-            "$BUILD_TOOLS/apksigner" sign \
-              --ks android/app/upload-keystore.p12 \
-              --ks-pass "pass:$KEYSTORE_PASSWORD" \
-              --ks-key-alias "$KEY_ALIAS" \
-              --key-pass "pass:$KEY_PASSWORD" \
-              --out "$APK" "dist/aligned-${abi}.apk"
-            "$BUILD_TOOLS/apksigner" verify "$APK"
-            rm -f "dist/normalized-${abi}.apk" "dist/aligned-${abi}.apk"
+            if third_party/ApkDiffPatch/ApkNormalized "$APK" "dist/normalized-${abi}.apk" \
+               && "$BUILD_TOOLS/zipalign" -p -f 4 "dist/normalized-${abi}.apk" "dist/aligned-${abi}.apk" \
+               && python3 tools/strip_signing_block.py "dist/aligned-${abi}.apk" \
+               && "$BUILD_TOOLS/apksigner" sign \
+                    --v1-signing-enabled true --v2-signing-enabled true \
+                    --v3-signing-enabled true --v4-signing-enabled false \
+                    --alignment-preserved true \
+                    --ks android/app/upload-keystore.p12 \
+                    --ks-pass "pass:$KEYSTORE_PASSWORD" \
+                    --ks-key-alias "$KEY_ALIAS" \
+                    --key-pass "pass:$KEY_PASSWORD" \
+                    --in "dist/aligned-${abi}.apk" \
+                    --out "dist/signed-${abi}.apk" \
+               && "$BUILD_TOOLS/apksigner" verify "dist/signed-${abi}.apk"; then
+              mv "dist/signed-${abi}.apk" "$APK"
+              echo "$abi: normalized + re-signed"
+            else
+              echo "::warning::$abi normalize/re-sign failed; publishing Gradle-signed APK as-is"
+              rm -f "dist/signed-${abi}.apk"
+              "$BUILD_TOOLS/apksigner" verify "$APK"
+            fi
+            rm -f "dist/normalized-${abi}.apk" "dist/aligned-${abi}.apk" "$APK.idsig"
             VC="$("$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -oE "versionCode='[0-9]+'" | grep -oE '[0-9]+')"
             SPEC="${abi}:${VC}:${APK}"
             PREV_APK="$(ls prev/pacman-manga-*-"${abi}".apk 2>/dev/null | head -1 || true)"
             if [ -n "$PREV_APK" ]; then
               PREV_VC="$("$BUILD_TOOLS/aapt2" dump badging "$PREV_APK" | grep -oE "versionCode='[0-9]+'" | grep -oE '[0-9]+')"
               PATCH="dist/pacman-manga-v${VERSION}-${abi}.patch"
-              third_party/ApkDiffPatch/ZipDiff "$PREV_APK" "$APK" "$PATCH"
-              third_party/ApkDiffPatch/ZipPatch "$PREV_APK" "$PATCH" "dist/reconstructed-${abi}.apk"
-              cmp "$APK" "dist/reconstructed-${abi}.apk"
+              if third_party/ApkDiffPatch/ZipDiff "$PREV_APK" "$APK" "$PATCH" \
+                 && third_party/ApkDiffPatch/ZipPatch "$PREV_APK" "$PATCH" "dist/reconstructed-${abi}.apk" \
+                 && cmp "$APK" "dist/reconstructed-${abi}.apk"; then
+                echo "patch $abi: $(stat -c%s "$PATCH") bytes vs full $(stat -c%s "$APK") bytes (from versionCode $PREV_VC)"
+                SPEC="${SPEC}:${PATCH}:${PREV_VC}"
+              else
+                echo "::warning::$abi delta patch not byte-reconstructable; full APK only in update.json"
+                rm -f "$PATCH"
+              fi
               rm -f "dist/reconstructed-${abi}.apk"
-              echo "patch $abi: $(stat -c%s "$PATCH") bytes vs full $(stat -c%s "$APK") bytes (from versionCode $PREV_VC)"
-              SPEC="${SPEC}:${PATCH}:${PREV_VC}"
             fi
             MANIFEST_ARGS+=(--abi "$SPEC")
           done
@@ -266,7 +282,45 @@ jobs:
           MANIFEST_ARGS=()
           for abi in arm64-v8a armeabi-v7a x86_64; do
             APK="dist/pacman-manga-v${VERSION}-${abi}.apk"
+            if third_party/ApkDiffPatch/ApkNormalized "$APK" "dist/normalized-${abi}.apk" \
+               && "$BUILD_TOOLS/zipalign" -p -f 4 "dist/normalized-${abi}.apk" "dist/aligned-${abi}.apk" \
+               && python3 tools/strip_signing_block.py "dist/aligned-${abi}.apk" \
+               && "$BUILD_TOOLS/apksigner" sign \
+                    --v1-signing-enabled true --v2-signing-enabled true \
+                    --v3-signing-enabled true --v4-signing-enabled false \
+                    --alignment-preserved true \
+                    --ks android/app/upload-keystore.p12 \
+                    --ks-pass "pass:$KEYSTORE_PASSWORD" \
+                    --ks-key-alias "$KEY_ALIAS" \
+                    --key-pass "pass:$KEY_PASSWORD" \
+                    --in "dist/aligned-${abi}.apk" \
+                    --out "dist/signed-${abi}.apk" \
+               && "$BUILD_TOOLS/apksigner" verify "dist/signed-${abi}.apk"; then
+              mv "dist/signed-${abi}.apk" "$APK"
+              echo "$abi: normalized + re-signed"
+            else
+              echo "::warning::$abi normalize/re-sign failed; publishing Gradle-signed APK as-is"
+              rm -f "dist/signed-${abi}.apk"
+              "$BUILD_TOOLS/apksigner" verify "$APK"
+            fi
+            rm -f "dist/normalized-${abi}.apk" "dist/aligned-${abi}.apk" "$APK.idsig"
             VC="$("$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -oE "versionCode='[0-9]+'" | grep -oE '[0-9]+')"
+            SPEC="${abi}:${VC}:${APK}"
+            PREV_APK="$(ls prev/pacman-manga-*-"${abi}".apk 2>/dev/null | head -1 || true)"
+            if [ -n "$PREV_APK" ]; then
+              PREV_VC="$("$BUILD_TOOLS/aapt2" dump badging "$PREV_APK" | grep -oE "versionCode='[0-9]+'" | grep -oE '[0-9]+')"
+              PATCH="dist/pacman-manga-v${VERSION}-${abi}.patch"
+              if third_party/ApkDiffPatch/ZipDiff "$PREV_APK" "$APK" "$PATCH" \
+                 && third_party/ApkDiffPatch/ZipPatch "$PREV_APK" "$PATCH" "dist/reconstructed-${abi}.apk" \
+                 && cmp "$APK" "dist/reconstructed-${abi}.apk"; then
+                echo "patch $abi: $(stat -c%s "$PATCH") bytes vs full $(stat -c%s "$APK") bytes (from versionCode $PREV_VC)"
+                SPEC="${SPEC}:${PATCH}:${PREV_VC}"
+              else
+                echo "::warning::$abi delta patch not byte-reconstructable; full APK only in update.json"
+                rm -f "$PATCH"
+              fi
+              rm -f "dist/reconstructed-${abi}.apk"
+            fi
             MANIFEST_ARGS+=(--abi "${abi}:${VC}:${APK}")
           done
           python3 tools/make_update_manifest.py \
