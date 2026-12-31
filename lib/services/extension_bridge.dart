@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 
 import '../core/models.dart';
@@ -19,6 +22,69 @@ class ExtensionBridge {
           channel ?? const MethodChannel('dev.ahmed.pacmanmanga/extensions');
 
   final MethodChannel _channel;
+
+  /// Bundled extensions registered for lazy extraction+load on first
+  /// use: pkg -> (assetPath, filePath, sha256).
+  final Map<String, ({String assetPath, String filePath, String sha256})>
+  _bundled = {};
+  final Set<String> _loadedPkgs = {};
+  final Map<String, Future<void>> _loading = {};
+
+  void registerBundled({
+    required String pkg,
+    required String assetPath,
+    required String filePath,
+    required String sha256,
+  }) {
+    _bundled[pkg] = (assetPath: assetPath, filePath: filePath, sha256: sha256);
+  }
+
+  bool isBundled(String pkg) => _bundled.containsKey(pkg);
+
+  /// Extract (hash-verified) and load a bundled extension once.
+  Future<void> ensureBundledLoaded(String pkg) {
+    if (pkg.isEmpty || _loadedPkgs.contains(pkg)) return Future.value();
+    final info = _bundled[pkg];
+    if (info == null) return Future.value();
+    return _loading.putIfAbsent(pkg, () async {
+      try {
+        final file = File(info.filePath);
+        var ok = await file.exists();
+        if (ok && info.sha256.isNotEmpty) {
+          final digest = sha256.convert(await file.readAsBytes()).toString();
+          ok = digest == info.sha256;
+        }
+        if (!ok) {
+          final ByteData data;
+          try {
+            data = await rootBundle.load(info.assetPath);
+          } catch (_) {
+            throw SourceException(
+              SourceErrorKind.notFound,
+              'Bundled extension asset missing: ${info.assetPath}',
+            );
+          }
+          final bytes = data.buffer.asUint8List();
+          if (info.sha256.isNotEmpty &&
+              sha256.convert(bytes).toString() != info.sha256) {
+            throw SourceException(
+              SourceErrorKind.parse,
+              'Bundled extension hash mismatch: $pkg',
+            );
+          }
+          await file.parent.create(recursive: true);
+          if (await file.exists() &&
+              (Platform.isAndroid || Platform.isLinux || Platform.isMacOS)) {
+            await Process.run('chmod', ['u+w', file.path]);
+          }
+          await file.writeAsBytes(bytes, flush: true);
+        }
+        await loadExtension(info.filePath);
+      } finally {
+        _loading.remove(pkg);
+      }
+    });
+  }
 
   Future<Object?> _invoke(String method, [Map<String, Object?>? args]) async {
     try {
@@ -67,10 +133,13 @@ class ExtensionBridge {
     String repoUrl = '',
   }) async {
     final result = _asMap(await _invoke('loadExtension', {'path': path}));
+    final loadedPkg = result['pkg'] as String? ?? '';
+    if (loadedPkg.isNotEmpty) _loadedPkgs.add(loadedPkg);
     return InstalledExtension(
       pkgName: result['pkg'] as String? ?? '',
       name: result['name'] as String? ?? '',
       versionName: result['versionName'] as String? ?? '',
+      versionCode: (result['versionCode'] as num?)?.toInt() ?? 0,
       path: path,
       repoUrl: repoUrl,
       signingFingerprint:
@@ -88,7 +157,7 @@ class ExtensionBridge {
   /// fingerprint against the repo's declared key when both are known,
   /// then load. A fingerprint mismatch refuses the install.
   Future<InstalledExtension> installFromRepo(RepoExtension ext) async {
-    final path = await downloadExtension(ext.apkUrl);
+    final path = await downloadExtension(resolveApkUrl(ext));
     final installed = await loadExtension(path, repoUrl: ext.repoUrl);
     final expected = ext.signingKey.replaceAll(':', '').toLowerCase();
     final actual = installed.signingFingerprint
@@ -129,7 +198,11 @@ class ExtensionBridge {
   }
 
   /// Preference descriptors for a ConfigurableSource (may be empty).
-  Future<List<Map<String, dynamic>>> sourcePreferences(int sourceId) async {
+  Future<List<Map<String, dynamic>>> sourcePreferences(
+    int sourceId, {
+    String pkgName = '',
+  }) async {
+    await ensureBundledLoaded(pkgName);
     final result = await _invoke('sourcePreferences', {'sourceId': sourceId});
     if (result is Map) return _asMapList(result['preferences']);
     return _asMapList(result);
@@ -198,6 +271,7 @@ class ExtensionBridge {
     ExtensionSource source,
     Map<String, Object?> args,
   ) async {
+    await ensureBundledLoaded(source.pkgName);
     final result = _asMap(await _invoke(method, args));
     final manga = _asMapList(result['mangas'])
         .map((m) => source.mangaFromBridge(m))
@@ -226,6 +300,7 @@ class ExtensionBridge {
     ExtensionSource source,
     MangaItem manga,
   ) async {
+    await ensureBundledLoaded(source.pkgName);
     final result = _asMap(
       await _invoke('mangaUpdate', {
         'sourceId': source.numericId,
@@ -244,6 +319,7 @@ class ExtensionBridge {
     ExtensionSource source,
     ChapterItem chapter,
   ) async {
+    await ensureBundledLoaded(source.pkgName);
     final result = await _invoke('pages', {
       'sourceId': source.numericId,
       'chapterUrl': chapter.sourceChapterId,
@@ -260,6 +336,16 @@ class ExtensionBridge {
         ),
     ];
   }
+}
+
+/// Resolve a repo extension's APK URL: absolute stays, relative
+/// resolves against the repository index URL's directory.
+String resolveApkUrl(RepoExtension ext) {
+  final url = ext.apkUrl.trim();
+  if (url.startsWith('http://') || url.startsWith('https://')) return url;
+  final base = Uri.tryParse(ext.repoUrl);
+  if (base == null) return url;
+  return base.resolve(url).toString();
 }
 
 /// A [MangaSource] backed by a real extension in the Kotlin host.

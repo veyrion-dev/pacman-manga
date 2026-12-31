@@ -11,6 +11,7 @@ import '../core/source.dart';
 import '../core/source_filter.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
+import '../services/bundled_extensions.dart';
 import '../services/extension_bridge.dart';
 import '../services/local_source.dart';
 import '../services/repo_index.dart';
@@ -108,47 +109,49 @@ class _SourcesTab extends StatelessWidget {
             final r = rank(a).compareTo(rank(b));
             return r != 0 ? r : a.compareTo(b);
           });
-        return ListView(
-          padding: const EdgeInsets.only(bottom: 120),
-          children: [
-            if (pinned.isNotEmpty) ...[
-              SectionTitle(s.pinned),
-              for (final src in pinned) _sourceTile(context, scope, s, src),
-            ],
-            for (final lang in langs) ...[
-              SectionTitle(_langLabel(s, lang)),
-              for (final src
-                  in byLang[lang]!..sort((a, b) => a.name.compareTo(b.name)))
-                _sourceTile(context, scope, s, src),
-            ],
-            SectionTitle(s.localSource),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: SoftCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      s.t(
-                        'استورد ملفات CBZ أو ZIP أو صور صفحات من جهازك واقرأها دون اتصال.',
-                        'Import CBZ/ZIP archives or page images from your device and read offline.',
-                      ),
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        height: 1.5,
-                      ),
+        final items = <Widget>[
+          if (pinned.isNotEmpty) ...[
+            SectionTitle(s.pinned),
+            for (final src in pinned) _sourceTile(context, scope, s, src),
+          ],
+          for (final lang in langs) ...[
+            SectionTitle(_langLabel(s, lang)),
+            for (final src
+                in byLang[lang]!..sort((a, b) => a.name.compareTo(b.name)))
+              _sourceTile(context, scope, s, src),
+          ],
+          SectionTitle(s.localSource),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SoftCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    s.t(
+                      'استورد ملفات CBZ أو ZIP أو صور صفحات من جهازك واقرأها دون اتصال.',
+                      'Import CBZ/ZIP archives or page images from your device and read offline.',
                     ),
-                    const SizedBox(height: 12),
-                    FilledButton.icon(
-                      onPressed: () => _importLocal(context, scope, s),
-                      icon: const Icon(Icons.file_upload_outlined),
-                      label: Text(s.importLocal),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      height: 1.5,
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    onPressed: () => _importLocal(context, scope, s),
+                    icon: const Icon(Icons.file_upload_outlined),
+                    label: Text(s.importLocal),
+                  ),
+                ],
               ),
             ),
-          ],
+          ),
+        ];
+        return ListView.builder(
+          padding: const EdgeInsets.only(bottom: 120),
+          itemCount: items.length,
+          itemBuilder: (context, i) => items[i],
         );
       },
     );
@@ -267,7 +270,10 @@ class _SourcesTab extends StatelessWidget {
   ) async {
     List<Map<String, dynamic>> prefs;
     try {
-      prefs = await scope.bridge.sourcePreferences(source.numericId);
+      prefs = await scope.bridge.sourcePreferences(
+        source.numericId,
+        pkgName: source.pkgName,
+      );
     } catch (e) {
       if (context.mounted) showMessage(context, sourceErrorMessage(s, e));
       return;
@@ -592,6 +598,15 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
   }
 
   Future<void> _uninstall(InstalledExtension ext, S s) async {
+    if (ext.bundled) {
+      // Bundled: record removal so seeding/update never resurrects it;
+      // restorable from Browse > Hidden > Removed.
+      _scope.controller.updateSettings((st) {
+        if (!st.removedBundledPkgs.contains(ext.pkgName)) {
+          st.removedBundledPkgs = [...st.removedBundledPkgs, ext.pkgName];
+        }
+      });
+    }
     try {
       await _scope.bridge.uninstallExtension(ext.pkgName);
     } catch (_) {
@@ -619,73 +634,75 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
         final installedByPkg = {
           for (final e in controller.installedExtensions) e.pkgName: e,
         };
-        return ListView(
-          padding: const EdgeInsets.only(bottom: 120),
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-              child: TextField(
-                onChanged: (v) => setState(() => _query = v),
-                decoration: InputDecoration(
-                  hintText: s.t('ابحث في الإضافات...', 'Search extensions...'),
-                  prefixIcon: const Icon(Icons.search_rounded),
-                ),
+        final items = <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: TextField(
+              onChanged: (v) => setState(() => _query = v),
+              decoration: InputDecoration(
+                hintText: s.t('ابحث في الإضافات...', 'Search extensions...'),
+                prefixIcon: const Icon(Icons.search_rounded),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
-              child: Text(
-                s.t(
-                  'تظهر الإضافات العربية والإنجليزية فقط؛ الإباحية والمعطوبة محذوفة.',
-                  'Only Arabic/English extensions show; adult and broken ones are removed.',
-                ),
-                style: TextStyle(
-                  fontSize: 12.5,
-                  color: context.soft.textSecondary,
-                ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+            child: Text(
+              s.t(
+                'تظهر الإضافات العربية والإنجليزية فقط؛ الإباحية والمعطوبة محذوفة.',
+                'Only Arabic/English extensions show; adult and broken ones are removed.',
+              ),
+              style: TextStyle(
+                fontSize: 12.5,
+                color: context.soft.textSecondary,
               ),
             ),
-            if (controller.installedExtensions
-                .where(
-                  (e) =>
-                      !controller.sourceHealth.brokenPkgs.contains(e.pkgName) &&
-                      !looksAdultOnly(e.name) &&
-                      !controller.isHiddenKey(extensionHideKey(e.pkgName)),
-                )
-                .isNotEmpty) ...[
-              SectionTitle(s.t('المثبتة', 'Installed')),
-              for (final ext in controller.installedExtensions.where(
+          ),
+          if (controller.installedExtensions
+              .where(
                 (e) =>
                     !controller.sourceHealth.brokenPkgs.contains(e.pkgName) &&
                     !looksAdultOnly(e.name) &&
                     !controller.isHiddenKey(extensionHideKey(e.pkgName)),
-              ))
-                _installedTile(scope, s, ext),
-            ],
-            SectionTitle(
-              s.t('مستودعات الإضافات', 'Extension repositories'),
-              trailing: IconButton(
-                icon: const Icon(Icons.add_rounded),
-                tooltip: s.add,
-                onPressed: () => _addRepo(scope, s),
-              ),
+              )
+              .isNotEmpty) ...[
+            SectionTitle(s.t('المثبتة', 'Installed')),
+            for (final ext in controller.installedExtensions.where(
+              (e) =>
+                  !controller.sourceHealth.brokenPkgs.contains(e.pkgName) &&
+                  !looksAdultOnly(e.name) &&
+                  !controller.isHiddenKey(extensionHideKey(e.pkgName)),
+            ))
+              _installedTile(scope, s, ext),
+          ],
+          SectionTitle(
+            s.t('مستودعات الإضافات', 'Extension repositories'),
+            trailing: IconButton(
+              icon: const Icon(Icons.add_rounded),
+              tooltip: s.add,
+              onPressed: () => _addRepo(scope, s),
             ),
-            if (controller.extensionRepos.isEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SoftCard(
-                  child: Text(
-                    s.t(
-                      'لا مستودعات بعد. أضف رابط مستودع إضافات (index.pb) لتثبيت المصادر.',
-                      'No repositories yet. Add an extension repository (index.pb) to install sources.',
-                    ),
-                    style: const TextStyle(height: 1.5),
+          ),
+          if (controller.extensionRepos.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: SoftCard(
+                child: Text(
+                  s.t(
+                    'لا مستودعات بعد. أضف رابط مستودع إضافات (index.pb) لتثبيت المصادر.',
+                    'No repositories yet. Add an extension repository (index.pb) to install sources.',
                   ),
+                  style: const TextStyle(height: 1.5),
                 ),
               ),
-            for (final repo in controller.extensionRepos)
-              _repoSection(scope, s, repo, installedByPkg),
-          ],
+            ),
+          for (final repo in controller.extensionRepos)
+            ..._repoSection(scope, s, repo, installedByPkg),
+        ];
+        return ListView.builder(
+          padding: const EdgeInsets.only(bottom: 120),
+          itemCount: items.length,
+          itemBuilder: (context, i) => items[i],
         );
       },
     );
@@ -721,7 +738,8 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
                     ),
                   ),
                   Text(
-                    '${ext.versionName} • ${ext.sources.length} ${s.sources}',
+                    '${ext.versionName} • ${ext.sources.length} ${s.sources}'
+                    '${ext.bundled ? ' • ${s.t('مدمجة', 'Bundled')}' : ''}',
                     style: TextStyle(
                       fontSize: 12.5,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -746,7 +764,7 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
     );
   }
 
-  Widget _repoSection(
+  List<Widget> _repoSection(
     AppScope scope,
     S s,
     ExtensionRepo repo,
@@ -777,97 +795,94 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
     }
     extensions = [...extensions]
       ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 8, 4),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      repo.name.isNotEmpty
-                          ? repo.name
-                          : (index?.name.isNotEmpty == true
-                                ? index!.name
-                                : s.t('مستودع', 'Repository')),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
+    return [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(20, 14, 8, 4),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    repo.name.isNotEmpty
+                        ? repo.name
+                        : (index?.name.isNotEmpty == true
+                              ? index!.name
+                              : s.t('مستودع', 'Repository')),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
                     ),
-                    Text(
-                      repo.url,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (scope.controller.isDefaultRepo(repo.url))
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Icon(
-                    Icons.push_pin_rounded,
-                    size: 18,
-                    color: context.soft.accentInk,
                   ),
+                  Text(
+                    repo.url,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (scope.controller.isDefaultRepo(repo.url))
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Icon(
+                  Icons.push_pin_rounded,
+                  size: 18,
+                  color: context.soft.accentInk,
                 ),
+              ),
+            IconButton(
+              icon: const Icon(Icons.refresh_rounded),
+              onPressed: () => unawaited(_loadRepo(repo.url)),
+            ),
+            if (!scope.controller.isDefaultRepo(repo.url))
               IconButton(
-                icon: const Icon(Icons.refresh_rounded),
-                onPressed: () => unawaited(_loadRepo(repo.url)),
+                icon: const Icon(Icons.delete_outline_rounded),
+                tooltip: s.delete,
+                onPressed: () {
+                  scope.controller.removeExtensionRepo(repo.url);
+                  setState(() {
+                    _indexes.remove(repo.url);
+                    _indexErrors.remove(repo.url);
+                  });
+                },
               ),
-              if (!scope.controller.isDefaultRepo(repo.url))
-                IconButton(
-                  icon: const Icon(Icons.delete_outline_rounded),
-                  tooltip: s.delete,
-                  onPressed: () {
-                    scope.controller.removeExtensionRepo(repo.url);
-                    setState(() {
-                      _indexes.remove(repo.url);
-                      _indexErrors.remove(repo.url);
-                    });
-                  },
-                ),
-            ],
-          ),
+          ],
         ),
-        if (loading)
-          const Padding(
-            padding: EdgeInsets.all(24),
-            child: Center(child: CircularProgressIndicator()),
-          )
-        else if (error != null)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: ErrorState(
-              s: s,
-              message: sourceErrorMessage(s, error),
-              onRetry: () => unawaited(_loadRepo(repo.url)),
+      ),
+      if (loading)
+        const Padding(
+          padding: EdgeInsets.all(24),
+          child: Center(child: CircularProgressIndicator()),
+        )
+      else if (error != null)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: ErrorState(
+            s: s,
+            message: sourceErrorMessage(s, error),
+            onRetry: () => unawaited(_loadRepo(repo.url)),
+          ),
+        )
+      else if (extensions.isEmpty)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          child: Text(
+            s.noResults,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
-          )
-        else if (extensions.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-            child: Text(
-              s.noResults,
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
-          )
-        else
-          for (final ext in extensions)
-            _repoExtensionTile(s, ext, installedByPkg[ext.pkgName]),
-      ],
-    );
+          ),
+        )
+      else
+        for (final ext in extensions)
+          _repoExtensionTile(s, ext, installedByPkg[ext.pkgName]),
+    ];
   }
 
   Widget _repoExtensionTile(
@@ -1354,7 +1369,10 @@ class _HiddenTab extends StatelessWidget {
                   !hiddenKeys.contains(extensionHideKey(e.key)),
             )
             .toList();
-        if (hiddenSources.isEmpty && hiddenExtKeys.isEmpty && blocked.isEmpty) {
+        if (hiddenSources.isEmpty &&
+            hiddenExtKeys.isEmpty &&
+            blocked.isEmpty &&
+            controller.settings.removedBundledPkgs.isEmpty) {
           return EmptyState(
             icon: Icons.visibility_rounded,
             message: s.t(
@@ -1418,82 +1436,110 @@ class _HiddenTab extends StatelessWidget {
           );
         }
 
-        return ListView(
-          padding: const EdgeInsets.only(bottom: 120),
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 2),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      s.t(
-                        'المخفية لا تظهر في التصفح ولا البحث.',
-                        'Hidden items stay out of Browse and search.',
-                      ),
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: context.soft.textSecondary,
-                      ),
+        final items = <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 2),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    s.t(
+                      'المخفية لا تظهر في التصفح ولا البحث.',
+                      'Hidden items stay out of Browse and search.',
+                    ),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: context.soft.textSecondary,
                     ),
                   ),
-                  if (hiddenKeys.isNotEmpty)
-                    TextButton(
-                      onPressed: controller.restoreAllHidden,
-                      child: Text(s.restoreAll),
-                    ),
-                ],
+                ),
+                if (hiddenKeys.isNotEmpty)
+                  TextButton(
+                    onPressed: controller.restoreAllHidden,
+                    child: Text(s.restoreAll),
+                  ),
+              ],
+            ),
+          ),
+          if (hiddenSources.isNotEmpty) ...[
+            SectionTitle(s.sources),
+            for (final src in hiddenSources)
+              tile(
+                title: src.name,
+                subtitle: src.lang.toUpperCase(),
+                onRestore: () => controller.restoreKey(sourceHideKey(src.id)),
+              ),
+          ],
+          if (hiddenExtKeys.isNotEmpty) ...[
+            SectionTitle(s.extensions),
+            for (final key in hiddenExtKeys)
+              tile(
+                title:
+                    controller.installedExtensions
+                        .where((e) => extensionHideKey(e.pkgName) == key)
+                        .map((e) => e.name)
+                        .firstOrNull ??
+                    key.substring(4),
+                subtitle: key.substring(4),
+                onRestore: () => controller.restoreKey(key),
+              ),
+          ],
+          if (controller.settings.removedBundledPkgs.isNotEmpty) ...[
+            SectionTitle(s.t('مدمجة أزلتها', 'Removed bundled')),
+            for (final pkg in controller.settings.removedBundledPkgs)
+              tile(
+                title: controller.bundledNames[pkg] ?? pkg,
+                subtitle: pkg,
+                onRestore: () async {
+                  controller.updateSettings((st) {
+                    st.removedBundledPkgs = st.removedBundledPkgs
+                        .where((p) => p != pkg)
+                        .toList();
+                  });
+                  final entry = controller.bundledManifest
+                      .where((b) => b.pkg == pkg)
+                      .firstOrNull;
+                  if (entry != null) {
+                    final docs = await getApplicationDocumentsDirectory();
+                    await seedBundledExtensions(
+                      controller: controller,
+                      bridge: scope.bridge,
+                      manifest: [entry],
+                      docsDir: docs,
+                    );
+                    controller.touch();
+                  }
+                },
+              ),
+          ],
+          if (blocked.isNotEmpty) ...[
+            SectionTitle(s.t('محجوبة في الفحص', 'Blocked during health check')),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
+              child: Text(
+                s.t(
+                  'هذه المواقع حجبت فحصنا (Cloudflare أو منطقة)؛ قد تعمل على جهازك. استرجعها لتجربتها.',
+                  'These sites blocked our check (Cloudflare or region); they may work on your device. Restore to try them.',
+                ),
+                style: TextStyle(
+                  fontSize: 12.5,
+                  height: 1.5,
+                  color: context.soft.textSecondary,
+                ),
               ),
             ),
-            if (hiddenSources.isNotEmpty) ...[
-              SectionTitle(s.sources),
-              for (final src in hiddenSources)
-                tile(
-                  title: src.name,
-                  subtitle: src.lang.toUpperCase(),
-                  onRestore: () => controller.restoreKey(sourceHideKey(src.id)),
-                ),
-            ],
-            if (hiddenExtKeys.isNotEmpty) ...[
-              SectionTitle(s.extensions),
-              for (final key in hiddenExtKeys)
-                tile(
-                  title:
-                      controller.installedExtensions
-                          .where((e) => extensionHideKey(e.pkgName) == key)
-                          .map((e) => e.name)
-                          .firstOrNull ??
-                      key.substring(4),
-                  subtitle: key.substring(4),
-                  onRestore: () => controller.restoreKey(key),
-                ),
-            ],
-            if (blocked.isNotEmpty) ...[
-              SectionTitle(
-                s.t('محجوبة في الفحص', 'Blocked during health check'),
+            for (final entry in blocked)
+              tile(
+                title: entry.value,
+                subtitle: entry.key,
+                onRestore: () => controller.restoreBlockedPkg(entry.key),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
-                child: Text(
-                  s.t(
-                    'هذه المواقع حجبت فحصنا (Cloudflare أو منطقة)؛ قد تعمل على جهازك. استرجعها لتجربتها.',
-                    'These sites blocked our check (Cloudflare or region); they may work on your device. Restore to try them.',
-                  ),
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    height: 1.5,
-                    color: context.soft.textSecondary,
-                  ),
-                ),
-              ),
-              for (final entry in blocked)
-                tile(
-                  title: entry.value,
-                  subtitle: entry.key,
-                  onRestore: () => controller.restoreBlockedPkg(entry.key),
-                ),
-            ],
           ],
+        ];
+        return ListView.builder(
+          padding: const EdgeInsets.only(bottom: 120),
+          itemCount: items.length,
+          itemBuilder: (context, i) => items[i],
         );
       },
     );

@@ -11,8 +11,10 @@
 - **قارئ** بصفحات من اليمين لليسار أو العكس، تمرير عمودي ووضع ويبتون،
   تكبير، مناطق لمس للتنقل، شريط تقدم، تنقل بين الفصول، ووضع خفي لا
   يسجل التقدم.
-- **مصادر عربية وإنجليزية فقط**: مستودع إضافات Keiyoushi يأتي مدمجًا
-  افتراضيًا مع التطبيق، ويمكن إضافة مستودعات أخرى. المصادر الإباحية
+- **330 مصدرًا مدمجًا جاهزًا**: المصادر العربية والإنجليزية التي ثبت
+  بالاختبار أنها تعمل تأتي مثبتة داخل التطبيق وتظهر فورًا دون تثبيت
+  يدوي أو اتصال، ويمكن إخفاء أي منها أو إزالته واسترجاعه. مستودع
+  إضافات Keiyoushi مدمج افتراضيًا أيضًا ويمكن إضافة مستودعات أخرى. المصادر الإباحية
   والمصادر التي ثبت بالاختبار أنها لا تعمل محذوفة، والمصادر المختلطة
   تعمل بإعدادات تصنيف محتوى آمنة افتراضيًا. أي مصدر لا تريده يمكنك
   **إخفاؤه واسترجاعه** في أي وقت من تبويب «المخفية» دون إلغاء تثبيته.
@@ -24,8 +26,12 @@
   من حيث توقفت، وإحصائيات قراءة.
 - **نسخ احتياطي** JSON للمكتبة والتقدم والإعدادات والمصادر المخفية،
   مع تصدير واستيراد والتحقق من سلامة الملف.
-- **واجهة Soft UI** بأسطح ناعمة وظلال مزدوجة، وضع فاتح وداكن، عربي
-  RTL وإنجليزي LTR (تلقائي/عربي/إنجليزي).
+- **ملف شخصي محلي**: صورة وغلاف واسم عرض، مستوى وشارة رتبة، تاريخ
+  الانضمام، ووقت القراءة والفصول المقروءة — دون أي حساب.
+- **إحصائيات** برسم دائري لوقت القراءة لكل عمل.
+- **واجهة Soft UI بزجاج سائل** على طريقة آيفون في كل منحنيات التطبيق
+  (قابل للإيقاف من الإعدادات)، **6 ثيمات ألوان** و**3 أشكال** (ناعم،
+  حاد، كبسولة)، وضع فاتح وداكن، عربي RTL وإنجليزي LTR.
 - **تحديثات داخل التطبيق**: فحص تلقائي لإصدارات جديدة، وتنزيل باتش
   صغير لكل معمارية (ApkDiffPatch) مع تحقق SHA-256 والتوقيع قبل
   التثبيت، ورجوع تلقائي للملف الكامل عند أي فشل. لا يُثبَّت أي تحديث
@@ -71,6 +77,7 @@ Flutter 3.50.4 / Dart 3.14.4:
 
 ```bash
 flutter pub get
+python3 tools/fetch_bundled_extensions.py
 flutter analyze
 flutter test
 flutter build apk --release --split-per-abi
@@ -100,8 +107,12 @@ stay on your device.
 - **Reader** with right-to-left or left-to-right paging, vertical and
   webtoon scrolling, zoom, tap zones, a progress slider, chapter
   navigation, and an incognito mode that records no progress.
-- **Arabic and English sources only**: the Keiyoushi extension
-  repository is seeded by default, and you can add other repositories.
+- **330 bundled sources, ready immediately**: the Arabic/English
+  sources verified working by live testing ship installed inside the
+  app and appear at once with no manual install or connection; any of
+  them can be hidden, removed, and restored. The Keiyoushi extension
+  repository is also seeded by default, and you can add other
+  repositories.
   Pornographic sources and sources verified broken by live testing are
   removed; mixed sources run with safe content-rating defaults. Any
   source you don't want can be **hidden and restored** anytime from the
@@ -114,8 +125,12 @@ stay on your device.
   history with continue-where-you-left-off, and reading statistics.
 - **JSON backup** of library, progress, settings, and hidden sources,
   with export/import and file validation.
-- **Soft UI** interface with soft surfaces and dual shadows, light and
-  dark themes, Arabic RTL and English LTR (Auto/Arabic/English).
+- **Local profile**: avatar, cover, display name, level with rank
+  badge, joined date, reading time and chapters read — no account.
+- **Statistics** with a donut chart of reading time per title.
+- **Soft UI with iPhone-style Liquid Glass** on every app shape (can be
+  turned off in Settings), **6 colour themes** and **3 shape styles**
+  (soft, sharp, pill), light and dark, Arabic RTL and English LTR.
 - **In-app updates**: automatic checks for new releases, small
   per-architecture delta patches (ApkDiffPatch) with SHA-256 and
   signature verification before install, and automatic fallback to the
@@ -164,6 +179,7 @@ Flutter 3.50.4 / Dart 3.14.4:
 
 ```bash
 flutter pub get
+python3 tools/fetch_bundled_extensions.py
 flutter analyze
 flutter test
 flutter build apk --release --split-per-abi

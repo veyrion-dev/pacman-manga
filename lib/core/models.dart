@@ -288,6 +288,8 @@ class InstalledExtension {
     this.repoUrl = '',
     this.signingFingerprint = '',
     this.sources = const [],
+    this.versionCode = 0,
+    this.bundled = false,
   });
 
   final String pkgName;
@@ -299,6 +301,10 @@ class InstalledExtension {
 
   /// Each: {id: int, name: String, lang: String, supportsLatest: bool}
   List<Map<String, dynamic>> sources;
+  int versionCode;
+
+  /// Ships inside the app (assets/bundled) and seeds on first launch.
+  bool bundled;
 
   Map<String, dynamic> toJson() => {
     'pkgName': pkgName,
@@ -308,6 +314,8 @@ class InstalledExtension {
     'repoUrl': repoUrl,
     'signingFingerprint': signingFingerprint,
     'sources': sources,
+    'versionCode': versionCode,
+    'bundled': bundled,
   };
 
   factory InstalledExtension.fromJson(Map<String, dynamic> j) =>
@@ -322,7 +330,52 @@ class InstalledExtension {
             .whereType<Map<dynamic, dynamic>>()
             .map((e) => Map<String, dynamic>.from(e))
             .toList(),
+        versionCode: (j['versionCode'] as num?)?.toInt() ?? 0,
+        bundled: j['bundled'] as bool? ?? false,
       );
+}
+
+/// One extension APK bundled inside the app (assets/bundled/, fetched
+/// and hash-verified in CI from the committed manifest — see
+/// tools/fetch_bundled_extensions.py). Ahmed's order: sources come
+/// installed by default, embedded in the app, no manual install.
+class BundledExtension {
+  const BundledExtension({
+    required this.pkg,
+    required this.name,
+    required this.versionName,
+    required this.versionCode,
+    required this.file,
+    required this.sha256,
+    required this.sources,
+  });
+
+  final String pkg;
+  final String name;
+  final String versionName;
+  final int versionCode;
+
+  /// Asset file name under assets/bundled/.
+  final String file;
+  final String sha256;
+
+  /// Arabic/English sub-sources only: {id, name, lang}.
+  final List<Map<String, dynamic>> sources;
+
+  String get assetPath => 'assets/bundled/$file';
+
+  factory BundledExtension.fromJson(Map<String, dynamic> j) => BundledExtension(
+    pkg: j['pkg'] as String? ?? '',
+    name: j['name'] as String? ?? '',
+    versionName: j['versionName'] as String? ?? '',
+    versionCode: (j['versionCode'] as num?)?.toInt() ?? 0,
+    file: j['file'] as String? ?? '',
+    sha256: j['sha256'] as String? ?? '',
+    sources: ((j['sources'] as List?) ?? const [])
+        .whereType<Map<dynamic, dynamic>>()
+        .map((e) => Map<String, dynamic>.from(e))
+        .toList(),
+  );
 }
 
 enum ReaderMode { pagerLtr, pagerRtl, vertical, webtoon }
@@ -348,6 +401,11 @@ class AppSettings {
     this.sourceLanguages = const ['en', 'ar'],
     this.hiddenSourceKeys = const [],
     this.restoredBlockedPkgs = const [],
+    this.themeId = 'pacman',
+    this.shapeStyle = 'soft',
+    this.removedBundledPkgs = const [],
+    this.liquidGlass = true,
+    this.glassQuality = 'auto',
   });
 
   /// auto | ar | en
@@ -379,6 +437,21 @@ class AppSettings {
   /// Health-check blocked-here extensions the user restored.
   List<String> restoredBlockedPkgs;
 
+  /// Colour theme id (see appThemes in theme.dart).
+  String themeId;
+
+  /// Shape style: soft | sharp | pill.
+  String shapeStyle;
+
+  /// Bundled extensions the user removed; seeding never resurrects them.
+  List<String> removedBundledPkgs;
+
+  /// iPhone-style Liquid Glass surfaces (default on; can disable).
+  bool liquidGlass;
+
+  /// auto | premium | standard | minimal
+  String glassQuality;
+
   Map<String, dynamic> toJson() => {
     'language': language,
     'themeMode': themeMode,
@@ -395,6 +468,11 @@ class AppSettings {
     'sourceLanguages': sourceLanguages,
     'hiddenSourceKeys': hiddenSourceKeys,
     'restoredBlockedPkgs': restoredBlockedPkgs,
+    'themeId': themeId,
+    'shapeStyle': shapeStyle,
+    'removedBundledPkgs': removedBundledPkgs,
+    'liquidGlass': liquidGlass,
+    'glassQuality': glassQuality,
   };
 
   factory AppSettings.fromJson(Map<String, dynamic> j) => AppSettings(
@@ -431,6 +509,13 @@ class AppSettings {
     restoredBlockedPkgs: ((j['restoredBlockedPkgs'] as List?) ?? const [])
         .map((e) => '$e')
         .toList(),
+    themeId: j['themeId'] as String? ?? 'pacman',
+    shapeStyle: j['shapeStyle'] as String? ?? 'soft',
+    removedBundledPkgs: ((j['removedBundledPkgs'] as List?) ?? const [])
+        .map((e) => '$e')
+        .toList(),
+    liquidGlass: j['liquidGlass'] as bool? ?? true,
+    glassQuality: j['glassQuality'] as String? ?? 'auto',
   );
 }
 

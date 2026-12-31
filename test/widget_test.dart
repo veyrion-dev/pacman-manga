@@ -424,14 +424,18 @@ void main() {
       for (var i = 0; i < 8; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.text('Pac-Man Manga'), findsWidgets);
+      expect(find.byType(ProfileHeader), findsOneWidget);
       await capture(tester, key, 'more-$language');
+      await tester.ensureVisible(find.byIcon(Icons.download_rounded));
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.byIcon(Icons.download_rounded));
       await tester.pumpAndSettle();
       expect(find.byType(DownloadsScreen), findsOneWidget);
       await capture(tester, key, 'downloads-$language');
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byIcon(Icons.bar_chart_rounded));
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.byIcon(Icons.bar_chart_rounded));
       await tester.pumpAndSettle();
       expect(find.byType(StatsScreen), findsOneWidget);

@@ -1,0 +1,5708 @@
+{
+ "generated": "2026-12-31",
+ "repo": "https://github.com/keiyoushi/extensions/raw/repo/index.pb",
+ "count": 330,
+ "totalBytes": 32150370,
+ "extensions": [
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.manga3asq",
+   "name": "3asq",
+   "versionName": "1.6.74",
+   "versionCode": 106074,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.manga3asq-v1.6.74.apk",
+   "file": "tachiyomi-ar.manga3asq-v1.6.74.apk",
+   "size": 102782,
+   "sha256": "e3c7bde2a80ed7f4215b15276d9d34a5173a07b63c1c90bf24769b2ef42a6761",
+   "sources": [
+    {
+     "id": 1073624495230267708,
+     "name": "مانجا العاشق",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.achymanga",
+   "name": "AchyManga",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.achymanga-v1.6.2.apk",
+   "file": "tachiyomi-all.achymanga-v1.6.2.apk",
+   "size": 66535,
+   "sha256": "ca188969d9ff014e55de7d971ca8a0c4c455d09c8df247553f67679640216f2e",
+   "sources": [
+    {
+     "id": 2311891545723109443,
+     "name": "AchyManga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.aethonwebcomics",
+   "name": "Aethon Webcomics",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.aethonwebcomics-v1.6.1.apk",
+   "file": "tachiyomi-en.aethonwebcomics-v1.6.1.apk",
+   "size": 94555,
+   "sha256": "93c2a37933ed0429a6720503a12acb008a2f3534b0b23be13cba950d522b40bb",
+   "sources": [
+    {
+     "id": 5210693156893032326,
+     "name": "Aethon Webcomics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.akazascans",
+   "name": "Akaza Scans",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.akazascans-v1.6.3.apk",
+   "file": "tachiyomi-en.akazascans-v1.6.3.apk",
+   "size": 164831,
+   "sha256": "220225cc303e04fd79eaed2b1b2f3d1c8aa4cea63ccca55165212d394b91d2e5",
+   "sources": [
+    {
+     "id": 8513894820944573933,
+     "name": "Akaza Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.alkhariqun",
+   "name": "Alkhariqun",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.alkhariqun-v1.6.0.apk",
+   "file": "tachiyomi-ar.alkhariqun-v1.6.0.apk",
+   "size": 91859,
+   "sha256": "1836b6e70b656e11f4cebb083387fdf417ccc939d643e76ab95659ee5a77f192",
+   "sources": [
+    {
+     "id": 7404661068058856786,
+     "name": "Alkhariqun",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.alphamanga",
+   "name": "Alpha Manga",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.alphamanga-v1.6.5.apk",
+   "file": "tachiyomi-en.alphamanga-v1.6.5.apk",
+   "size": 90923,
+   "sha256": "ac4d8fae3ceac9293b4c0e6ba2328f4403c48efca2bba71d46dc1e303b5b19d8",
+   "sources": [
+    {
+     "id": 370653027333714265,
+     "name": "Alpha Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.aquamanga",
+   "name": "Aqua Manga",
+   "versionName": "1.6.88",
+   "versionCode": 106088,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.aquamanga-v1.6.88.apk",
+   "file": "tachiyomi-en.aquamanga-v1.6.88.apk",
+   "size": 124602,
+   "sha256": "bb28e0f588c04193b85c63871b27d1cb8f040ea3a0030b8eb96c919d2c2f1803",
+   "sources": [
+    {
+     "id": 626267698662819838,
+     "name": "Aqua Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.arcrelight",
+   "name": "Arc-Relight",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.arcrelight-v1.6.3.apk",
+   "file": "tachiyomi-en.arcrelight-v1.6.3.apk",
+   "size": 73403,
+   "sha256": "8e153bd68648a9ac9452266898321d8619e540d8757b22709f0553d903f60f2b",
+   "sources": [
+    {
+     "id": 6809555026902049727,
+     "name": "Arc-Relight",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.arenascans",
+   "name": "Arena Scans",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.arenascans-v1.6.4.apk",
+   "file": "tachiyomi-en.arenascans-v1.6.4.apk",
+   "size": 98203,
+   "sha256": "90c450914c4b8525bd0c05355714d919780bd6502a7972837f5432363d7c7236",
+   "sources": [
+    {
+     "id": 8861274191478178487,
+     "name": "Arena Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.iimanga",
+   "name": "ARESManga",
+   "versionName": "1.6.34",
+   "versionCode": 106034,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/1284757-0/tachiyomi-ar.iimanga-v1.6.34.apk",
+   "file": "tachiyomi-ar.iimanga-v1.6.34.apk",
+   "size": 74267,
+   "sha256": "caaedf5743211608291c1344a8c202bfb18b6bfc52b01ce9240b1a960149123a",
+   "sources": [
+    {
+     "id": 230017529540228175,
+     "name": "ARESManga",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.arknightscomics",
+   "name": "Arknights Comics",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.arknightscomics-v1.6.2.apk",
+   "file": "tachiyomi-en.arknightscomics-v1.6.2.apk",
+   "size": 66863,
+   "sha256": "0f4e6fa35dbeabcfdad6292f6fff24d72b1f59bd11e20058880ddd0762fe3681",
+   "sources": [
+    {
+     "id": 5973713386239249589,
+     "name": "Arknights Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.artlapsa",
+   "name": "Art Lapsa",
+   "versionName": "1.6.41",
+   "versionCode": 106041,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.artlapsa-v1.6.41.apk",
+   "file": "tachiyomi-en.artlapsa-v1.6.41.apk",
+   "size": 143451,
+   "sha256": "3834c7479c27fed59c9eb67bb532c337e1896ee4c6b04b09c08ae383d85de355",
+   "sources": [
+    {
+     "id": 734404203508686053,
+     "name": "Art Lapsa",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.arvenscansnet",
+   "name": "Arven Scans",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.arvenscansnet-v1.6.3.apk",
+   "file": "tachiyomi-en.arvenscansnet-v1.6.3.apk",
+   "size": 84387,
+   "sha256": "0a5a49277e86a766c03c0661759799396bfe2a94c3f8addff0abfc7771d88eee",
+   "sources": [
+    {
+     "id": 640484333556017983,
+     "name": "Arven Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.asmotoon",
+   "name": "Asmodeus Scans",
+   "versionName": "1.6.39",
+   "versionCode": 106039,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.asmotoon-v1.6.39.apk",
+   "file": "tachiyomi-en.asmotoon-v1.6.39.apk",
+   "size": 109327,
+   "sha256": "9b3cfb18fb301b47fe824afab27641dc0057c05991da23630b05630f93359817",
+   "sources": [
+    {
+     "id": 2076371496779298312,
+     "name": "Asmodeus Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.assortedscans",
+   "name": "Assorted Scans",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.assortedscans-v1.6.3.apk",
+   "file": "tachiyomi-en.assortedscans-v1.6.3.apk",
+   "size": 85639,
+   "sha256": "c2041ba783f0654afefa0ab4a7ee5dfd78dac913b2ab6deaac4d8b266aaf9884",
+   "sources": [
+    {
+     "id": 8088090686762347480,
+     "name": "Assorted Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.asterscans",
+   "name": "Aster Scans",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.asterscans-v1.6.3.apk",
+   "file": "tachiyomi-en.asterscans-v1.6.3.apk",
+   "size": 108227,
+   "sha256": "8b634c209dee4b2a39093373159ad468e80623ecf7ab7dbeb5b9d5ceccf43561",
+   "sources": [
+    {
+     "id": 1931493862544259486,
+     "name": "Aster Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.asurascans",
+   "name": "Asura Scans",
+   "versionName": "1.6.73",
+   "versionCode": 106073,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.asurascans-v1.6.73.apk",
+   "file": "tachiyomi-en.asurascans-v1.6.73.apk",
+   "size": 105967,
+   "sha256": "ff17031a015d596efd4871d5ac378843d0c963486e97c18b27dc37e02555c5d7",
+   "sources": [
+    {
+     "id": 6247824327199706550,
+     "name": "Asura Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.athreascans",
+   "name": "Athrea Scans",
+   "versionName": "1.6.8",
+   "versionCode": 106008,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.athreascans-v1.6.8.apk",
+   "file": "tachiyomi-en.athreascans-v1.6.8.apk",
+   "size": 115067,
+   "sha256": "bf2b12f2cae1bbe7772f1f029be0b548f6baea6bfa1fe22a70906f70dd7585eb",
+   "sources": [
+    {
+     "id": 427734044452073936,
+     "name": "Athrea Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.atsumaru",
+   "name": "Atsumaru",
+   "versionName": "1.6.32",
+   "versionCode": 106032,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.atsumaru-v1.6.32.apk",
+   "file": "tachiyomi-en.atsumaru-v1.6.32.apk",
+   "size": 94243,
+   "sha256": "f81a1a0e7a83eea605b064ea373b56678c537f46ec81e39033c51dec4de31229",
+   "sources": [
+    {
+     "id": 2327480808438768017,
+     "name": "Atsumaru",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.aurora",
+   "name": "aurora",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.aurora-v1.6.5.apk",
+   "file": "tachiyomi-en.aurora-v1.6.5.apk",
+   "size": 111127,
+   "sha256": "7557e97576a04c455ac62bb8626116881f28a2ea535b2f12c273d226b68c519f",
+   "sources": [
+    {
+     "id": 9148518200946142514,
+     "name": "Aurora",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.azora",
+   "name": "Azora",
+   "versionName": "1.6.79",
+   "versionCode": 106079,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.azora-v1.6.79.apk",
+   "file": "tachiyomi-ar.azora-v1.6.79.apk",
+   "size": 87819,
+   "sha256": "9c5a078a1afa5b0155c50e194064f92bab5d141aa8fffd1795bbaa285cccd968",
+   "sources": [
+    {
+     "id": 2482399499047903203,
+     "name": "Azora",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.baetoon",
+   "name": "Baetoon",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.baetoon-v1.6.1.apk",
+   "file": "tachiyomi-en.baetoon-v1.6.1.apk",
+   "size": 99467,
+   "sha256": "71785c9cb9b77b080f7996ab17357598aaaee3b274c8ee6d2a76bca796abc79d",
+   "sources": [
+    {
+     "id": 6907136690809864188,
+     "name": "Baetoon",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.bakkin",
+   "name": "Bakkin",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.bakkin-v1.6.1.apk",
+   "file": "tachiyomi-en.bakkin-v1.6.1.apk",
+   "size": 54255,
+   "sha256": "a8d5bd7391f9502b8ea7357872369bb4eb59b655c1e158c86465f59b4451c659",
+   "sources": [
+    {
+     "id": 2005076600562293471,
+     "name": "Bakkin",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.bbato",
+   "name": "Bbato",
+   "versionName": "1.6.6",
+   "versionCode": 106006,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.bbato-v1.6.6.apk",
+   "file": "tachiyomi-en.bbato-v1.6.6.apk",
+   "size": 131223,
+   "sha256": "6340d1ae18f18e8eec9790f3e4192e5fbecb669e157c3e231a3682208c5a7bd5",
+   "sources": [
+    {
+     "id": 1678128543826757763,
+     "name": "Bbato",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.broccolisoup",
+   "name": "Broccoli Soup",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.broccolisoup-v1.6.1.apk",
+   "file": "tachiyomi-en.broccolisoup-v1.6.1.apk",
+   "size": 63743,
+   "sha256": "8f1faedeeeaa61ce9a06dbc219d85861e1afa355924a0d8db6efcfb2606797de",
+   "sources": [
+    {
+     "id": 2175678633501332475,
+     "name": "Broccoli Soup",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.bunmanga",
+   "name": "Bun Manga",
+   "versionName": "1.6.70",
+   "versionCode": 106070,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.bunmanga-v1.6.70.apk",
+   "file": "tachiyomi-en.bunmanga-v1.6.70.apk",
+   "size": 140610,
+   "sha256": "3ada5081d2db0171b1ac1e7a4091102b381af0ff2c0cab20a66dfe4c41e93e40",
+   "sources": [
+    {
+     "id": 5944672760629857205,
+     "name": "Bun Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.es.capibaratraductor",
+   "name": "CapibaraTraductor",
+   "versionName": "1.6.6",
+   "versionCode": 106006,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-es.capibaratraductor-v1.6.6.apk",
+   "file": "tachiyomi-es.capibaratraductor-v1.6.6.apk",
+   "size": 113067,
+   "sha256": "eedd8d3795721577a16e1663ff4bd475571f0e8a34ba875142dc7308b691a5fa",
+   "sources": [
+    {
+     "id": 8394685727969585479,
+     "name": "CapybaraTranslator",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.characterdesignreferences",
+   "name": "Character Design References",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.characterdesignreferences-v1.6.1.apk",
+   "file": "tachiyomi-en.characterdesignreferences-v1.6.1.apk",
+   "size": 100491,
+   "sha256": "99c49dd28ece765352dd9ffc869134eced17b03bcd7993a2bf864a6ba95a7012",
+   "sources": [
+    {
+     "id": 2016619251694025505,
+     "name": "Character Design References",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.clanmanhwa",
+   "name": "ClanManhwa",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.clanmanhwa-v1.6.1.apk",
+   "file": "tachiyomi-en.clanmanhwa-v1.6.1.apk",
+   "size": 108087,
+   "sha256": "11a8cf3fc54daa810b8748ec8cfa0a2cbe121979e8eb3c3a948c899000c7930e",
+   "sources": [
+    {
+     "id": 5510574955012226010,
+     "name": "ClanManhwa",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.clonemanga",
+   "name": "Clone Manga",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.clonemanga-v1.6.1.apk",
+   "file": "tachiyomi-en.clonemanga-v1.6.1.apk",
+   "size": 54931,
+   "sha256": "2c4cd39d1b284e70cba7068e2f84c96253ce7837dbd1836ae8c3dec8c83de4f4",
+   "sources": [
+    {
+     "id": 5740849136135469941,
+     "name": "Clone Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.cloudinsect",
+   "name": "CloudInsect",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.cloudinsect-v1.6.1.apk",
+   "file": "tachiyomi-all.cloudinsect-v1.6.1.apk",
+   "size": 66355,
+   "sha256": "10788db0932fc7f5e4effc28f18e7fa8abaeda1f26bada8d22c1ed3a1f00f6c8",
+   "sources": [
+    {
+     "id": 2636590127264722226,
+     "name": "CloudInsect",
+     "lang": "en"
+    },
+    {
+     "id": 6134198763572776095,
+     "name": "CloudInsect",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.clowncorps",
+   "name": "Clown Corps",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.clowncorps-v1.6.1.apk",
+   "file": "tachiyomi-en.clowncorps-v1.6.1.apk",
+   "size": 121651,
+   "sha256": "a50ab58d25fa6c47d4b05fe73f1f0f8877654536bf59757b0c8ac8958f17e3da",
+   "sources": [
+    {
+     "id": 285164574089229147,
+     "name": "Clown Corps",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.cocomic",
+   "name": "Cocomic",
+   "versionName": "1.6.72",
+   "versionCode": 106072,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.cocomic-v1.6.72.apk",
+   "file": "tachiyomi-en.cocomic-v1.6.72.apk",
+   "size": 106790,
+   "sha256": "78fcb17ce158ec4dbfb252a2dd6384af3549d52d06da016b5af6cf755423bf86",
+   "sources": [
+    {
+     "id": 3544369893051520689,
+     "name": "Cocomic",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.coda",
+   "name": "CODA",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/c7833cf/tachiyomi-all.coda-v1.6.0.apk",
+   "file": "tachiyomi-all.coda-v1.6.0.apk",
+   "size": 64519,
+   "sha256": "a040cf60bc6acdd885fc7f0f3f38d9855ed95f5534605243d6141d971e3b36de",
+   "sources": [
+    {
+     "id": 8095432978075808698,
+     "name": "CODA",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.collectedcurios",
+   "name": "Collected Curios",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.collectedcurios-v1.6.1.apk",
+   "file": "tachiyomi-en.collectedcurios-v1.6.1.apk",
+   "size": 49831,
+   "sha256": "df96f263c456b22dbdf934317f0c606252b622128aa6fb50fccff820893fbecd",
+   "sources": [
+    {
+     "id": 1896428900030795228,
+     "name": "Collected Curios",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.colorizedmangas",
+   "name": "Colorized Mangas",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.colorizedmangas-v1.6.2.apk",
+   "file": "tachiyomi-en.colorizedmangas-v1.6.2.apk",
+   "size": 125839,
+   "sha256": "be42d7bffa6c1e99b56bc13296d8acccc6ff5056d3039915b98823dfa14ae25a",
+   "sources": [
+    {
+     "id": 2348696469980851942,
+     "name": "Colorized Mangas",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.comicasura",
+   "name": "Comic Asura",
+   "versionName": "1.6.8",
+   "versionCode": 106008,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.comicasura-v1.6.8.apk",
+   "file": "tachiyomi-en.comicasura-v1.6.8.apk",
+   "size": 82923,
+   "sha256": "f5175ac8fd3f42520605ab74712df19cd1088efdea461ece78230a4dfe5f6e98",
+   "sources": [
+    {
+     "id": 499082788596590240,
+     "name": "Comic Asura",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.comicverse",
+   "name": "Comic Verse",
+   "versionName": "1.6.26",
+   "versionCode": 106026,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.comicverse-v1.6.26.apk",
+   "file": "tachiyomi-ar.comicverse-v1.6.26.apk",
+   "size": 165854,
+   "sha256": "3b4948d2a8fcdea216353aa828e4f2fb2257f157906d0a11cffe4631d1159991",
+   "sources": [
+    {
+     "id": 7487319247633385575,
+     "name": "Comic Verse",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.comichubfree",
+   "name": "ComicHubFree",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/de7742e/tachiyomi-en.comichubfree-v1.6.3.apk",
+   "file": "tachiyomi-en.comichubfree-v1.6.3.apk",
+   "size": 75603,
+   "sha256": "cf7ac31926e6c817898ff89b8e39821658c0dbd3422e1fa8497c21f89a507c7e",
+   "sources": [
+    {
+     "id": 2310489567413492709,
+     "name": "ComicHubFree",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.comicimanga",
+   "name": "Comici Manga",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/c7833cf/tachiyomi-en.comicimanga-v1.6.4.apk",
+   "file": "tachiyomi-en.comicimanga-v1.6.4.apk",
+   "size": 76479,
+   "sha256": "7996bbfe6d24160ec7af12fa6b5d3b9287e17f6189e36e83160450c73cac5b2e",
+   "sources": [
+    {
+     "id": 2508161185079893589,
+     "name": "Comici Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.comicklive",
+   "name": "Comick (Unoriginal)",
+   "versionName": "1.6.10",
+   "versionCode": 106010,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.comicklive-v1.6.10.apk",
+   "file": "tachiyomi-all.comicklive-v1.6.10.apk",
+   "size": 105439,
+   "sha256": "ef373c5201b9c52addcde95db832b84d16ac1679cedb1755ece6740a05053800",
+   "sources": [
+    {
+     "id": 4972933717624256217,
+     "name": "Comick (Unoriginal)",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.comicland",
+   "name": "ComicLand",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.comicland-v1.6.1.apk",
+   "file": "tachiyomi-en.comicland-v1.6.1.apk",
+   "size": 57507,
+   "sha256": "cd96e067bb33d16ad7f8173dcb8552c58d4b83035175aa16bca94da497acf672",
+   "sources": [
+    {
+     "id": 6347123306532384776,
+     "name": "ComicLand",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.comicomoe",
+   "name": "Comico.moe",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.comicomoe-v1.6.3.apk",
+   "file": "tachiyomi-all.comicomoe-v1.6.3.apk",
+   "size": 102731,
+   "sha256": "e4b8cd303cab51fa48822bb441b4eb8377aeaf97d9dd140a1448431eccf45be4",
+   "sources": [
+    {
+     "id": 5086884720719915296,
+     "name": "Comico.moe",
+     "lang": "ar"
+    },
+    {
+     "id": 3559700891137241617,
+     "name": "Comico.moe",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.comicsgate",
+   "name": "ComicsGate",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-ar.comicsgate-v1.6.1.apk",
+   "file": "tachiyomi-ar.comicsgate-v1.6.1.apk",
+   "size": 68919,
+   "sha256": "1b77852c299a2686afd8eb4f7cc344e38e21957736fd54825608142804c1e732",
+   "sources": [
+    {
+     "id": 8305275160230214656,
+     "name": "ComicsGate",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.comicskingdom",
+   "name": "ComicsKingdom",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.comicskingdom-v1.6.1.apk",
+   "file": "tachiyomi-all.comicskingdom-v1.6.1.apk",
+   "size": 101819,
+   "sha256": "3c00fe45da869596d39716da182abd67dc054fe145167121564931d68552cfca",
+   "sources": [
+    {
+     "id": 3350274514125477391,
+     "name": "Comics Kingdom",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.comikey",
+   "name": "Comikey",
+   "versionName": "1.6.15",
+   "versionCode": 106015,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.comikey-v1.6.15.apk",
+   "file": "tachiyomi-all.comikey-v1.6.15.apk",
+   "size": 90490,
+   "sha256": "6abc1c126a899fae0d952880d7b911881319b0eaa4bd5b74977e5c0dd33c6131",
+   "sources": [
+    {
+     "id": 2769857481066602061,
+     "name": "Comikey",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.comizy",
+   "name": "Comizy",
+   "versionName": "1.6.16",
+   "versionCode": 106016,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/de7742e/tachiyomi-en.comizy-v1.6.16.apk",
+   "file": "tachiyomi-en.comizy-v1.6.16.apk",
+   "size": 95223,
+   "sha256": "100960ebd44b724d88bc0203caf63fede099db24ea5ba09b8933d9888233d87d",
+   "sources": [
+    {
+     "id": 7716662751992549719,
+     "name": "Comizy",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.commitstrip",
+   "name": "Commit Strip",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.commitstrip-v1.6.1.apk",
+   "file": "tachiyomi-all.commitstrip-v1.6.1.apk",
+   "size": 83627,
+   "sha256": "d9fe90354bfe34079fd76a8920ba3e69b0895cd17fbdcaa25cf6db7ac9db5da5",
+   "sources": [
+    {
+     "id": 5328240584854276436,
+     "name": "Commit Strip",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.complexbowler",
+   "name": "Complex Bowler",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.complexbowler-v1.6.2.apk",
+   "file": "tachiyomi-en.complexbowler-v1.6.2.apk",
+   "size": 91651,
+   "sha256": "199187df2fe410372bfb5eeb15d3f5f7eb125a5ba07bb5241157b2e0f5644161",
+   "sources": [
+    {
+     "id": 6359307016277841551,
+     "name": "Complex Bowler",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.coolmic",
+   "name": "Coolmic",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.coolmic-v1.6.5.apk",
+   "file": "tachiyomi-en.coolmic-v1.6.5.apk",
+   "size": 81863,
+   "sha256": "40ea52dae1f80df4ec115cd66a9effcbe9b21c20a10208f01d2addfed6a87e8f",
+   "sources": [
+    {
+     "id": 5279120461134453793,
+     "name": "Coolmic",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.explosm",
+   "name": "Cyanide & Happiness",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.explosm-v1.6.1.apk",
+   "file": "tachiyomi-en.explosm-v1.6.1.apk",
+   "size": 81291,
+   "sha256": "937f389fc47cc48c8cbf699e138d6f2dfcc729059d177923d210ff8347c0603d",
+   "sources": [
+    {
+     "id": 491094567635736188,
+     "name": "Cyanide & Happiness",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.cyrisia",
+   "name": "Cyrisia",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.cyrisia-v1.6.0.apk",
+   "file": "tachiyomi-en.cyrisia-v1.6.0.apk",
+   "size": 96279,
+   "sha256": "6576d63d93fa7b6ea6ab0bf2e3b0a01bbe3b32115055372331b4e0f63d4d1a91",
+   "sources": [
+    {
+     "id": 6453616087790682125,
+     "name": "Cyrisia",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.d9comics",
+   "name": "D9 Comics",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.d9comics-v1.6.1.apk",
+   "file": "tachiyomi-all.d9comics-v1.6.1.apk",
+   "size": 66843,
+   "sha256": "1f39bf55ca750815a222c6055322f1ad970b041a1dd4b0e01e21e8492f6efaf0",
+   "sources": [
+    {
+     "id": 8402307151004919938,
+     "name": "D9 Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.dankefurslesen",
+   "name": "Danke fürs Lesen",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.dankefurslesen-v1.6.2.apk",
+   "file": "tachiyomi-en.dankefurslesen-v1.6.2.apk",
+   "size": 69783,
+   "sha256": "beddadb63f9c360b446df74a99998c6dea767908a4403d34c57eca1947f0bc1b",
+   "sources": [
+    {
+     "id": 370316150648855996,
+     "name": "Danke fürs Lesen",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.darklegacycomics",
+   "name": "Dark Legacy Comics",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.darklegacycomics-v1.6.1.apk",
+   "file": "tachiyomi-en.darklegacycomics-v1.6.1.apk",
+   "size": 75627,
+   "sha256": "d24841f2ac63692b4982a481bfd897ed1876d5139e204f5c113f777afc4a37d9",
+   "sources": [
+    {
+     "id": 1650720534254409337,
+     "name": "Dark Legacy Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.darkscience",
+   "name": "Dark Science",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.darkscience-v1.6.1.apk",
+   "file": "tachiyomi-en.darkscience-v1.6.1.apk",
+   "size": 138487,
+   "sha256": "50ee3ed2e958233f89d67745bae43cf653682c0552b0f31f451a2896d7bc2d2c",
+   "sources": [
+    {
+     "id": 2059482759352416637,
+     "name": "Dark Science",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.darthsdroids",
+   "name": "Darths & Droids",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.darthsdroids-v1.6.2.apk",
+   "file": "tachiyomi-en.darthsdroids-v1.6.2.apk",
+   "size": 136607,
+   "sha256": "ad33ced044765097c59d10a142ca19ab294ff3a0b719b913ba93c269d66493ee",
+   "sources": [
+    {
+     "id": 1395072850055110585,
+     "name": "Darths & Droids",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.dashtoon",
+   "name": "Dashtoon",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.dashtoon-v1.6.1.apk",
+   "file": "tachiyomi-en.dashtoon-v1.6.1.apk",
+   "size": 91371,
+   "sha256": "a7b45ad83208ca0ed25d75f6af1da9ba787b8e9e32b140b1a9fb4db5f720e609",
+   "sources": [
+    {
+     "id": 5660868393218262003,
+     "name": "Dashtoon",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.dbnewhope",
+   "name": "DB New Hope",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.dbnewhope-v1.6.1.apk",
+   "file": "tachiyomi-all.dbnewhope-v1.6.1.apk",
+   "size": 82503,
+   "sha256": "ac900b924d4a8a5d75e30f6e8502bad07338488f89084842cbc57de51f588261",
+   "sources": [
+    {
+     "id": 909008906078523978,
+     "name": "DB New Hope",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.dcuniverseinfinite",
+   "name": "DC Universe Infinite",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.dcuniverseinfinite-v1.6.5.apk",
+   "file": "tachiyomi-en.dcuniverseinfinite-v1.6.5.apk",
+   "size": 104211,
+   "sha256": "482bac492cfc9902a20f910746b8c2cddb7c3e22bcfebd92b7578d916f6af961",
+   "sources": [
+    {
+     "id": 3029240658650136439,
+     "name": "DC Universe Infinite",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.deathtollscans",
+   "name": "Death Toll Scans",
+   "versionName": "1.6.8",
+   "versionCode": 106008,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/8ca05b7/tachiyomi-en.deathtollscans-v1.6.8.apk",
+   "file": "tachiyomi-en.deathtollscans-v1.6.8.apk",
+   "size": 83287,
+   "sha256": "266126f4340d48f1ec97415da34d98847287326c713efcfb57ad6395e0119e38",
+   "sources": [
+    {
+     "id": 4722346859737894698,
+     "name": "Death Toll Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.decadencescans",
+   "name": "Decadence Scans",
+   "versionName": "1.6.71",
+   "versionCode": 106071,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.decadencescans-v1.6.71.apk",
+   "file": "tachiyomi-en.decadencescans-v1.6.71.apk",
+   "size": 178074,
+   "sha256": "2d727834b15d11be2a4c98d055b6cbba6440c4bc54cca8245c3401a97f8c8afa",
+   "sources": [
+    {
+     "id": 7432245132662185058,
+     "name": "Decadence Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.despairmanga",
+   "name": "Despair Manga",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/40e9b65/tachiyomi-ar.despairmanga-v1.6.4.apk",
+   "file": "tachiyomi-ar.despairmanga-v1.6.4.apk",
+   "size": 98287,
+   "sha256": "3805383908e2aa84342271983a7360de5527c42b6f02eb59b60cf1a78620cc90",
+   "sources": [
+    {
+     "id": 886527590434722171,
+     "name": "Despair Manga",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.deviantart",
+   "name": "DeviantArt",
+   "versionName": "1.6.15",
+   "versionCode": 106015,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.deviantart-v1.6.15.apk",
+   "file": "tachiyomi-all.deviantart-v1.6.15.apk",
+   "size": 87459,
+   "sha256": "559070f48158ba7149ff35138f9f4a8bcbb32788f8cf5b13be4321ece3c7d624",
+   "sources": [
+    {
+     "id": 5211324870873630158,
+     "name": "DeviantArt",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.digimonweb",
+   "name": "Digimon Web",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.digimonweb-v1.6.1.apk",
+   "file": "tachiyomi-all.digimonweb-v1.6.1.apk",
+   "size": 109747,
+   "sha256": "9699b54d5494c92ee91bc4f4d21f263c9a965411acde994a1d162d56dedbd0a0",
+   "sources": [
+    {
+     "id": 8468605053315567898,
+     "name": "Digimon Web",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.dilar",
+   "name": "Dilar",
+   "versionName": "1.6.25",
+   "versionCode": 106025,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.dilar-v1.6.25.apk",
+   "file": "tachiyomi-ar.dilar-v1.6.25.apk",
+   "size": 85167,
+   "sha256": "858aea0f387934f276b6a62b8ac203fd8c79472b01a24769aee10ed4e620427a",
+   "sources": [
+    {
+     "id": 7634600808243438399,
+     "name": "Dilar",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.divascans",
+   "name": "Diva Scans",
+   "versionName": "1.6.38",
+   "versionCode": 106038,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.divascans-v1.6.38.apk",
+   "file": "tachiyomi-en.divascans-v1.6.38.apk",
+   "size": 145423,
+   "sha256": "e22f33a1f19bdaf00accfbede9670f4af2f99cfedeb301d0a6c1cf0e3e6163a9",
+   "sources": [
+    {
+     "id": 3513996752712952755,
+     "name": "Diva Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.dragonballmultiverse",
+   "name": "Dragon Ball Multiverse",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.dragonballmultiverse-v1.6.1.apk",
+   "file": "tachiyomi-all.dragonballmultiverse-v1.6.1.apk",
+   "size": 160199,
+   "sha256": "1d86cc7f970cd992812047d09df4ca12683bfbde0fdf5a23cb477258d1ec6388",
+   "sources": [
+    {
+     "id": 5855032551259176250,
+     "name": "Dragon Ball Multiverse",
+     "lang": "en"
+    },
+    {
+     "id": 3744905183009204736,
+     "name": "Dragon Ball Multiverse",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.drakescans",
+   "name": "Drake Scans",
+   "versionName": "1.6.61",
+   "versionCode": 106061,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.drakescans-v1.6.61.apk",
+   "file": "tachiyomi-en.drakescans-v1.6.61.apk",
+   "size": 147495,
+   "sha256": "a5aed5d13a35b05c24298286b5a541b31db06d5b90730b49d29b5dd5c9f539d2",
+   "sources": [
+    {
+     "id": 7298341958704597260,
+     "name": "Drake Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ebookrenta",
+   "name": "EbookRenta",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.ebookrenta-v1.6.5.apk",
+   "file": "tachiyomi-en.ebookrenta-v1.6.5.apk",
+   "size": 82603,
+   "sha256": "d93bf9bdfcef19349b91e890ce943019bd24cd35efd047079710019884ee99f1",
+   "sources": [
+    {
+     "id": 8412178155364465470,
+     "name": "EbookRenta",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.egscomics",
+   "name": "El Goonish Shive",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.egscomics-v1.6.1.apk",
+   "file": "tachiyomi-en.egscomics-v1.6.1.apk",
+   "size": 83227,
+   "sha256": "227694d4a079eec18666a3c40039344b78556ebbee9adb948fba98125fc5927c",
+   "sources": [
+    {
+     "id": 6631281276194159210,
+     "name": "El Goonish Shive",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.elanschool",
+   "name": "Elan School",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.elanschool-v1.6.2.apk",
+   "file": "tachiyomi-en.elanschool-v1.6.2.apk",
+   "size": 65131,
+   "sha256": "65c42269870dbcca92a34aae63d014c1b124ae517b8be2f7d37fcc120ce6db94",
+   "sources": [
+    {
+     "id": 6159323532820101296,
+     "name": "Elan School",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.elftoon",
+   "name": "Elf Toon",
+   "versionName": "1.6.17",
+   "versionCode": 106017,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.elftoon-v1.6.17.apk",
+   "file": "tachiyomi-en.elftoon-v1.6.17.apk",
+   "size": 159379,
+   "sha256": "777678b2d6c5cc7fe9b9b6dc59142584ab08c1df796f6519c34a5858edaf6f5d",
+   "sources": [
+    {
+     "id": 7881856136524765210,
+     "name": "Elf Toon",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.emaqi",
+   "name": "emaqi",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.emaqi-v1.6.5.apk",
+   "file": "tachiyomi-en.emaqi-v1.6.5.apk",
+   "size": 146759,
+   "sha256": "dc14922cb873672fdc2958e8e717892e9d8375faa5206d6ab0ebce980da9962d",
+   "sources": [
+    {
+     "id": 3383118804501081522,
+     "name": "emaqi",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.eshadow",
+   "name": "EShadow",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/1284757-0/tachiyomi-ar.eshadow-v1.6.3.apk",
+   "file": "tachiyomi-ar.eshadow-v1.6.3.apk",
+   "size": 99691,
+   "sha256": "9d317a2542ce908e1ede639e38f35e95d73eac6fb2f72a4a22b527038b16d4da",
+   "sources": [
+    {
+     "id": 8617573161604126293,
+     "name": "EShadow",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.evascans",
+   "name": "Eva Scans",
+   "versionName": "1.6.8",
+   "versionCode": 106008,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.evascans-v1.6.8.apk",
+   "file": "tachiyomi-en.evascans-v1.6.8.apk",
+   "size": 90699,
+   "sha256": "12449d3ce92eb38a1ce1e4729630b742f8ebfa77a6a92bfc949c62b8661866cc",
+   "sources": [
+    {
+     "id": 1911019612901009263,
+     "name": "Eva Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.existentialcomics",
+   "name": "Existential Comics",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.existentialcomics-v1.6.1.apk",
+   "file": "tachiyomi-en.existentialcomics-v1.6.1.apk",
+   "size": 82307,
+   "sha256": "f6b53c8c360fb8b875de9dfe5cc84f79822369af706c0d1724592041d31bee0d",
+   "sources": [
+    {
+     "id": 684582342346256208,
+     "name": "Existential Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.extrafabulouscomics",
+   "name": "Extra Fabulous Comics",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.extrafabulouscomics-v1.6.2.apk",
+   "file": "tachiyomi-en.extrafabulouscomics-v1.6.2.apk",
+   "size": 84015,
+   "sha256": "58046169ac294aa24dba8cdde25f011c52490c7a844bff1c11e8be8cd9fb17b1",
+   "sources": [
+    {
+     "id": 633679469952676219,
+     "name": "Extra Fabulous Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.fanon",
+   "name": "Fanon",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.fanon-v1.6.1.apk",
+   "file": "tachiyomi-en.fanon-v1.6.1.apk",
+   "size": 114531,
+   "sha256": "d4b2bb717657e4c3403c5a31af19130b70d46ea038f92e2a6c3fb974348ec9af",
+   "sources": [
+    {
+     "id": 8108607646357975667,
+     "name": "Fanon",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.fastestmanga",
+   "name": "Fastest Manga",
+   "versionName": "1.6.69",
+   "versionCode": 106069,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.fastestmanga-v1.6.69.apk",
+   "file": "tachiyomi-all.fastestmanga-v1.6.69.apk",
+   "size": 139146,
+   "sha256": "5f15e595be728ec75e469a862b05a17b69a3c965cc2ef0b4068d8c8e3928d803",
+   "sources": [
+    {
+     "id": 2159341238645919191,
+     "name": "Fastest Manga",
+     "lang": "en"
+    },
+    {
+     "id": 8174656475860495815,
+     "name": "Fastest Manga",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.fropi",
+   "name": "Fropi",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.fropi-v1.6.1.apk",
+   "file": "tachiyomi-en.fropi-v1.6.1.apk",
+   "size": 89299,
+   "sha256": "1129bb5593fa05e6b07870ed2b3f3de07c4c4ac22511c8f392b696db4fdfa2a7",
+   "sources": [
+    {
+     "id": 2370228991502152715,
+     "name": "Fropi",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.gakamangas",
+   "name": "GakaMangas",
+   "versionName": "1.6.70",
+   "versionCode": 106070,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/8ca05b7/tachiyomi-en.gakamangas-v1.6.70.apk",
+   "file": "tachiyomi-en.gakamangas-v1.6.70.apk",
+   "size": 136854,
+   "sha256": "0a01de17a8287171022ad057973d13472b7fdabe654998691f7ee2c0b8bbd1b8",
+   "sources": [
+    {
+     "id": 5246625723235112128,
+     "name": "GakaMangas",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.suryascans",
+   "name": "Genz Toons",
+   "versionName": "1.6.66",
+   "versionCode": 106066,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.suryascans-v1.6.66.apk",
+   "file": "tachiyomi-en.suryascans-v1.6.66.apk",
+   "size": 94791,
+   "sha256": "de04b50b3234cce0fe3ba5fd1ea8f1aa3d9e547009f273c9c1ef939a718bcf1c",
+   "sources": [
+    {
+     "id": 1061713767402958340,
+     "name": "Genz Toons",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.gocomics",
+   "name": "GoComics",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.gocomics-v1.6.3.apk",
+   "file": "tachiyomi-all.gocomics-v1.6.3.apk",
+   "size": 75719,
+   "sha256": "96f71af6bbd411863ee0eb9a1a7c7fca668197fd85db36f66873b335a1c06f69",
+   "sources": [
+    {
+     "id": 5960491017424675036,
+     "name": "GoComics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.goda",
+   "name": "Goda",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.goda-v1.6.4.apk",
+   "file": "tachiyomi-en.goda-v1.6.4.apk",
+   "size": 63143,
+   "sha256": "22ccc7f1ad47f7191e33fc722231a5eab9b6111f144af3364f47701ae8a511ea",
+   "sources": [
+    {
+     "id": 4273874799952447458,
+     "name": "Goda",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.gwtb",
+   "name": "Gone with the Blastwave",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.gwtb-v1.6.4.apk",
+   "file": "tachiyomi-en.gwtb-v1.6.4.apk",
+   "size": 115579,
+   "sha256": "b2aefd0ea9f76b2f3d1c1de2af7d7bcddca99acd45f212b55354e2ff835357bf",
+   "sources": [
+    {
+     "id": 4006397036545425884,
+     "name": "Gone with the Blastwave",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.grabberzone",
+   "name": "Grabber Zone",
+   "versionName": "1.6.69",
+   "versionCode": 106069,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.grabberzone-v1.6.69.apk",
+   "file": "tachiyomi-all.grabberzone-v1.6.69.apk",
+   "size": 120938,
+   "sha256": "80d74a23040d1ebff4cc185be386e0010c607ce01a6a39fb0f2d9f5c450d0dd6",
+   "sources": [
+    {
+     "id": 7008887237419113673,
+     "name": "Grabber Zone",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.grrlpower",
+   "name": "Grrl Power Comic",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.grrlpower-v1.6.1.apk",
+   "file": "tachiyomi-en.grrlpower-v1.6.1.apk",
+   "size": 140803,
+   "sha256": "07c3bbf0c6db549a5821d7bf5613212291cb30bb6e4bae2927411262f9e2496c",
+   "sources": [
+    {
+     "id": 1991252499508931836,
+     "name": "Grrl Power Comic",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.gunnerkriggcourt",
+   "name": "Gunnerkrigg Court",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.gunnerkriggcourt-v1.6.1.apk",
+   "file": "tachiyomi-en.gunnerkriggcourt-v1.6.1.apk",
+   "size": 84359,
+   "sha256": "dd655c0fcf6375605611bdc7d409b1860071823898e2a32edb6e8272ab5e5ae2",
+   "sources": [
+    {
+     "id": 6036325841864340105,
+     "name": "Gunnerkrigg Court",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.guya",
+   "name": "Guya",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.guya-v1.6.2.apk",
+   "file": "tachiyomi-en.guya-v1.6.2.apk",
+   "size": 104323,
+   "sha256": "d55235ee5597a8fe703c199b54e0f90993cc54d010bd74dd17cbdb5e238fd020",
+   "sources": [
+    {
+     "id": 4637971935551651734,
+     "name": "Guya",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hachirumi",
+   "name": "Hachirumi",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.hachirumi-v1.6.2.apk",
+   "file": "tachiyomi-en.hachirumi-v1.6.2.apk",
+   "size": 76135,
+   "sha256": "f137fe1b91c3649ddbbfacc9a46e887678319e7812f2621cf7b8f70cd16123d4",
+   "sources": [
+    {
+     "id": 593241987912872030,
+     "name": "Hachirumi",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.harimangacouk",
+   "name": "HariManga.co.uk",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.harimangacouk-v1.6.1.apk",
+   "file": "tachiyomi-en.harimangacouk-v1.6.1.apk",
+   "size": 109471,
+   "sha256": "b0d752ff4ecab406950898ca4896a1cc49d94a3576d21789197b28e23c4482ef",
+   "sources": [
+    {
+     "id": 8911626613728790952,
+     "name": "HariManga.co.uk",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.historyofhyrule",
+   "name": "History of Hyrule",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-all.historyofhyrule-v1.6.2.apk",
+   "file": "tachiyomi-all.historyofhyrule-v1.6.2.apk",
+   "size": 73503,
+   "sha256": "82cdceda8c99dec6fb8586346f69ca264154e24085b047387e2a58e63365b635",
+   "sources": [
+    {
+     "id": 1995287596306677267,
+     "name": "History of Hyrule",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.infernalvoidscans",
+   "name": "Hive Scans",
+   "versionName": "1.6.77",
+   "versionCode": 106077,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.infernalvoidscans-v1.6.77.apk",
+   "file": "tachiyomi-en.infernalvoidscans-v1.6.77.apk",
+   "size": 91787,
+   "sha256": "7e0c95d39f8ea3d07f30d049299d352e5a2843f2e1fc73efd5f162a5e3d3810d",
+   "sources": [
+    {
+     "id": 6311653253665366075,
+     "name": "Hive Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.hizomanga",
+   "name": "HizoManga",
+   "versionName": "1.6.70",
+   "versionCode": 106070,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.hizomanga-v1.6.70.apk",
+   "file": "tachiyomi-ar.hizomanga-v1.6.70.apk",
+   "size": 105886,
+   "sha256": "83f4f6fd32cb2dfa9fa6434eaab497fd3af0e61ef863a60c69ab42b6493c7a17",
+   "sources": [
+    {
+     "id": 4177563748162518441,
+     "name": "Hizo Manga",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hniscantrad",
+   "name": "HNI-Scantrad",
+   "versionName": "1.6.12",
+   "versionCode": 106012,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.hniscantrad-v1.6.12.apk",
+   "file": "tachiyomi-all.hniscantrad-v1.6.12.apk",
+   "size": 154523,
+   "sha256": "fed6e9f4b07b49abc15bac32d4213719c3eabed8a6ff5743ff132297883837d5",
+   "sources": [
+    {
+     "id": 4972198006998831006,
+     "name": "HNI-Scantrad",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.holonometria",
+   "name": "HOLONOMETRIA",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.holonometria-v1.6.1.apk",
+   "file": "tachiyomi-all.holonometria-v1.6.1.apk",
+   "size": 52875,
+   "sha256": "242e87cdebab3d85e70213049eeefddec7a296912096e35ec453a402d7aca020",
+   "sources": [
+    {
+     "id": 1334492919632049277,
+     "name": "HOLONOMETRIA",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.honeytoon",
+   "name": "Honeytoon",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.honeytoon-v1.6.3.apk",
+   "file": "tachiyomi-all.honeytoon-v1.6.3.apk",
+   "size": 74894,
+   "sha256": "89070134022c3a424a934144475e4666aa12942bb67be11c9014a2f2c8e29c6a",
+   "sources": [
+    {
+     "id": 1063521896373496908,
+     "name": "Honeytoon",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.honkaiimpact",
+   "name": "HonkaiImpact3",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.honkaiimpact-v1.6.2.apk",
+   "file": "tachiyomi-en.honkaiimpact-v1.6.2.apk",
+   "size": 79747,
+   "sha256": "d488bb9ee4b53b3648be9cb391142fd08ab3e7311d47aab735fc62e5dae7221a",
+   "sources": [
+    {
+     "id": 5652636928388608981,
+     "name": "Honkai Impact 3rd",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hyakuro",
+   "name": "Hyakuro Translations",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.hyakuro-v1.6.3.apk",
+   "file": "tachiyomi-en.hyakuro-v1.6.3.apk",
+   "size": 143047,
+   "sha256": "420435fc4a656d7887e5accd7c74810e40e4327967aaa87d1ce5bffa7ec53c06",
+   "sources": [
+    {
+     "id": 4981643024311726529,
+     "name": "Hyakuro Translations",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hypercomic",
+   "name": "HYPERCOMIC",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.hypercomic-v1.6.2.apk",
+   "file": "tachiyomi-en.hypercomic-v1.6.2.apk",
+   "size": 71743,
+   "sha256": "6c9eaf3c1ba87d84890ac41bd9b9fe262a2053925be98214a76354ab777140d0",
+   "sources": [
+    {
+     "id": 793310137619152855,
+     "name": "HYPERCOMIC",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.ithinkilikeyou",
+   "name": "I Think I Like You",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.ithinkilikeyou-v1.6.1.apk",
+   "file": "tachiyomi-all.ithinkilikeyou-v1.6.1.apk",
+   "size": 67747,
+   "sha256": "f0976da84e32fbe7593c589969cb18c50764f4f542fefcc811f94317682d481b",
+   "sources": [
+    {
+     "id": 8934072178713434939,
+     "name": "I Think I Like You",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.indianmanga",
+   "name": "IndianManga",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.indianmanga-v1.6.0.apk",
+   "file": "tachiyomi-all.indianmanga-v1.6.0.apk",
+   "size": 89387,
+   "sha256": "2d3e266e9e56ae459cfcf98e40f78fd298da0b355ade900afd8edf94eabb4031",
+   "sources": [
+    {
+     "id": 1782656309075563584,
+     "name": "IndianManga",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.infinitescan",
+   "name": "Infinite-Scan",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.infinitescan-v1.6.2.apk",
+   "file": "tachiyomi-en.infinitescan-v1.6.2.apk",
+   "size": 104887,
+   "sha256": "d1958cf1580a96c5a52e697ef386852397bdb3be8e0c25d2b3e37dece2cbd622",
+   "sources": [
+    {
+     "id": 8292631754651560785,
+     "name": "Infinite-Scan",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.inkora",
+   "name": "Inkora",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.inkora-v1.6.2.apk",
+   "file": "tachiyomi-en.inkora-v1.6.2.apk",
+   "size": 89951,
+   "sha256": "e59c07df802867920fbc5503f21edf5e7faf16ebc1e00b8cdffe051742ec89f4",
+   "sources": [
+    {
+     "id": 3924688286823005722,
+     "name": "Inkora",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.inkrush",
+   "name": "Inkwell",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-all.inkrush-v1.6.4.apk",
+   "file": "tachiyomi-all.inkrush-v1.6.4.apk",
+   "size": 85499,
+   "sha256": "1be59267ce1edcb84f801b84cf00f58a58849db5ce19732deeadb906feb588ea",
+   "sources": [
+    {
+     "id": 5752324338174300074,
+     "name": "Inkwell",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.internetarchive",
+   "name": "Internet Archive",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.internetarchive-v1.6.1.apk",
+   "file": "tachiyomi-all.internetarchive-v1.6.1.apk",
+   "size": 70327,
+   "sha256": "450f8bfe06c0e5385c1d662750ccb5ac3680592b74ca27968218c013218d9c0d",
+   "sources": [
+    {
+     "id": 1829328537302010998,
+     "name": "Internet Archive",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.iromanga",
+   "name": "Iro Manga",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.iromanga-v1.6.0.apk",
+   "file": "tachiyomi-en.iromanga-v1.6.0.apk",
+   "size": 96031,
+   "sha256": "7eabafbb1374e134dfa9bc38348f66b615b37bbc0378377d71c7d4582ae2fbad",
+   "sources": [
+    {
+     "id": 7441511735692249553,
+     "name": "Iro Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.jnovel",
+   "name": "J-Novel",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.jnovel-v1.6.3.apk",
+   "file": "tachiyomi-en.jnovel-v1.6.3.apk",
+   "size": 110583,
+   "sha256": "439d7bc607fb7ca877674d417bf77f70ce7a66d47494a8fe1b01bb9e09f27a2a",
+   "sources": [
+    {
+     "id": 2482510125735992610,
+     "name": "J-Novel",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.jagodibuja",
+   "name": "Jago Dibuja",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.jagodibuja-v1.6.2.apk",
+   "file": "tachiyomi-all.jagodibuja-v1.6.2.apk",
+   "size": 124843,
+   "sha256": "9be64925b8b560ae226b708a04436fbf15d16b3f87b72f417392f2bc898eeba7",
+   "sources": [
+    {
+     "id": 5211085235074917460,
+     "name": "Jago Dibuja",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kaijimangaonline",
+   "name": "Kaiji Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.kaijimangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.kaijimangaonline-v1.6.3.apk",
+   "size": 90131,
+   "sha256": "406a9f057c7a9ba70ce8510e3697810444ca315d2e10e9bda211095fb4098594",
+   "sources": [
+    {
+     "id": 4534836110470234374,
+     "name": "Kaiji Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kaliscansorg",
+   "name": "KaliScans.org (unoriginal)",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.kaliscansorg-v1.6.2.apk",
+   "file": "tachiyomi-en.kaliscansorg-v1.6.2.apk",
+   "size": 82879,
+   "sha256": "1caf5dca0384682dc00f21b8879082c8216b2252955668c6b88253743c214ba0",
+   "sources": [
+    {
+     "id": 1879005209022234038,
+     "name": "KaliScans.org (unoriginal)",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kappabeast",
+   "name": "Kappa Beast",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.kappabeast-v1.6.2.apk",
+   "file": "tachiyomi-en.kappabeast-v1.6.2.apk",
+   "size": 133527,
+   "sha256": "15d044517ac20ba6cff6e3b050fdea20e3f15cba637cdefca674e15ad3c52830",
+   "sources": [
+    {
+     "id": 2598579144085032375,
+     "name": "Kappa Beast",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.karhscans",
+   "name": "Karh Scans",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/1284757-0/tachiyomi-all.karhscans-v1.6.0.apk",
+   "file": "tachiyomi-all.karhscans-v1.6.0.apk",
+   "size": 92547,
+   "sha256": "32d1f3f2606be6abe4ab24ca676ab6e81c1dcf14907cdf0d0ee817fb217d7fff",
+   "sources": [
+    {
+     "id": 895722086309547224,
+     "name": "Karh Scans",
+     "lang": "ar"
+    },
+    {
+     "id": 5148381288559705053,
+     "name": "Karh Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kaynscans",
+   "name": "Kayn Scans",
+   "versionName": "1.6.44",
+   "versionCode": 106044,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.kaynscans-v1.6.44.apk",
+   "file": "tachiyomi-en.kaynscans-v1.6.44.apk",
+   "size": 109079,
+   "sha256": "e8a0ccf53014c4beeff0da15933f5c25bfa4f2450434201503a9cf124c471c5d",
+   "sources": [
+    {
+     "id": 6622233282902198923,
+     "name": "Kayn Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.keenspot",
+   "name": "keenspot",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.keenspot-v1.6.1.apk",
+   "file": "tachiyomi-en.keenspot-v1.6.1.apk",
+   "size": 57371,
+   "sha256": "1e85f3ef63f39586f39e88a78a55e6c79b37c2dbcfc121f0595af77fe8aefba6",
+   "sources": [
+    {
+     "id": 3133607736276627986,
+     "name": "Keenspot TwoKinds",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kemonocafe",
+   "name": "Kemono Café",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.kemonocafe-v1.6.0.apk",
+   "file": "tachiyomi-en.kemonocafe-v1.6.0.apk",
+   "size": 99983,
+   "sha256": "3dc3477af0e64b02233cf617b262ef05e5102fb678b3577626834b9b4019e263",
+   "sources": [
+    {
+     "id": 8676020771282634711,
+     "name": "Kemono Café",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kensscan",
+   "name": "Kensscan",
+   "versionName": "1.6.70",
+   "versionCode": 106070,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.kensscan-v1.6.70.apk",
+   "file": "tachiyomi-en.kensscan-v1.6.70.apk",
+   "size": 114246,
+   "sha256": "c121eeba88f44339acbaa2725be48c266258848783b5f006a8e8e4681bb29531",
+   "sources": [
+    {
+     "id": 8764527828239838961,
+     "name": "Kensscan",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.keroscans",
+   "name": "KeroScans",
+   "versionName": "1.6.11",
+   "versionCode": 106011,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.keroscans-v1.6.11.apk",
+   "file": "tachiyomi-en.keroscans-v1.6.11.apk",
+   "size": 117659,
+   "sha256": "51c622e6b367323d376afcc43b84383a4491e80aab578b79ac95a9ba3cf19879",
+   "sources": [
+    {
+     "id": 7842256049285233541,
+     "name": "KeroScans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kewnscans",
+   "name": "Kewn Scans",
+   "versionName": "1.6.33",
+   "versionCode": 106033,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.kewnscans-v1.6.33.apk",
+   "file": "tachiyomi-en.kewnscans-v1.6.33.apk",
+   "size": 81583,
+   "sha256": "e9ffe1fa48135fa0c3b7f6addf5e6bb8d65079f206bec8a7d9641bf96f59dfba",
+   "sources": [
+    {
+     "id": 2816768640766208312,
+     "name": "Kewn Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.killsixbilliondemons",
+   "name": "Kill Six Billion Demons",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.killsixbilliondemons-v1.6.4.apk",
+   "file": "tachiyomi-en.killsixbilliondemons-v1.6.4.apk",
+   "size": 122251,
+   "sha256": "e911c231c6e2aff4cbb07efba7b2991e9940b4e6cfae8cae3562bee21b67f851",
+   "sources": [
+    {
+     "id": 5520021760150818261,
+     "name": "KillSixBillionDemons",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kingofshojo",
+   "name": "King of Shojo",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.kingofshojo-v1.6.3.apk",
+   "file": "tachiyomi-en.kingofshojo-v1.6.3.apk",
+   "size": 85963,
+   "sha256": "81421aac182cc4c7d0a3f8b7ef6cb170eb19b233b0455e91772e9274b439c7f5",
+   "sources": [
+    {
+     "id": 9153097368891994905,
+     "name": "King of Shojo",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kitsunedawn",
+   "name": "Kitsune Dawn",
+   "versionName": "1.6.34",
+   "versionCode": 106034,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.kitsunedawn-v1.6.34.apk",
+   "file": "tachiyomi-en.kitsunedawn-v1.6.34.apk",
+   "size": 168367,
+   "sha256": "4383ba1c45cbd01dae920b082c3e0378b52b97056f694b0a5e8f78d8867bc9dc",
+   "sources": [
+    {
+     "id": 7739452864322240494,
+     "name": "Kitsune Dawn",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kodansha",
+   "name": "Kodansha",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.kodansha-v1.6.5.apk",
+   "file": "tachiyomi-en.kodansha-v1.6.5.apk",
+   "size": 66199,
+   "sha256": "0dda7c6ff5ed824d975cf0d2a19535feaa4863fae454f4173946f4216d6acb57",
+   "sources": [
+    {
+     "id": 8879500923091081231,
+     "name": "Kodansha",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.kodokustudio",
+   "name": "Kodoku Studio",
+   "versionName": "1.6.60",
+   "versionCode": 106060,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-all.kodokustudio-v1.6.60.apk",
+   "file": "tachiyomi-all.kodokustudio-v1.6.60.apk",
+   "size": 104499,
+   "sha256": "b64feb13ee9f6071c5882289dd398869e6b140994d55442d1285d41ef0c72ab0",
+   "sources": [
+    {
+     "id": 4730948540511990292,
+     "name": "Kodoku Studio",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.komix",
+   "name": "Komix",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.komix-v1.6.5.apk",
+   "file": "tachiyomi-en.komix-v1.6.5.apk",
+   "size": 93303,
+   "sha256": "d0c964e0eddc8641694b5e0ecad2bf4fdb891367875cb87a83eac3479955fe07",
+   "sources": [
+    {
+     "id": 6862842453918709699,
+     "name": "Komix",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kunmangaonline",
+   "name": "Kun Manga Online",
+   "versionName": "1.6.65",
+   "versionCode": 106065,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.kunmangaonline-v1.6.65.apk",
+   "file": "tachiyomi-en.kunmangaonline-v1.6.65.apk",
+   "size": 97659,
+   "sha256": "237130244f3e15e3665dbe42802df4a08b2a079acf32710c9c0729c4404671be",
+   "sources": [
+    {
+     "id": 7947062020376654174,
+     "name": "Kun Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kunmangacouk",
+   "name": "KunManga.co.uk",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.kunmangacouk-v1.6.1.apk",
+   "file": "tachiyomi-en.kunmangacouk-v1.6.1.apk",
+   "size": 97679,
+   "sha256": "f2ea172a686ab0caf8ae5f17afa74da967e5e8d3822ecc39c6ffbc9298050518",
+   "sources": [
+    {
+     "id": 2059091935143168125,
+     "name": "KunManga.co.uk",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kuramanga",
+   "name": "KuraManga",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.kuramanga-v1.6.5.apk",
+   "file": "tachiyomi-en.kuramanga-v1.6.5.apk",
+   "size": 101427,
+   "sha256": "e97699129cad8618b48fec7501c2ef0e8d03d4785e216261b4671c5e4a3b9815",
+   "sources": [
+    {
+     "id": 7076475127850729187,
+     "name": "KuraManga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lazymonkiscans",
+   "name": "Lazy Monki Scans",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.lazymonkiscans-v1.6.4.apk",
+   "file": "tachiyomi-en.lazymonkiscans-v1.6.4.apk",
+   "size": 170907,
+   "sha256": "690d66578c489eabe2130631a54c12c994f2c02d44d6340139a5445c7e810e38",
+   "sources": [
+    {
+     "id": 7621495388133559436,
+     "name": "Lazy Monki Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.leagueoflegends",
+   "name": "League of Legends",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.leagueoflegends-v1.6.1.apk",
+   "file": "tachiyomi-all.leagueoflegends-v1.6.1.apk",
+   "size": 105675,
+   "sha256": "9805dc1807ced0a3a63ea3c54f62eed255b454823abfb9d5f9865dde27052dbf",
+   "sources": [
+    {
+     "id": 5421383187922044761,
+     "name": "League of Legends",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.lemoon",
+   "name": "Lemoon",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-all.lemoon-v1.6.3.apk",
+   "file": "tachiyomi-all.lemoon-v1.6.3.apk",
+   "size": 63167,
+   "sha256": "847e6fb341fbf3d7ed63683e61c57de35404643c805a2b7a0cf5d4788cab3dcd",
+   "sources": [
+    {
+     "id": 2363849104410739815,
+     "name": "Lemoon",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.leslievictims",
+   "name": "Leslie&Victims",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.leslievictims-v1.6.1.apk",
+   "file": "tachiyomi-en.leslievictims-v1.6.1.apk",
+   "size": 69251,
+   "sha256": "de7d452ec5b69002b50472eb10bf67369242f7ad90625f59e8fc0b546c315db1",
+   "sources": [
+    {
+     "id": 1228130671216317629,
+     "name": "Leslie&Victims",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lezhincomics",
+   "name": "Lezhin Comics",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.lezhincomics-v1.6.1.apk",
+   "file": "tachiyomi-en.lezhincomics-v1.6.1.apk",
+   "size": 92043,
+   "sha256": "cad901ae93dcc2ee94109c4ac37ad22ebb5d0425338dbbe8f3337a6be44181ef",
+   "sources": [
+    {
+     "id": 2387624497296551118,
+     "name": "Lezhin Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.likemangas",
+   "name": "LikeMangas (unoriginal)",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/1284757-0/tachiyomi-en.likemangas-v1.6.1.apk",
+   "file": "tachiyomi-en.likemangas-v1.6.1.apk",
+   "size": 62351,
+   "sha256": "1830fa223ada66a7635114bc0ce8e205219fbcbf8ca175f4e9587e9c132b93bd",
+   "sources": [
+    {
+     "id": 4293927860953736460,
+     "name": "LikeMangas (unoriginal)",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lilymanga",
+   "name": "Lily Manga",
+   "versionName": "1.6.76",
+   "versionCode": 106076,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.lilymanga-v1.6.76.apk",
+   "file": "tachiyomi-en.lilymanga-v1.6.76.apk",
+   "size": 126082,
+   "sha256": "2b3acfbbf4371cff280e254cf24743b189dc542e67439ff319955d25d1878ace",
+   "sources": [
+    {
+     "id": 4480996639887718467,
+     "name": "Lily Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.loadingartist",
+   "name": "Loading Artist",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.loadingartist-v1.6.1.apk",
+   "file": "tachiyomi-en.loadingartist-v1.6.1.apk",
+   "size": 57635,
+   "sha256": "21e4e893c5afca41ea7c01acb4929e928f5467cbcd82d8e63de8549a8ef5926a",
+   "sources": [
+    {
+     "id": 1555415289901855998,
+     "name": "Loading Artist",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lolobun",
+   "name": "LoLoBun",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.lolobun-v1.6.2.apk",
+   "file": "tachiyomi-en.lolobun-v1.6.2.apk",
+   "size": 127035,
+   "sha256": "fb10c321f0afdd5811064306d5239ecffac73ef22093d59006c4a3481ccf1c8b",
+   "sources": [
+    {
+     "id": 5291930108967632324,
+     "name": "LoLoBun",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.lonertranslations",
+   "name": "Loner Translations",
+   "versionName": "1.6.22",
+   "versionCode": 106022,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.lonertranslations-v1.6.22.apk",
+   "file": "tachiyomi-ar.lonertranslations-v1.6.22.apk",
+   "size": 86270,
+   "sha256": "e8399d1cd4d7cc7e6853b5bfb558009cd6f2c46eff6e4455ecd28582c5671283",
+   "sources": [
+    {
+     "id": 323105186892383931,
+     "name": "Loner Translations",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.luascans",
+   "name": "Lua Scans",
+   "versionName": "1.6.56",
+   "versionCode": 106056,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.luascans-v1.6.56.apk",
+   "file": "tachiyomi-en.luascans-v1.6.56.apk",
+   "size": 84751,
+   "sha256": "f871acfe8c6ad47667713a008bbf9dba20d01fedce04f4d4a1eed8c7448d9ba7",
+   "sources": [
+    {
+     "id": 972271455406675873,
+     "name": "Lua Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.luminaretranslations",
+   "name": "Luminare Translations",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.luminaretranslations-v1.6.3.apk",
+   "file": "tachiyomi-en.luminaretranslations-v1.6.3.apk",
+   "size": 88239,
+   "sha256": "30535e50fa91e13a01646df3cbc70e6e06c0ee916681344b55fa51da9d7aaecd",
+   "sources": [
+    {
+     "id": 1698654724978495521,
+     "name": "Luminare Translations",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.lunaranime",
+   "name": "Lunar Manga",
+   "versionName": "1.6.18",
+   "versionCode": 106018,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.lunaranime-v1.6.18.apk",
+   "file": "tachiyomi-all.lunaranime-v1.6.18.apk",
+   "size": 122720,
+   "sha256": "80702675319e970dbe358c7573796c79072fd7f3435e0340f76d681074bdca5f",
+   "sources": [
+    {
+     "id": 5813468393870703615,
+     "name": "Lunar Manga",
+     "lang": "all"
+    },
+    {
+     "id": 7328677245254276970,
+     "name": "Lunar Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.luxmanga",
+   "name": "LuxManga",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.luxmanga-v1.6.5.apk",
+   "file": "tachiyomi-en.luxmanga-v1.6.5.apk",
+   "size": 75639,
+   "sha256": "52b0511e71987d03f73eb344e6b4604cbe9bca98639bf918eff215092f0932cf",
+   "sources": [
+    {
+     "id": 9066204719461145317,
+     "name": "LuxManga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.madarascans",
+   "name": "Madara Scans",
+   "versionName": "1.6.8",
+   "versionCode": 106008,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.madarascans-v1.6.8.apk",
+   "file": "tachiyomi-en.madarascans-v1.6.8.apk",
+   "size": 122019,
+   "sha256": "5142c735158433b15e2d040a012a5239f5c522424efcd57a8c744845dbf5e936",
+   "sources": [
+    {
+     "id": 9025563662441338944,
+     "name": "Madara Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.magicaltranslators",
+   "name": "Magical Translators",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.magicaltranslators-v1.6.2.apk",
+   "file": "tachiyomi-all.magicaltranslators-v1.6.2.apk",
+   "size": 80255,
+   "sha256": "fa47f434238b6aa293870a03356e0509bc9252a0284bc82419f6eb06c1cc9c17",
+   "sources": [
+    {
+     "id": 4033172788130537982,
+     "name": "Magical Translators",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.magusmanga",
+   "name": "Magus Manga",
+   "versionName": "1.6.77",
+   "versionCode": 106077,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.magusmanga-v1.6.77.apk",
+   "file": "tachiyomi-en.magusmanga-v1.6.77.apk",
+   "size": 137251,
+   "sha256": "95e6082b670975afe5589a7836528795d7728c2a5d1ee2fa71ffaa15b52dc181",
+   "sources": [
+    {
+     "id": 1589747287364201069,
+     "name": "Magus Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangaailand",
+   "name": "Manga Ai Land",
+   "versionName": "1.6.22",
+   "versionCode": 106022,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.mangaailand-v1.6.22.apk",
+   "file": "tachiyomi-ar.mangaailand-v1.6.22.apk",
+   "size": 85454,
+   "sha256": "8c7c8be25f444e305ca903941971c8c628c3aaa85854e386475c6ff13eef113a",
+   "sources": [
+    {
+     "id": 7109397520501699498,
+     "name": "Manga Ai Land",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangaball",
+   "name": "Manga Ball",
+   "versionName": "1.6.9",
+   "versionCode": 106009,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-all.mangaball-v1.6.9.apk",
+   "file": "tachiyomi-all.mangaball-v1.6.9.apk",
+   "size": 107787,
+   "sha256": "a818b0c4e462d8ddb7e70bb6bfff7e40d08f4906cc78905a7595379562e93018",
+   "sources": [
+    {
+     "id": 5763592680824441822,
+     "name": "Manga Ball",
+     "lang": "ar"
+    },
+    {
+     "id": 1448906013733277368,
+     "name": "Manga Ball",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangaclub",
+   "name": "Manga Club",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.mangaclub-v1.6.0.apk",
+   "file": "tachiyomi-all.mangaclub-v1.6.0.apk",
+   "size": 122343,
+   "sha256": "3bcfdb91c772e16185fd49b1d76e5ff7b37654594ff2406b92dd23c6fa1ac934",
+   "sources": [
+    {
+     "id": 224439213405552464,
+     "name": "Manga Club",
+     "lang": "ar"
+    },
+    {
+     "id": 2120743680974118208,
+     "name": "Manga Club",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangadass",
+   "name": "Manga Dass",
+   "versionName": "1.6.61",
+   "versionCode": 106061,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangadass-v1.6.61.apk",
+   "file": "tachiyomi-en.mangadass-v1.6.61.apk",
+   "size": 82651,
+   "sha256": "fc5aabc6e69e1f25f08d686fe0279018cbcbc7dbc7d352a2f3d5fdcbfd0a512e",
+   "sources": [
+    {
+     "id": 5571661567325096882,
+     "name": "Manga Dass",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangademon",
+   "name": "Manga Demon",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangademon-v1.6.1.apk",
+   "file": "tachiyomi-en.mangademon-v1.6.1.apk",
+   "size": 74187,
+   "sha256": "7b86ea897cbd71a6d58c20f6e68370e727307c9df7d07ceac46b60ae349c910e",
+   "sources": [
+    {
+     "id": 2900023289777642714,
+     "name": "Manga Demon",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangadistrict",
+   "name": "Manga District",
+   "versionName": "1.6.88",
+   "versionCode": 106088,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangadistrict-v1.6.88.apk",
+   "file": "tachiyomi-en.mangadistrict-v1.6.88.apk",
+   "size": 118838,
+   "sha256": "2fb120aef21a61963e8411aec585e8c650f34f9bb3737a8c79685120f4064e55",
+   "sources": [
+    {
+     "id": 2964723819258267786,
+     "name": "Manga District",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangadraft",
+   "name": "Manga Draft",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.mangadraft-v1.6.2.apk",
+   "file": "tachiyomi-all.mangadraft-v1.6.2.apk",
+   "size": 73311,
+   "sha256": "87feb47e0613a0438ad10db107444a13cfdf3243d3365f89410e7fe3184e4724",
+   "sources": [
+    {
+     "id": 6866320578550428692,
+     "name": "MangaDraft",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangaorigin",
+   "name": "Manga Origin",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-ar.mangaorigin-v1.6.2.apk",
+   "file": "tachiyomi-ar.mangaorigin-v1.6.2.apk",
+   "size": 100031,
+   "sha256": "64f7baf829cd85a4995e7afea1418bd164094bfcb54256b9b17080d4f4623f05",
+   "sources": [
+    {
+     "id": 4359631801518093704,
+     "name": "Manga Origin",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangapluscreators",
+   "name": "MANGA Plus Creators by SHUEISHA",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.mangapluscreators-v1.6.2.apk",
+   "file": "tachiyomi-all.mangapluscreators-v1.6.2.apk",
+   "size": 84179,
+   "sha256": "022e312d2f2aa7e4544d7270df94b246bdda21c4111d5bbfe7dc222fa5f22bcd",
+   "sources": [
+    {
+     "id": 4994699950662723787,
+     "name": "MANGA Plus Creators by SHUEISHA",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangaplustv",
+   "name": "MANGA Plus TV (unoriginal)",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.mangaplustv-v1.6.0.apk",
+   "file": "tachiyomi-all.mangaplustv-v1.6.0.apk",
+   "size": 99619,
+   "sha256": "bb9d0a48b4e13272eee91d5f9ddc14bd700fa200fdad4ed5d7124b48cd225a1d",
+   "sources": [
+    {
+     "id": 8305105082034743630,
+     "name": "MANGA Plus TV (unoriginal)",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangauno",
+   "name": "Manga.uno",
+   "versionName": "1.6.6",
+   "versionCode": 106006,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangauno-v1.6.6.apk",
+   "file": "tachiyomi-en.mangauno-v1.6.6.apk",
+   "size": 98199,
+   "sha256": "2c37324c2282a888780124aff2288976da91f45941a989a22f04e7a9b0237495",
+   "sources": [
+    {
+     "id": 4237239660432093896,
+     "name": "Manga.uno",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangaar",
+   "name": "MangaAR",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.mangaar-v1.6.3.apk",
+   "file": "tachiyomi-ar.mangaar-v1.6.3.apk",
+   "size": 81183,
+   "sha256": "da417dac19dd313781dc2b6ab18dfa6ca1ab6a57e332ba78d38fd8145cfc3409",
+   "sources": [
+    {
+     "id": 262751737011215494,
+     "name": "مانغا عربي",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangabat",
+   "name": "Mangabat",
+   "versionName": "1.6.30",
+   "versionCode": 106030,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangabat-v1.6.30.apk",
+   "file": "tachiyomi-en.mangabat-v1.6.30.apk",
+   "size": 83915,
+   "sha256": "56dd5ad7cbd6bc1374c15d66a4a6ee3956f235155ada8e43aa2624c9b754de7c",
+   "sources": [
+    {
+     "id": 4215511432986138970,
+     "name": "Mangabat",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangablaze",
+   "name": "MangaBlaze",
+   "versionName": "1.6.69",
+   "versionCode": 106069,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangablaze-v1.6.69.apk",
+   "file": "tachiyomi-en.mangablaze-v1.6.69.apk",
+   "size": 151406,
+   "sha256": "634f70df1955925a029c8a9ee9f62e09f31252d165ffe4f883c3dc1fa7558aaa",
+   "sources": [
+    {
+     "id": 6145388266378605164,
+     "name": "MangaBlaze",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangabolt",
+   "name": "MangaBolt",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.mangabolt-v1.6.2.apk",
+   "file": "tachiyomi-en.mangabolt-v1.6.2.apk",
+   "size": 68447,
+   "sha256": "83f940dec7f816e662aad22f1f8baa44d661d22f1985fca5c3707416584d0b97",
+   "sources": [
+    {
+     "id": 2479028501198536052,
+     "name": "MangaBolt",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangacherri",
+   "name": "MangaCherri",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangacherri-v1.6.2.apk",
+   "file": "tachiyomi-en.mangacherri-v1.6.2.apk",
+   "size": 84699,
+   "sha256": "f0dac898c5bab31f1d09f9ec433d5add671d2199d7317c281ba2e5b2c6538098",
+   "sources": [
+    {
+     "id": 9127501903906189261,
+     "name": "MangaCherri",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangack",
+   "name": "Mangack",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangack-v1.6.2.apk",
+   "file": "tachiyomi-en.mangack-v1.6.2.apk",
+   "size": 64795,
+   "sha256": "4a7772bae44ef5ac5f36871928072c1ab22abf3a7a11c422feea1836801a8811",
+   "sources": [
+    {
+     "id": 7208855238528281651,
+     "name": "Mangack",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangacloud",
+   "name": "MangaCloud",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.mangacloud-v1.6.4.apk",
+   "file": "tachiyomi-ar.mangacloud-v1.6.4.apk",
+   "size": 78023,
+   "sha256": "f3014966566e2e13fa4521c8746e464dd82fda02834ec0b554b8cbe7c5e9e6ec",
+   "sources": [
+    {
+     "id": 1630897072449336068,
+     "name": "MangaCloud",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangade",
+   "name": "MangaDE",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangade-v1.6.2.apk",
+   "file": "tachiyomi-en.mangade-v1.6.2.apk",
+   "size": 80383,
+   "sha256": "987137acd907532be832a972e4ae9b1cbac544edd8385081399671ebe8f32fcc",
+   "sources": [
+    {
+     "id": 3447999145778061665,
+     "name": "MangaDE",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangadex",
+   "name": "MangaDex",
+   "versionName": "1.6.9",
+   "versionCode": 106009,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.mangadex-v1.6.9.apk",
+   "file": "tachiyomi-all.mangadex-v1.6.9.apk",
+   "size": 118194,
+   "sha256": "2861e4d1407dd697ba016af584b0a0b846a524e7d8f20948e2237bd87af55d04",
+   "sources": [
+    {
+     "id": 6404943692147160087,
+     "name": "MangaDex",
+     "lang": "all"
+    },
+    {
+     "id": 3339599426223341161,
+     "name": "MangaDex",
+     "lang": "ar"
+    },
+    {
+     "id": 2499283573021220255,
+     "name": "MangaDex",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangadna",
+   "name": "MangaDNA",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.mangadna-v1.6.4.apk",
+   "file": "tachiyomi-all.mangadna-v1.6.4.apk",
+   "size": 74767,
+   "sha256": "a2b02d9973b48b7e04dd2c515a4c46ad56039fad84e68e023fd1dc4acc03c1f2",
+   "sources": [
+    {
+     "id": 5181311401760417052,
+     "name": "MangaDNA",
+     "lang": "en"
+    },
+    {
+     "id": 6255493077716027174,
+     "name": "MangaDNA",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangafreak",
+   "name": "Mangafreak",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.mangafreak-v1.6.2.apk",
+   "file": "tachiyomi-en.mangafreak-v1.6.2.apk",
+   "size": 75391,
+   "sha256": "2d4b1813c3ba26c6fe598e685a0835eb865c23207cf7ed8f909ab67dbe8e9ca0",
+   "sources": [
+    {
+     "id": 1201694572804778862,
+     "name": "Mangafreak",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangarawclub",
+   "name": "MangaGeko",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.mangarawclub-v1.6.3.apk",
+   "file": "tachiyomi-en.mangarawclub-v1.6.3.apk",
+   "size": 85607,
+   "sha256": "75c82eba2d360c607c8546d4195e3dd7cf0a58e17e7f007f97b17d396b7ee93a",
+   "sources": [
+    {
+     "id": 734865402529567092,
+     "name": "MangaGeko",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangabuddy",
+   "name": "MangaK",
+   "versionName": "1.6.47",
+   "versionCode": 106047,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/de7742e/tachiyomi-en.mangabuddy-v1.6.47.apk",
+   "file": "tachiyomi-en.mangabuddy-v1.6.47.apk",
+   "size": 104291,
+   "sha256": "34d513d5b1bf980811757649d3026f0304d74f06c3100b4c33ef12156559b61e",
+   "sources": [
+    {
+     "id": 5020395055978987501,
+     "name": "MangaK",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangakakalot",
+   "name": "Mangakakalot",
+   "versionName": "1.6.33",
+   "versionCode": 106033,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangakakalot-v1.6.33.apk",
+   "file": "tachiyomi-en.mangakakalot-v1.6.33.apk",
+   "size": 129391,
+   "sha256": "414beaf66cd16b14f27e7ee8f17821681cb91476e7530d52d0c09b4d69a79e54",
+   "sources": [
+    {
+     "id": 2528986671771677900,
+     "name": "Mangakakalot",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangakatana",
+   "name": "MangaKatana",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.mangakatana-v1.6.4.apk",
+   "file": "tachiyomi-en.mangakatana-v1.6.4.apk",
+   "size": 64447,
+   "sha256": "38f301491af03bb3e325dfb50a4605b1a29670d8bee3afea91763810188dfa2e",
+   "sources": [
+    {
+     "id": 3170561626848540385,
+     "name": "MangaKatana",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.rawkumame",
+   "name": "MangaMachina",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/1284757-0/tachiyomi-all.rawkumame-v1.6.5.apk",
+   "file": "tachiyomi-all.rawkumame-v1.6.5.apk",
+   "size": 91935,
+   "sha256": "42297d1db0fc411aa334ce44743cb26b45aa6a4869d72000fb4bf0f408cb7056",
+   "sources": [
+    {
+     "id": 5509878196968851775,
+     "name": "MangaMachina",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangamikan",
+   "name": "MangaMikan (unoriginal)",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangamikan-v1.6.0.apk",
+   "file": "tachiyomi-en.mangamikan-v1.6.0.apk",
+   "size": 91047,
+   "sha256": "85cbc609c2d5e345b80cc5ecae4da759bdbe6f5d189d0b1bd8dec906083c8e70",
+   "sources": [
+    {
+     "id": 6285849454370177738,
+     "name": "MangaMikan (unoriginal)",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manganow",
+   "name": "MangaNow",
+   "versionName": "1.6.7",
+   "versionCode": 106007,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.manganow-v1.6.7.apk",
+   "file": "tachiyomi-en.manganow-v1.6.7.apk",
+   "size": 84067,
+   "sha256": "f559d435e558d564fbb4e350627a35709c4e2196ff8c2246d54db477abe96682",
+   "sources": [
+    {
+     "id": 855054225815309342,
+     "name": "MangaNow",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangapill",
+   "name": "MangaPill",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangapill-v1.6.1.apk",
+   "file": "tachiyomi-en.mangapill-v1.6.1.apk",
+   "size": 69179,
+   "sha256": "dcf605436f09dad730669fcc2380429919147c2aa450025845d405ec978ef3f1",
+   "sources": [
+    {
+     "id": 8448310129093543312,
+     "name": "MangaPill",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangarabi",
+   "name": "Mangarabi",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.mangarabi-v1.6.0.apk",
+   "file": "tachiyomi-ar.mangarabi-v1.6.0.apk",
+   "size": 138647,
+   "sha256": "a300651697a16d314f8675785ccfc504a88a2b31f541b34c74b9f7e9e1c8c2a7",
+   "sources": [
+    {
+     "id": 3769621183183611390,
+     "name": "Mangarabi",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangastash",
+   "name": "Mangastash",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mangastash-v1.6.3.apk",
+   "file": "tachiyomi-en.mangastash-v1.6.3.apk",
+   "size": 90455,
+   "sha256": "1eeec09edf97d0a60a947a65da5f4d504cbc907f22d4601cfa6da74e49a9c8e5",
+   "sources": [
+    {
+     "id": 5621160175015051314,
+     "name": "Mangastash",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangaswat",
+   "name": "MangaSwat",
+   "versionName": "1.6.66",
+   "versionCode": 106066,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.mangaswat-v1.6.66.apk",
+   "file": "tachiyomi-ar.mangaswat-v1.6.66.apk",
+   "size": 84587,
+   "sha256": "62c32489770034296760a5ce12daaff1b2788df1cb364331ce180f5c0060f76d",
+   "sources": [
+    {
+     "id": 7657007209499352344,
+     "name": "MangaSwat",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangataro",
+   "name": "MangaTaro",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.mangataro-v1.6.3.apk",
+   "file": "tachiyomi-all.mangataro-v1.6.3.apk",
+   "size": 111498,
+   "sha256": "8f42766b01dc9438ea49bae92eed366fe4ebc73ac55a53acd5180af0169dad08",
+   "sources": [
+    {
+     "id": 8358097306709528603,
+     "name": "MangaTaro",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangatellers",
+   "name": "Mangatellers",
+   "versionName": "1.6.8",
+   "versionCode": 106008,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/8ca05b7/tachiyomi-en.mangatellers-v1.6.8.apk",
+   "file": "tachiyomi-en.mangatellers-v1.6.8.apk",
+   "size": 68051,
+   "sha256": "ed257a48e903960fa3ccb54413ab470fc02b5a4d1c4b6cca351e3a019ed80957",
+   "sources": [
+    {
+     "id": 3478835885302345699,
+     "name": "Mangatellers",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangatik",
+   "name": "MangaTik",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.mangatik-v1.6.2.apk",
+   "file": "tachiyomi-ar.mangatik-v1.6.2.apk",
+   "size": 99631,
+   "sha256": "f195f6ed5a7e162295e42622791853ca1b9cd58282588589eda2ed3893c96b4a",
+   "sources": [
+    {
+     "id": 7080835850401649994,
+     "name": "MangaTik",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangatime",
+   "name": "MangaTime",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-ar.mangatime-v1.6.3.apk",
+   "file": "tachiyomi-ar.mangatime-v1.6.3.apk",
+   "size": 99911,
+   "sha256": "161d95fdc4e94fc82d83ce754379565e81320f909bec6d6de23c6f2ceef38ea5",
+   "sources": [
+    {
+     "id": 215553151312092548,
+     "name": "MangaTime",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangatoon",
+   "name": "MangaToon (Limited)",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.mangatoon-v1.6.5.apk",
+   "file": "tachiyomi-all.mangatoon-v1.6.5.apk",
+   "size": 84135,
+   "sha256": "77e28b9768d9afbb0e42c894d360db509753f6d4f85631ef5bd77ee37bac7681",
+   "sources": [
+    {
+     "id": 4795663388852759880,
+     "name": "MangaToon (Limited)",
+     "lang": "en"
+    },
+    {
+     "id": 1468518519731863485,
+     "name": "MangaToon (Limited)",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangatuk",
+   "name": "MangaTuk",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-ar.mangatuk-v1.6.1.apk",
+   "file": "tachiyomi-ar.mangatuk-v1.6.1.apk",
+   "size": 68931,
+   "sha256": "950672fe116aa970edc85ef7b5e674066515f78479802926750f101fb1487070",
+   "sources": [
+    {
+     "id": 6924751245735287034,
+     "name": "MangaTuk",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.manhatok",
+   "name": "Manhatok",
+   "versionName": "1.6.23",
+   "versionCode": 106023,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.manhatok-v1.6.23.apk",
+   "file": "tachiyomi-ar.manhatok-v1.6.23.apk",
+   "size": 81438,
+   "sha256": "12524281b8862644c19345dca31a5bf9f8a307893a520bc22d2d4b89fac7bf4d",
+   "sources": [
+    {
+     "id": 743599002989616408,
+     "name": "Manhatok",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhuahot",
+   "name": "ManhuaHot",
+   "versionName": "1.6.70",
+   "versionCode": 106070,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.manhuahot-v1.6.70.apk",
+   "file": "tachiyomi-en.manhuahot-v1.6.70.apk",
+   "size": 147498,
+   "sha256": "5b4c295f24bea02ab7a36e204abd64b6b7652098f3fac041937a6829f2186c27",
+   "sources": [
+    {
+     "id": 7638481723868333116,
+     "name": "ManhuaHot",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhuaplusorg",
+   "name": "ManhuaPlus (Unoriginal)",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.manhuaplusorg-v1.6.1.apk",
+   "file": "tachiyomi-en.manhuaplusorg-v1.6.1.apk",
+   "size": 71643,
+   "sha256": "b1a63e26a437d316df3f81df6fc79908a97f3b3f98151aad657c0822163a9501",
+   "sources": [
+    {
+     "id": 5075089422240578347,
+     "name": "ManhuaPlus (Unoriginal)",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhuaplustop",
+   "name": "ManhuaPlus.top",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.manhuaplustop-v1.6.2.apk",
+   "file": "tachiyomi-en.manhuaplustop-v1.6.2.apk",
+   "size": 71911,
+   "sha256": "098872bcfc5aea9ba7142a28e3f1fe34d0ef12952cd2b759d33730e3b15013f9",
+   "sources": [
+    {
+     "id": 8481144117764948107,
+     "name": "ManhuaPlus.top",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhuatop",
+   "name": "ManhuaTop",
+   "versionName": "1.6.62",
+   "versionCode": 106062,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.manhuatop-v1.6.62.apk",
+   "file": "tachiyomi-en.manhuatop-v1.6.62.apk",
+   "size": 110611,
+   "sha256": "a16df2c36437f9b9a54fc2996c81688a2c0cddf8feee250ab086d0ba6a9eaeca",
+   "sources": [
+    {
+     "id": 1903782575226230108,
+     "name": "ManhuaTop",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhuausunoriginal",
+   "name": "ManhuaUS (Unoriginal)",
+   "versionName": "1.6.69",
+   "versionCode": 106069,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.manhuausunoriginal-v1.6.69.apk",
+   "file": "tachiyomi-en.manhuausunoriginal-v1.6.69.apk",
+   "size": 127354,
+   "sha256": "5f2f349abca4554fd9f8bde8f88b28f9402409d6f0c5f88b9a4aff2e57549d68",
+   "sources": [
+    {
+     "id": 2037138148945354088,
+     "name": "ManhuaUS (Unoriginal)",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwabuddy",
+   "name": "ManhwaBuddy",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.manhwabuddy-v1.6.4.apk",
+   "file": "tachiyomi-en.manhwabuddy-v1.6.4.apk",
+   "size": 81503,
+   "sha256": "ad64acd822aa33bfafe0ebf9943fe619148c08609f03bc7ec61bd3df138bfba0",
+   "sources": [
+    {
+     "id": 397029358682805931,
+     "name": "ManhwaBuddy",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaddict",
+   "name": "Manhwaddict",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.manhwaddict-v1.6.2.apk",
+   "file": "tachiyomi-en.manhwaddict-v1.6.2.apk",
+   "size": 70703,
+   "sha256": "88a578a83245491e67aad6d038f6a37eb77c448be10860660e95e0d0b16adea0",
+   "sources": [
+    {
+     "id": 562792527363909585,
+     "name": "Manhwaddict",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaclan",
+   "name": "ManhwaFan",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.manhwaclan-v1.6.1.apk",
+   "file": "tachiyomi-en.manhwaclan-v1.6.1.apk",
+   "size": 108095,
+   "sha256": "5941af639c192283a3b50b07932dcf687a358593b4d14cc89ccde61396ce6a51",
+   "sources": [
+    {
+     "id": 3313733609433811176,
+     "name": "ManhwaFan",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwagalaxy",
+   "name": "ManhwaGalaxy",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.manhwagalaxy-v1.6.2.apk",
+   "file": "tachiyomi-en.manhwagalaxy-v1.6.2.apk",
+   "size": 66727,
+   "sha256": "80391c83fdb6a541a21563a0b01c2ff84c1a0305ef7b21b8c32525b8f96ec604",
+   "sources": [
+    {
+     "id": 7576857265985588198,
+     "name": "ManhwaGalaxy",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaonline",
+   "name": "ManhwaOnline",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-en.manhwaonline-v1.6.2.apk",
+   "file": "tachiyomi-en.manhwaonline-v1.6.2.apk",
+   "size": 66847,
+   "sha256": "4bcc8bb0cba1d163ef262625ecc0a57a1b6d71c78397ee4c26e2318272476498",
+   "sources": [
+    {
+     "id": 6460882153975501439,
+     "name": "ManhwaOnline",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaz",
+   "name": "ManhwaZ",
+   "versionName": "1.6.45",
+   "versionCode": 106045,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.manhwaz-v1.6.45.apk",
+   "file": "tachiyomi-en.manhwaz-v1.6.45.apk",
+   "size": 77427,
+   "sha256": "43b3ddb169ccd691f4031a4ecf13c40c25312f355618ef3853c46e046647d908",
+   "sources": [
+    {
+     "id": 651625426989893977,
+     "name": "ManhwaZ",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.manta",
+   "name": "Manta Comics",
+   "versionName": "1.6.14",
+   "versionCode": 106014,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.manta-v1.6.14.apk",
+   "file": "tachiyomi-all.manta-v1.6.14.apk",
+   "size": 89991,
+   "sha256": "c54ea000e3bac434b6d2fd3edece43b8bf1097952a2694b8ffee04b1df0402ae",
+   "sources": [
+    {
+     "id": 8753096034341798862,
+     "name": "Manta",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mayotune",
+   "name": "MayoTune",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.mayotune-v1.6.2.apk",
+   "file": "tachiyomi-all.mayotune-v1.6.2.apk",
+   "size": 72255,
+   "sha256": "216fe03e6f5e7d82e707761584af12fa20562b959e6a02877fa560d087fdf681",
+   "sources": [
+    {
+     "id": 1480743237782384863,
+     "name": "MayoTune",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.megatokyo",
+   "name": "Megatokyo",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.megatokyo-v1.6.1.apk",
+   "file": "tachiyomi-en.megatokyo-v1.6.1.apk",
+   "size": 65955,
+   "sha256": "c27c321ec8ecd4895161712cf4cca66deff394037b105db4a271500e63dacffc",
+   "sources": [
+    {
+     "id": 2609498548705590664,
+     "name": "Megatokyo",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mistscans",
+   "name": "Mist Scans",
+   "versionName": "1.6.37",
+   "versionCode": 106037,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mistscans-v1.6.37.apk",
+   "file": "tachiyomi-en.mistscans-v1.6.37.apk",
+   "size": 115339,
+   "sha256": "28b47316034196bb5b1781feae77e4080b95f7f55af02a5abf729687162d8c72",
+   "sources": [
+    {
+     "id": 5732165121603348598,
+     "name": "Mist Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.monochromescans",
+   "name": "Monochrome Scans",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.monochromescans-v1.6.1.apk",
+   "file": "tachiyomi-en.monochromescans-v1.6.1.apk",
+   "size": 65859,
+   "sha256": "2c85cea6974756ee5b1fb18334b8309d3c4d4ba69a048ae494c3644ee00be46f",
+   "sources": [
+    {
+     "id": 6808348229250819000,
+     "name": "Monochrome Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.murim",
+   "name": "Murim",
+   "versionName": "1.6.24",
+   "versionCode": 106024,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.murim-v1.6.24.apk",
+   "file": "tachiyomi-ar.murim-v1.6.24.apk",
+   "size": 82134,
+   "sha256": "160beda17122bbc0f1027063212c06734485025b1a0b85bcd61c40af77dbd8b2",
+   "sources": [
+    {
+     "id": 4966914277555229831,
+     "name": "Murim",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mymangalist",
+   "name": "MyMangaList",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.mymangalist-v1.6.2.apk",
+   "file": "tachiyomi-en.mymangalist-v1.6.2.apk",
+   "size": 69447,
+   "sha256": "84f710fb47d9060c5494e3f81cb72613836496c82bb69ea45b58c0b675837c10",
+   "sources": [
+    {
+     "id": 623462228636558691,
+     "name": "MyMangaList",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.neonichiban",
+   "name": "Neon Ichiban",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.neonichiban-v1.6.0.apk",
+   "file": "tachiyomi-en.neonichiban-v1.6.0.apk",
+   "size": 81327,
+   "sha256": "f7ef597451bffb84a5b0ed438687c33106a0440decb07f37a12a4d3ba298dbe5",
+   "sources": [
+    {
+     "id": 4552214939770602627,
+     "name": "Neon Ichiban",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.nexcomic",
+   "name": "NexComic",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.nexcomic-v1.6.4.apk",
+   "file": "tachiyomi-en.nexcomic-v1.6.4.apk",
+   "size": 103799,
+   "sha256": "e5c825e380f0d0305f4f883845e96719b52b8bd2e23e9d4840e624b82a202799",
+   "sources": [
+    {
+     "id": 3024771939240549070,
+     "name": "NexComic",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.nijitranslations",
+   "name": "Niji Translations",
+   "versionName": "1.6.69",
+   "versionCode": 106069,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.nijitranslations-v1.6.69.apk",
+   "file": "tachiyomi-ar.nijitranslations-v1.6.69.apk",
+   "size": 120218,
+   "sha256": "d3c0b4dacb2c12be3ab7363d49f3e6d5ca7dee7e2a2a8e7d3b7edd2cdfe88c2b",
+   "sources": [
+    {
+     "id": 2102294221965772686,
+     "name": "Niji Translations",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ninkocomics",
+   "name": "Ninko Comics",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-1/tachiyomi-en.ninkocomics-v1.6.4.apk",
+   "file": "tachiyomi-en.ninkocomics-v1.6.4.apk",
+   "size": 129623,
+   "sha256": "03769d204628c1d2c16937f8a2f1a62ab00450cd10b2f4b74832971e0db1ad96",
+   "sources": [
+    {
+     "id": 6441436063565688111,
+     "name": "Ninko Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.novatoon",
+   "name": "Novatoon",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.novatoon-v1.6.3.apk",
+   "file": "tachiyomi-en.novatoon-v1.6.3.apk",
+   "size": 130279,
+   "sha256": "a464ae049e7d6d1a2658929058c218749a0457995a6f90549fa02ad3fbe58c9f",
+   "sources": [
+    {
+     "id": 3254222168243176446,
+     "name": "Novatoon",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.nuviatoon",
+   "name": "Nuvia Toon",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.nuviatoon-v1.6.5.apk",
+   "file": "tachiyomi-en.nuviatoon-v1.6.5.apk",
+   "size": 115319,
+   "sha256": "bd76737d5dec0893631ea1d6e70f0e8b1e0f92643185c753d220d4f339c65762",
+   "sources": [
+    {
+     "id": 9071935154458913856,
+     "name": "Nuvia Toon",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.nuxscans",
+   "name": "Nux Scans",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-1/tachiyomi-en.nuxscans-v1.6.2.apk",
+   "file": "tachiyomi-en.nuxscans-v1.6.2.apk",
+   "size": 61851,
+   "sha256": "1909984e65f6cb1a0d6214cc3c888eb7f0632af99de0fcfa75f5263fcbfff76e",
+   "sources": [
+    {
+     "id": 5854986367394591788,
+     "name": "Nux Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.nyanukafe",
+   "name": "Nyanu Kafe",
+   "versionName": "1.6.34",
+   "versionCode": 106034,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.nyanukafe-v1.6.34.apk",
+   "file": "tachiyomi-en.nyanukafe-v1.6.34.apk",
+   "size": 75619,
+   "sha256": "77651256a28a6cba6537e6926a2b6fcc651e437b9310b866c534f617b3b7486b",
+   "sources": [
+    {
+     "id": 3025454996745441538,
+     "name": "Nyanu Kafe",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.nyraxmanga",
+   "name": "Nyrax Manga",
+   "versionName": "1.6.31",
+   "versionCode": 106031,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.nyraxmanga-v1.6.31.apk",
+   "file": "tachiyomi-en.nyraxmanga-v1.6.31.apk",
+   "size": 132719,
+   "sha256": "158cc3b6c853d3be20f94be116fee43bca82361b10137c0eb3cb6d40cc6aa7ce",
+   "sources": [
+    {
+     "id": 475657908968876226,
+     "name": "Nyrax Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.nyxscans",
+   "name": "Nyx Scans",
+   "versionName": "1.6.37",
+   "versionCode": 106037,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.nyxscans-v1.6.37.apk",
+   "file": "tachiyomi-en.nyxscans-v1.6.37.apk",
+   "size": 117667,
+   "sha256": "a53fafd5409e1364945c3d37ff9988dd1df59d4ff2843f4af2618c5f7beebb34",
+   "sources": [
+    {
+     "id": 419822582289753882,
+     "name": "Nyx Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.otranslations",
+   "name": "O Translations",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-1/tachiyomi-en.otranslations-v1.6.2.apk",
+   "file": "tachiyomi-en.otranslations-v1.6.2.apk",
+   "size": 79299,
+   "sha256": "e95a4e10a3c41ec7c44ab402f1dc7b2e655b9fd44036f16038538120ad92361c",
+   "sources": [
+    {
+     "id": 8863679261776988936,
+     "name": "O Translations",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ocecomic",
+   "name": "OceComic",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.ocecomic-v1.6.2.apk",
+   "file": "tachiyomi-en.ocecomic-v1.6.2.apk",
+   "size": 91619,
+   "sha256": "b023970a13b21e509f2eedd59e3e514c1eb6b5d38adb7aebaafd0740a5850573",
+   "sources": [
+    {
+     "id": 2461381064825938556,
+     "name": "OceComic",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.oduto",
+   "name": "Oduto",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-ar.oduto-v1.6.2.apk",
+   "file": "tachiyomi-ar.oduto-v1.6.2.apk",
+   "size": 90963,
+   "sha256": "596d9684abeb0ec9896778285d7a66f7be3c8d2627750ec333f49604ed280885",
+   "sources": [
+    {
+     "id": 1862668423724227387,
+     "name": "Oduto",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.azuki",
+   "name": "Omoi",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.azuki-v1.6.4.apk",
+   "file": "tachiyomi-en.azuki-v1.6.4.apk",
+   "size": 84115,
+   "sha256": "a263a725b077a95d9d574eca48ac7bbd4f4a9c08b9bde9c05d154d0a3f308d3f",
+   "sources": [
+    {
+     "id": 8195282477201261072,
+     "name": "Omoi",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.onepiecefans",
+   "name": "One Piece Fans",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.onepiecefans-v1.6.2.apk",
+   "file": "tachiyomi-all.onepiecefans-v1.6.2.apk",
+   "size": 69703,
+   "sha256": "64d2dfe61abc15372b9bc19a36b763c60bc2b613074f195736037992297ab331",
+   "sources": [
+    {
+     "id": 6602141352900990132,
+     "name": "One Piece Fans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.onepunchmanonline",
+   "name": "One Punch Man Online",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.onepunchmanonline-v1.6.5.apk",
+   "file": "tachiyomi-en.onepunchmanonline-v1.6.5.apk",
+   "size": 153383,
+   "sha256": "9b501e3c422b5632963ac144bf37ec7b4ad3f824bc7f85e2800e6df2c7a3c149",
+   "sources": [
+    {
+     "id": 897097334505121559,
+     "name": "One Punch Man Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.onma",
+   "name": "Onma",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.onma-v1.6.4.apk",
+   "file": "tachiyomi-ar.onma-v1.6.4.apk",
+   "size": 80903,
+   "sha256": "6d76d3aee4282d2e69f76c49f445877b333d8ef57dbe7259c2287c0cedc8eb31",
+   "sources": [
+    {
+     "id": 335499577904379512,
+     "name": "مانجا اون لاين",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.oots",
+   "name": "oots",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.oots-v1.6.1.apk",
+   "file": "tachiyomi-en.oots-v1.6.1.apk",
+   "size": 98163,
+   "sha256": "586e9e91f49a6bf5365fa0870407af0e44c80412b8642e043cd73853af418704",
+   "sources": [
+    {
+     "id": 6973362428290892964,
+     "name": "The Order Of The Stick (OOTS)",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.orionscans",
+   "name": "Orion Scans",
+   "versionName": "1.6.33",
+   "versionCode": 106033,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.orionscans-v1.6.33.apk",
+   "file": "tachiyomi-en.orionscans-v1.6.33.apk",
+   "size": 140991,
+   "sha256": "a2aa9622538966d3c57d0a28ef65bdfce57367c2d5eb9659b84c758f71d9a67a",
+   "sources": [
+    {
+     "id": 7776050777496310004,
+     "name": "Orion Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.oriyami",
+   "name": "OriYami",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.oriyami-v1.6.3.apk",
+   "file": "tachiyomi-en.oriyami-v1.6.3.apk",
+   "size": 85327,
+   "sha256": "78b61f505cb6e88c489785de115607fb4f01a1ca2376e5fdad77ccee1be8bca0",
+   "sources": [
+    {
+     "id": 3786594066286839843,
+     "name": "OriYami",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.palscans",
+   "name": "PALScans",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.palscans-v1.6.0.apk",
+   "file": "tachiyomi-all.palscans-v1.6.0.apk",
+   "size": 76222,
+   "sha256": "e02739d4b16d7589c41701a335d0b48af8d7419e286bcb2e98e913740fb2a9c1",
+   "sources": [
+    {
+     "id": 7143838905936492333,
+     "name": "PALScans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.patchfriday",
+   "name": "Patch Friday",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.patchfriday-v1.6.2.apk",
+   "file": "tachiyomi-en.patchfriday-v1.6.2.apk",
+   "size": 74775,
+   "sha256": "a3bebce3d08383f26a167367350b0e62bf9a3ee7a0362a5736c1cca1346bc096",
+   "sources": [
+    {
+     "id": 5782663927698937256,
+     "name": "Patch Friday",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.peachbl",
+   "name": "Peach BL",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.peachbl-v1.6.3.apk",
+   "file": "tachiyomi-ar.peachbl-v1.6.3.apk",
+   "size": 107427,
+   "sha256": "2185313b9274e1eb27fd1f420f3ff2cd1c7483fd62ab5f570a40056f797d344e",
+   "sources": [
+    {
+     "id": 1091157818486681267,
+     "name": "Peach BL",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.philiascans",
+   "name": "Philia Scans",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.philiascans-v1.6.5.apk",
+   "file": "tachiyomi-en.philiascans-v1.6.5.apk",
+   "size": 133619,
+   "sha256": "13afe15842e54945c16a02135ecb2439799760a895bfeb1c9fd8ea53df547fe7",
+   "sources": [
+    {
+     "id": 5404809838386240671,
+     "name": "Philia Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.plumics",
+   "name": "Plumics",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.plumics-v1.6.2.apk",
+   "file": "tachiyomi-all.plumics-v1.6.2.apk",
+   "size": 98711,
+   "sha256": "2c2d7e02c0376c5c4cbc6758e73ba4183b1510de11b8715740f66e19197f1f44",
+   "sources": [
+    {
+     "id": 6032776058439691872,
+     "name": "Plumics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.pratilipicomics",
+   "name": "Pratilipi Comics",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.pratilipicomics-v1.6.0.apk",
+   "file": "tachiyomi-all.pratilipicomics-v1.6.0.apk",
+   "size": 101391,
+   "sha256": "90712a3607476db0e0d4f941a3f84865168b2144aacc29bde3ae6f2ccd07b662",
+   "sources": [
+    {
+     "id": 3754657473776987470,
+     "name": "Pratilipi Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.projectsuki",
+   "name": "Project Suki",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.projectsuki-v1.6.3.apk",
+   "file": "tachiyomi-all.projectsuki-v1.6.3.apk",
+   "size": 85343,
+   "sha256": "7ed9d3f01f4d45361a52eb4d6a6964e3c614c72c82a9178a1bb6ff84db71f72d",
+   "sources": [
+    {
+     "id": 8965918600406781666,
+     "name": "Project Suki",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.qiscans",
+   "name": "Qi Scans",
+   "versionName": "1.6.6",
+   "versionCode": 106006,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/1284757-0/tachiyomi-en.qiscans-v1.6.6.apk",
+   "file": "tachiyomi-en.qiscans-v1.6.6.apk",
+   "size": 89459,
+   "sha256": "4fd37715741f90f010c5c5276e6ce8d1920442d27ea85be4cada18950df08794",
+   "sources": [
+    {
+     "id": 5806040666300479660,
+     "name": "QiScans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.qtoonunoriginal",
+   "name": "Qtoon (unoriginal)",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.qtoonunoriginal-v1.6.3.apk",
+   "file": "tachiyomi-all.qtoonunoriginal-v1.6.3.apk",
+   "size": 97447,
+   "sha256": "04cdc80933a29b458e6bef816b2cd3f3e2cd76403dd0c87830db66be7edd0535",
+   "sources": [
+    {
+     "id": 7737368858056367259,
+     "name": "Qtoon (unoriginal)",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.questionablecontent",
+   "name": "Questionable Content",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.questionablecontent-v1.6.4.apk",
+   "file": "tachiyomi-en.questionablecontent-v1.6.4.apk",
+   "size": 68443,
+   "sha256": "139d0e6ccbd7fece2b0a37c1526dceebeceba178543e5d02baebaa14b6851d42",
+   "sources": [
+    {
+     "id": 5564060716297760161,
+     "name": "Questionable Content",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.pmscans",
+   "name": "Rackus",
+   "versionName": "1.6.10",
+   "versionCode": 106010,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.pmscans-v1.6.10.apk",
+   "file": "tachiyomi-en.pmscans-v1.6.10.apk",
+   "size": 88483,
+   "sha256": "436055169717551714c4a34750a85d3c4451f35b0ac2b8d937488fc56a044653",
+   "sources": [
+    {
+     "id": 263040414613624318,
+     "name": "Rackus",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.randowiz",
+   "name": "Randowiz",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.randowiz-v1.6.1.apk",
+   "file": "tachiyomi-en.randowiz-v1.6.1.apk",
+   "size": 114127,
+   "sha256": "194e3e7a7b7819b7b2448c2d9cac77cdae3e4e419cbe4007ee75f1092a19bb38",
+   "sources": [
+    {
+     "id": 1502370949450941405,
+     "name": "Randowiz",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readattackontitanshingekinokyojinmanga",
+   "name": "Read Attack on Titan Shingeki no Kyojin Manga",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readattackontitanshingekinokyojinmanga-v1.6.3.apk",
+   "file": "tachiyomi-en.readattackontitanshingekinokyojinmanga-v1.6.3.apk",
+   "size": 110275,
+   "sha256": "b5dbf0b1ff7d085e869af6791b86b4cfe7697d39784fb242a6b11cf1acfd2778",
+   "sources": [
+    {
+     "id": 8930801332831394412,
+     "name": "Read Attack on Titan Shingeki no Kyojin Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readberserkmanga",
+   "name": "Read Berserk Manga",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readberserkmanga-v1.6.3.apk",
+   "file": "tachiyomi-en.readberserkmanga-v1.6.3.apk",
+   "size": 51935,
+   "sha256": "916cbfd78eb58a767346fcff70e5ecd3cb4e7345161c3d7750f87001777bb341",
+   "sources": [
+    {
+     "id": 4917014756556380981,
+     "name": "Read Berserk Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readblackclovermangaonline",
+   "name": "Read Black Clover Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readblackclovermangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readblackclovermangaonline-v1.6.3.apk",
+   "size": 54623,
+   "sha256": "bc791a9f0d390c3509cba08096b4314b14b062dc657c8314c51a1dad4b93cfba",
+   "sources": [
+    {
+     "id": 6485938153129890061,
+     "name": "Read Black Clover Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readbleachmangaonline",
+   "name": "Read Bleach Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readbleachmangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readbleachmangaonline-v1.6.3.apk",
+   "size": 153067,
+   "sha256": "7d53f40f51a5e98d4f998ecc611ce5fbf30d3785e48a45790cf60076dfca5c24",
+   "sources": [
+    {
+     "id": 8536242988682411945,
+     "name": "Read Bleach Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readbluelockmangaonline",
+   "name": "Read Blue Lock Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readbluelockmangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readbluelockmangaonline-v1.6.3.apk",
+   "size": 144895,
+   "sha256": "2f1453b9c1ed7fc8c93085a65acd7286a7b22852c173729a8a12cff887462d39",
+   "sources": [
+    {
+     "id": 808579735886687031,
+     "name": "Read Blue Lock Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readfairytailedenszeromangaonline",
+   "name": "Read Fairy Tail & Edens Zero Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readfairytailedenszeromangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readfairytailedenszeromangaonline-v1.6.3.apk",
+   "size": 54779,
+   "sha256": "682200c7f2482e6dc595c8748260c638b7d7d33bc21375f00d7ca3571c06c678",
+   "sources": [
+    {
+     "id": 1330793582354406642,
+     "name": "Read Fairy Tail & Edens Zero Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readhorimiyaonline",
+   "name": "Read Horimiya Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.readhorimiyaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readhorimiyaonline-v1.6.3.apk",
+   "size": 124691,
+   "sha256": "e9fd0a4377edeb558d805a8c3723fe5d1989be70516806e98c7ddf5a89f49175",
+   "sources": [
+    {
+     "id": 855674716623999161,
+     "name": "Read Horimiya Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readichithewitchmangaonline",
+   "name": "Read Ichi the Witch Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readichithewitchmangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readichithewitchmangaonline-v1.6.3.apk",
+   "size": 152815,
+   "sha256": "18ef3a682476e959d56b3df6aa41c6be82f80e0d9d8e689d3d44c3a85a6bbf75",
+   "sources": [
+    {
+     "id": 3152007240050380198,
+     "name": "Read Ichi the Witch Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readjujutsukaisenmangaonline",
+   "name": "Read Jujutsu Kaisen Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readjujutsukaisenmangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readjujutsukaisenmangaonline-v1.6.3.apk",
+   "size": 118835,
+   "sha256": "385d9c8c846d51dd186a9e06f0028425bd84c781cfbc54d5e7f55b3e0c085968",
+   "sources": [
+    {
+     "id": 808850989053853006,
+     "name": "Read Jujutsu Kaisen Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readkagurabachimangaonline",
+   "name": "Read Kagurabachi Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readkagurabachimangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readkagurabachimangaonline-v1.6.3.apk",
+   "size": 162459,
+   "sha256": "7f786614546d92b659336e7fefc0adc8bd295740f29ef63f3b60d3427bcf78d2",
+   "sources": [
+    {
+     "id": 5627354626280682563,
+     "name": "Read Kagurabachi Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readkingdommangaonline",
+   "name": "Read Kingdom Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readkingdommangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readkingdommangaonline-v1.6.3.apk",
+   "size": 54143,
+   "sha256": "3124cc094116c8f1eaf2430ba8b24b89143b07e2450a6676b1292e0cf9922696",
+   "sources": [
+    {
+     "id": 7952360835727640966,
+     "name": "Read Kingdom Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.maidsamamangaonline",
+   "name": "Read Maid Sama Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.maidsamamangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.maidsamamangaonline-v1.6.3.apk",
+   "size": 71415,
+   "sha256": "247bf06a0f8389ee4e939344265544ad10bb37042d3e13518b552d77dc90a131",
+   "sources": [
+    {
+     "id": 7167497376777041176,
+     "name": "Read Maid Sama Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readnanatsunotaizai7deadlysinsmangaonline",
+   "name": "Read Nanatsu no Taizai 7 Deadly Sins Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readnanatsunotaizai7deadlysinsmangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readnanatsunotaizai7deadlysinsmangaonline-v1.6.3.apk",
+   "size": 71415,
+   "sha256": "2c96d3784c2ce3df33deb45456a48a6f015eb977333b59d0637078f8c44f2bee",
+   "sources": [
+    {
+     "id": 3945031984510180731,
+     "name": "Read Nanatsu no Taizai 7 Deadly Sins Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readonepiecemangaonline",
+   "name": "Read One Piece Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readonepiecemangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readonepiecemangaonline-v1.6.3.apk",
+   "size": 54707,
+   "sha256": "9ca30d6d1c987a8133ae858e3f89e0436d699be07118635f31c2974d1da2d222",
+   "sources": [
+    {
+     "id": 1061544757733451419,
+     "name": "Read One Piece Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readsakamotodaysmangaonline",
+   "name": "Read Sakamoto Days Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readsakamotodaysmangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readsakamotodaysmangaonline-v1.6.3.apk",
+   "size": 161111,
+   "sha256": "79dccd8697d90da1df5f920f45f314619ba5059a92f0dcc9b33678987d9fc13b",
+   "sources": [
+    {
+     "id": 9061586347786095111,
+     "name": "Read Sakamoto Days Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readsololevelingmangamanhwaonline",
+   "name": "Read Solo Leveling Manga Manhwa Online",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/1284757-0/tachiyomi-en.readsololevelingmangamanhwaonline-v1.6.4.apk",
+   "file": "tachiyomi-en.readsololevelingmangamanhwaonline-v1.6.4.apk",
+   "size": 164155,
+   "sha256": "dd3fa97e42083bd223d86ec51fca27b5781b0e21aa71854276099bd82f50c51d",
+   "sources": [
+    {
+     "id": 1374366734159205648,
+     "name": "Read Solo Leveling Manga Manhwa Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.thebeginningaftertheendmangaonline",
+   "name": "Read The Beginning After The End Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.thebeginningaftertheendmangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.thebeginningaftertheendmangaonline-v1.6.3.apk",
+   "size": 64331,
+   "sha256": "e02c3f10751b43059e86749c2d271855e1feef41935b85458fb144de1ef18ed0",
+   "sources": [
+    {
+     "id": 1751128597475577885,
+     "name": "Read The Beginning After The End Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.theexiledheavyknightmangaonline",
+   "name": "Read The Exiled Heavy Knight Manga Online",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.theexiledheavyknightmangaonline-v1.6.4.apk",
+   "file": "tachiyomi-en.theexiledheavyknightmangaonline-v1.6.4.apk",
+   "size": 93927,
+   "sha256": "577ae50802f3334a8bcbcb2b6f973c33453c03648f8c940e46d2be9ca56589fe",
+   "sources": [
+    {
+     "id": 7393909338134202317,
+     "name": "Read The Exiled Heavy Knight Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readtokyoghoulretokyoghoulmangaonline",
+   "name": "Read Tokyo Ghoul Re & Tokyo Ghoul Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.readtokyoghoulretokyoghoulmangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.readtokyoghoulretokyoghoulmangaonline-v1.6.3.apk",
+   "size": 129743,
+   "sha256": "cebccc39dc8ad5009dd6b0f4d1e9e7e4940d548a3068a3d201ae508a82ba6160",
+   "sources": [
+    {
+     "id": 6468833665354206027,
+     "name": "Read Tokyo Ghoul Re & Tokyo Ghoul Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readvagabondmanga",
+   "name": "Read Vagabond Manga",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.readvagabondmanga-v1.6.2.apk",
+   "file": "tachiyomi-en.readvagabondmanga-v1.6.2.apk",
+   "size": 65115,
+   "sha256": "9525a8e4c0bf4816074058c3ecc036f947222d95b9846cacf71daf390ec4e9ba",
+   "sources": [
+    {
+     "id": 5300358436613908601,
+     "name": "Read Vagabond Manga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readcomicsonlinelol",
+   "name": "ReadComicsOnline.lol",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-1/tachiyomi-en.readcomicsonlinelol-v1.6.2.apk",
+   "file": "tachiyomi-en.readcomicsonlinelol-v1.6.2.apk",
+   "size": 99527,
+   "sha256": "1ff3f0cc41a59515633faf75ccba6e651ff097e1a409c2f92f323752d7fdf19b",
+   "sources": [
+    {
+     "id": 3920948196044407056,
+     "name": "ReadComicsOnline.lol",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.reallifecomics",
+   "name": "Real Life Comics",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.reallifecomics-v1.6.1.apk",
+   "file": "tachiyomi-en.reallifecomics-v1.6.1.apk",
+   "size": 80691,
+   "sha256": "c85943c767894d1f8afae1588e3d6d8fc20efdea0d09445481156af0a3e9357d",
+   "sources": [
+    {
+     "id": 4890735226828164084,
+     "name": "Real Life Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.reuomanga",
+   "name": "REUO MANGA",
+   "versionName": "1.6.22",
+   "versionCode": 106022,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.reuomanga-v1.6.22.apk",
+   "file": "tachiyomi-ar.reuomanga-v1.6.22.apk",
+   "size": 103770,
+   "sha256": "c9ac167444f757e067130263b5c6f49e318459a94425e99a073ddb7d44899143",
+   "sources": [
+    {
+     "id": 1743225368606160379,
+     "name": "REUO MANGA",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.rinkocomics",
+   "name": "Rinko Comics",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.rinkocomics-v1.6.4.apk",
+   "file": "tachiyomi-en.rinkocomics-v1.6.4.apk",
+   "size": 120395,
+   "sha256": "1f8f53ca438a51cfcd16de136fa3b173891ff51a39d4079a464a6d75b88757fd",
+   "sources": [
+    {
+     "id": 4915548839286527736,
+     "name": "Rinko Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ritharscans",
+   "name": "RitharScans",
+   "versionName": "1.6.39",
+   "versionCode": 106039,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.ritharscans-v1.6.39.apk",
+   "file": "tachiyomi-en.ritharscans-v1.6.39.apk",
+   "size": 120883,
+   "sha256": "7865860d32633f95930814ee312d582dc53ed63b2f46d9a4b552b801bec840ee",
+   "sources": [
+    {
+     "id": 8220771912098311271,
+     "name": "RitharScans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.rocksmanga",
+   "name": "Rocks Manga",
+   "versionName": "1.6.64",
+   "versionCode": 106064,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.rocksmanga-v1.6.64.apk",
+   "file": "tachiyomi-ar.rocksmanga-v1.6.64.apk",
+   "size": 119983,
+   "sha256": "f4a8ff5a13648070047951d3e2d79e0ddb65373b1cc0479942b3fd2dbf8b601d",
+   "sources": [
+    {
+     "id": 3301038340499911137,
+     "name": "Rocks Manga",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.rokaricomics",
+   "name": "RokariComics",
+   "versionName": "1.6.9",
+   "versionCode": 106009,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.rokaricomics-v1.6.9.apk",
+   "file": "tachiyomi-en.rokaricomics-v1.6.9.apk",
+   "size": 116175,
+   "sha256": "7ffa4b343539848564724c265988ad26fdf2b59e46c2c0015eb623b546687ed8",
+   "sources": [
+    {
+     "id": 830150807344972132,
+     "name": "RokariComics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.roliascan",
+   "name": "Rolia Scan",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.roliascan-v1.6.3.apk",
+   "file": "tachiyomi-en.roliascan-v1.6.3.apk",
+   "size": 99730,
+   "sha256": "c9b90b54bc91aeb119ebb274f7534e7e903d463ccd99d4644414ca037a5cfafe",
+   "sources": [
+    {
+     "id": 3390167717659783669,
+     "name": "Rolia Scan",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ruridragonmangaonline",
+   "name": "RuriDragon Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.ruridragonmangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.ruridragonmangaonline-v1.6.3.apk",
+   "size": 70959,
+   "sha256": "79881a61c2d5600eda5c6605d2fde82cc7e914e6f05387eb731617f29978cfab",
+   "sources": [
+    {
+     "id": 2796812439185810666,
+     "name": "RuriDragon Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.sabrinaonline",
+   "name": "Sabrina Online",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.sabrinaonline-v1.6.1.apk",
+   "file": "tachiyomi-en.sabrinaonline-v1.6.1.apk",
+   "size": 71311,
+   "sha256": "9995e8b555545afc87133fb045b15def0fa5acb96e83b7b78fbb305018fec508",
+   "sources": [
+    {
+     "id": 346019099366213894,
+     "name": "Sabrina Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.sacachispa",
+   "name": "SACACHISPA",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.sacachispa-v1.6.5.apk",
+   "file": "tachiyomi-en.sacachispa-v1.6.5.apk",
+   "size": 119179,
+   "sha256": "d039570c6c432e4c81168874472fc543c3024304201964bd4534d703b7248e85",
+   "sources": [
+    {
+     "id": 388932303664463452,
+     "name": "SACACHISPA",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.sanascans",
+   "name": "Sana Scans",
+   "versionName": "1.6.33",
+   "versionCode": 106033,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.sanascans-v1.6.33.apk",
+   "file": "tachiyomi-en.sanascans-v1.6.33.apk",
+   "size": 110999,
+   "sha256": "6866128e360f73ea20455a5c519694c638a6394016974a9f745b39af91a7a6c5",
+   "sources": [
+    {
+     "id": 1931508394363321246,
+     "name": "Sana Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.sandraandwoo",
+   "name": "Sandra and Woo",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.sandraandwoo-v1.6.1.apk",
+   "file": "tachiyomi-all.sandraandwoo-v1.6.1.apk",
+   "size": 163243,
+   "sha256": "8740b96b4f62be833affb8e8cbaefc14f36f5ee9d88f7d77bcadabdc5e5417b1",
+   "sources": [
+    {
+     "id": 8566345145646340492,
+     "name": "Sandra and Woo",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.saturdaymorningbreakfastcomics",
+   "name": "Saturday Morning Breakfast Comics",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.saturdaymorningbreakfastcomics-v1.6.2.apk",
+   "file": "tachiyomi-en.saturdaymorningbreakfastcomics-v1.6.2.apk",
+   "size": 66417,
+   "sha256": "d8e79e30bf2a77678ed960420eac43acb73bb2d794b7de1e42e13849e2518fc0",
+   "sources": [
+    {
+     "id": 3035799230093482569,
+     "name": "Saturday Morning Breakfast Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.saymanhwa",
+   "name": "SayManhwa",
+   "versionName": "1.6.6",
+   "versionCode": 106006,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.saymanhwa-v1.6.6.apk",
+   "file": "tachiyomi-all.saymanhwa-v1.6.6.apk",
+   "size": 80035,
+   "sha256": "5baca94cf5a899a131d2ccd0f2a9e140b298802118b1f1f497a0fcc153d64ad5",
+   "sources": [
+    {
+     "id": 7915151531599641879,
+     "name": "SayManhwa",
+     "lang": "ar"
+    },
+    {
+     "id": 8656057657953253875,
+     "name": "Say Comics",
+     "lang": "ar"
+    },
+    {
+     "id": 160957764321519511,
+     "name": "SayManhwa",
+     "lang": "en"
+    },
+    {
+     "id": 2550435243743833052,
+     "name": "Say Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.schalescans",
+   "name": "Schale Scans",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.schalescans-v1.6.2.apk",
+   "file": "tachiyomi-en.schalescans-v1.6.2.apk",
+   "size": 115647,
+   "sha256": "7bfe216674ff943c7b03613e0bfa118787f63702315de3b0a113505df44877a9",
+   "sources": [
+    {
+     "id": 135437514280789093,
+     "name": "Schale Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.schlockmercenary",
+   "name": "Schlock Mercenary",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.schlockmercenary-v1.6.1.apk",
+   "file": "tachiyomi-en.schlockmercenary-v1.6.1.apk",
+   "size": 88199,
+   "sha256": "5d57ee22e3ce16bff0ca637d9f958f99cdcde7e7f0718ff68faba6b1137a7c54",
+   "sources": [
+    {
+     "id": 4705692208637300585,
+     "name": "Schlock Mercenary",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.erosscans",
+   "name": "Scythe Scans",
+   "versionName": "1.6.13",
+   "versionCode": 106013,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.erosscans-v1.6.13.apk",
+   "file": "tachiyomi-en.erosscans-v1.6.13.apk",
+   "size": 91275,
+   "sha256": "f0bf5c7bd4d686909c3772d1477592768c293f244cb8772dc152d9a83ddd8b03",
+   "sources": [
+    {
+     "id": 1124131000360667434,
+     "name": "Scythe Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.seinagi",
+   "name": "Seinagi",
+   "versionName": "1.6.8",
+   "versionCode": 106008,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/8ca05b7/tachiyomi-all.seinagi-v1.6.8.apk",
+   "file": "tachiyomi-all.seinagi-v1.6.8.apk",
+   "size": 181115,
+   "sha256": "84d92c10b538b990f2292cd2e25d42dbdca84062a780cab44ac86b6d9d062682",
+   "sources": [
+    {
+     "id": 89967806248598714,
+     "name": "Seinagi",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.armageddon",
+   "name": "SilentQuill",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-en.armageddon-v1.6.4.apk",
+   "file": "tachiyomi-en.armageddon-v1.6.4.apk",
+   "size": 75331,
+   "sha256": "2f4ee82d074ee51573195094c7f33c68552f8f2059bd46f7ff9487f5ed11c897",
+   "sources": [
+    {
+     "id": 3696994059835859589,
+     "name": "SilentQuill",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.sirenscans",
+   "name": "Siren Scans",
+   "versionName": "1.6.36",
+   "versionCode": 106036,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.sirenscans-v1.6.36.apk",
+   "file": "tachiyomi-en.sirenscans-v1.6.36.apk",
+   "size": 163123,
+   "sha256": "8bc5cd090d0bca21eeb74c01cee918a635ea4c53fc2de273d5072f4a9767c60b",
+   "sources": [
+    {
+     "id": 5804710058654490234,
+     "name": "Siren Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.snafucomic",
+   "name": "Snafu Comics",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.snafucomic-v1.6.2.apk",
+   "file": "tachiyomi-en.snafucomic-v1.6.2.apk",
+   "size": 75827,
+   "sha256": "a7bf2e9c85df28d64a09e726b9f72452169501ce637d761b766e5cedfc09f375",
+   "sources": [
+    {
+     "id": 5425488988830744299,
+     "name": "Snafu Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.solarandsundry",
+   "name": "Solar and Sundry",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.solarandsundry-v1.6.1.apk",
+   "file": "tachiyomi-en.solarandsundry-v1.6.1.apk",
+   "size": 73507,
+   "sha256": "562788b5fceadc87446b064b63e4d120504980c1a6b7eba8d6d96b4d39e4af26",
+   "sources": [
+    {
+     "id": 7250486205199627024,
+     "name": "Solar and Sundry",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.stonescape",
+   "name": "StoneScape",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-1/tachiyomi-en.stonescape-v1.6.4.apk",
+   "file": "tachiyomi-en.stonescape-v1.6.4.apk",
+   "size": 119119,
+   "sha256": "772119ab7a2f570ded58c62efe305160afd85bb567f37f3246289421162fe908",
+   "sources": [
+    {
+     "id": 5914422711950728870,
+     "name": "StoneScape",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.supermega",
+   "name": "SUPER MEGA",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.supermega-v1.6.2.apk",
+   "file": "tachiyomi-en.supermega-v1.6.2.apk",
+   "size": 55243,
+   "sha256": "492fc7b7951dcfc7d9651515b3629dc5c826a33129e476cd33185acc3a53128e",
+   "sources": [
+    {
+     "id": 7900982727014582653,
+     "name": "SUPER MEGA",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.swarm",
+   "name": "Swarm",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/de7742e/tachiyomi-all.swarm-v1.6.2.apk",
+   "file": "tachiyomi-all.swarm-v1.6.2.apk",
+   "size": 113807,
+   "sha256": "a524772833332eea72c5a2dbeb85764972c57ca014ba2d524b2699d4d328e777",
+   "sources": [
+    {
+     "id": 7695050792030357361,
+     "name": "Swarm",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.swordmangas",
+   "name": "SwordMangas",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/1284757-0/tachiyomi-all.swordmangas-v1.6.2.apk",
+   "file": "tachiyomi-all.swordmangas-v1.6.2.apk",
+   "size": 106279,
+   "sha256": "c22d82a923f8ae2c93296e45274c6df38d37670cd2327578e2b324eeac91d67c",
+   "sources": [
+    {
+     "id": 6517303589557585080,
+     "name": "SwordMangas",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.swordscomic",
+   "name": "Swords Comic",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.swordscomic-v1.6.2.apk",
+   "file": "tachiyomi-en.swordscomic-v1.6.2.apk",
+   "size": 81035,
+   "sha256": "e7d8df6af9de707eea77aa32a5a3e0c0906b09a77843b3c07e3d3ffc0a812d50",
+   "sources": [
+    {
+     "id": 4098334577101891258,
+     "name": "Swords Comic",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.taddyink",
+   "name": "Taddy INK (Webtoons)",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.taddyink-v1.6.1.apk",
+   "file": "tachiyomi-all.taddyink-v1.6.1.apk",
+   "size": 80275,
+   "sha256": "e6a188eaa02939e5238f5b4a177b10e66919a48d6f6a723f9879bf470e31bef2",
+   "sources": [
+    {
+     "id": 2332326521515456967,
+     "name": "Taddy INK (Webtoons)",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.tapastic",
+   "name": "Tapas",
+   "versionName": "1.6.6",
+   "versionCode": 106006,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.tapastic-v1.6.6.apk",
+   "file": "tachiyomi-en.tapastic-v1.6.6.apk",
+   "size": 113271,
+   "sha256": "205cf8abe878fa8270fc4a5e491ffdaed4540ffd80702f560330de7826a3e89a",
+   "sources": [
+    {
+     "id": 5554748812413853237,
+     "name": "Tapas",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.tappytoon",
+   "name": "Tappytoon",
+   "versionName": "1.6.8",
+   "versionCode": 106008,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/1dea1cc/tachiyomi-all.tappytoon-v1.6.8.apk",
+   "file": "tachiyomi-all.tappytoon-v1.6.8.apk",
+   "size": 92187,
+   "sha256": "511f68326feeec13b5b7b7723ba6ef51f1707d9ca4f3d6a594b8a2f26c9a409d",
+   "sources": [
+    {
+     "id": 7049142072741547166,
+     "name": "Tappytoon",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.teamx",
+   "name": "Team X",
+   "versionName": "1.6.38",
+   "versionCode": 106038,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.teamx-v1.6.38.apk",
+   "file": "tachiyomi-ar.teamx-v1.6.38.apk",
+   "size": 68095,
+   "sha256": "6a91c15e66a328a3aa65899f2c5a36a7af1f8ad2594b7cbe481ec59ddae0949b",
+   "sources": [
+    {
+     "id": 4110737012647435874,
+     "name": "Team X",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.thedrawplay",
+   "name": "The Draw Play",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.thedrawplay-v1.6.0.apk",
+   "file": "tachiyomi-en.thedrawplay-v1.6.0.apk",
+   "size": 94791,
+   "sha256": "4592c987bf9a1a2df8535abb93fb3ace82bef988d161a4ecb2b9254219171479",
+   "sources": [
+    {
+     "id": 4143405086510283343,
+     "name": "The Draw Play",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.theduckwebcomics",
+   "name": "The Duck Webcomics",
+   "versionName": "1.6.6",
+   "versionCode": 106006,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.theduckwebcomics-v1.6.6.apk",
+   "file": "tachiyomi-en.theduckwebcomics-v1.6.6.apk",
+   "size": 77647,
+   "sha256": "3b0aa9918ef68311286e21254e66232e9198b60b0f985d3e84a753221571fab1",
+   "sources": [
+    {
+     "id": 5361143498571709507,
+     "name": "The Duck Webcomics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.thefarside",
+   "name": "The Far Side",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.thefarside-v1.6.1.apk",
+   "file": "tachiyomi-en.thefarside-v1.6.1.apk",
+   "size": 79475,
+   "sha256": "80d360d540712531a6c3f12f92cfac54e33c4a0a19018a98c8458fe38dbcac2e",
+   "sources": [
+    {
+     "id": 6675391126259818336,
+     "name": "The Far Side",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.thegirlfromrandomchattingmangaonline",
+   "name": "The Girl from Random Chatting Manga Online",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.thegirlfromrandomchattingmangaonline-v1.6.3.apk",
+   "file": "tachiyomi-en.thegirlfromrandomchattingmangaonline-v1.6.3.apk",
+   "size": 102475,
+   "sha256": "c91b759aaa1002f5bb3cce84dc50ab40fe0752baae276206333cce2a6b3805e9",
+   "sources": [
+    {
+     "id": 7628399752617522749,
+     "name": "The Girl from Random Chatting Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.theinterpretationofshadows",
+   "name": "The Interpretation of Shadows",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.theinterpretationofshadows-v1.6.2.apk",
+   "file": "tachiyomi-en.theinterpretationofshadows-v1.6.2.apk",
+   "size": 86315,
+   "sha256": "1f0d2cd41330eedffbc59642965bc9691bdecb9687ba2c2f0db0d5db6c11a76d",
+   "sources": [
+    {
+     "id": 1468131582266740666,
+     "name": "The Interpretation of Shadows",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.thepropertyofhate",
+   "name": "The Property of Hate",
+   "versionName": "1.6.7",
+   "versionCode": 106007,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.thepropertyofhate-v1.6.7.apk",
+   "file": "tachiyomi-en.thepropertyofhate-v1.6.7.apk",
+   "size": 47123,
+   "sha256": "b6f83d19471d245d9fbaa5407bffd4c37724af6ccf3ee0426798c164cab05163",
+   "sources": [
+    {
+     "id": 7307224992915342074,
+     "name": "The Property of Hate",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.thewanderinginn",
+   "name": "The Wandering Inn",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.thewanderinginn-v1.6.0.apk",
+   "file": "tachiyomi-en.thewanderinginn-v1.6.0.apk",
+   "size": 97155,
+   "sha256": "f9118bf1364e1610dffe579209bb86c20935f224e2131e2297bacdc25c635d25",
+   "sources": [
+    {
+     "id": 6852255829650555639,
+     "name": "The Wandering Inn",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.thunderscans",
+   "name": "Thunder Scans",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.thunderscans-v1.6.4.apk",
+   "file": "tachiyomi-en.thunderscans-v1.6.4.apk",
+   "size": 81411,
+   "sha256": "46805ece1ccf414e1f5ce948779c0fdf335d22c9fa66b4edbc681778f5be294c",
+   "sources": [
+    {
+     "id": 2848420679472350044,
+     "name": "Thunder Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.timelesstoons",
+   "name": "TimelessToons",
+   "versionName": "1.6.34",
+   "versionCode": 106034,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.timelesstoons-v1.6.34.apk",
+   "file": "tachiyomi-en.timelesstoons-v1.6.34.apk",
+   "size": 125183,
+   "sha256": "23dd479163af2aced63ef0a70f78ec39a4b08d453db13bce110f32d5c56877d2",
+   "sources": [
+    {
+     "id": 9063123408669132087,
+     "name": "TimelessToons",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.tinyview",
+   "name": "Tinyview",
+   "versionName": "1.6.3",
+   "versionCode": 106003,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-1/tachiyomi-en.tinyview-v1.6.3.apk",
+   "file": "tachiyomi-en.tinyview-v1.6.3.apk",
+   "size": 67539,
+   "sha256": "c1e3599840f44d01b3d89d3c82c2900292c3bb512bc89b26748360040b0feb8e",
+   "sources": [
+    {
+     "id": 2631104441524479327,
+     "name": "Tinyview",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toonhub",
+   "name": "Toon Hub",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-1/tachiyomi-en.toonhub-v1.6.2.apk",
+   "file": "tachiyomi-en.toonhub-v1.6.2.apk",
+   "size": 87755,
+   "sha256": "9b3c1f97344e30cf45923e397847c182eb1a62b0b28b804fd18a620c4c87e3e8",
+   "sources": [
+    {
+     "id": 7889116924213609541,
+     "name": "Toon Hub",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toongodcc",
+   "name": "ToonGod (Unoriginal)",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.toongodcc-v1.6.2.apk",
+   "file": "tachiyomi-en.toongodcc-v1.6.2.apk",
+   "size": 73515,
+   "sha256": "9b78f8497c9447291083f8d9b6c12b529c32ebacbdc24994e7e0b009d2a66866",
+   "sources": [
+    {
+     "id": 339438238793535753,
+     "name": "ToonGod (Unoriginal)",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toongrab",
+   "name": "ToonGrab",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.toongrab-v1.6.2.apk",
+   "file": "tachiyomi-en.toongrab-v1.6.2.apk",
+   "size": 81603,
+   "sha256": "13c4bb597895ca0fa68132799480805cd7bf79eb344ff90cac89cff25dabcd24",
+   "sources": [
+    {
+     "id": 2047317004215433863,
+     "name": "ToonGrab",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.topmanga",
+   "name": "TopManga",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.topmanga-v1.6.2.apk",
+   "file": "tachiyomi-en.topmanga-v1.6.2.apk",
+   "size": 72255,
+   "sha256": "e3056ca770b5408e0f440c5c70a14b03837cdf3b346965645c1b1b84091faa88",
+   "sources": [
+    {
+     "id": 2632967212034111831,
+     "name": "TopManga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.topmanhuafan",
+   "name": "TopManhua.fan",
+   "versionName": "1.6.70",
+   "versionCode": 106070,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.topmanhuafan-v1.6.70.apk",
+   "file": "tachiyomi-en.topmanhuafan-v1.6.70.apk",
+   "size": 124718,
+   "sha256": "a2fbf6691dd3d1eb75f8f6b55ea748093e6aef119c1adc079ac6e26d09023703",
+   "sources": [
+    {
+     "id": 6293890187960663957,
+     "name": "TopManhua.fan",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.towerofgodmangaonline",
+   "name": "Tower Of God Manga Online",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/216ab6d/tachiyomi-en.towerofgodmangaonline-v1.6.4.apk",
+   "file": "tachiyomi-en.towerofgodmangaonline-v1.6.4.apk",
+   "size": 61055,
+   "sha256": "98a8630126ca000ce8170273b99529cc80941c46d43431669d809f2914ec75e9",
+   "sources": [
+    {
+     "id": 7174981474350393136,
+     "name": "Tower Of God Manga Online",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.tsukicomics",
+   "name": "Tsuki Comics",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/1284757-0/tachiyomi-en.tsukicomics-v1.6.2.apk",
+   "file": "tachiyomi-en.tsukicomics-v1.6.2.apk",
+   "size": 131271,
+   "sha256": "086d803343ef609b5467cc514423cb2e36a5f30e06c150dbbdf8c687cac33a18",
+   "sources": [
+    {
+     "id": 7653942077427390828,
+     "name": "Tsuki Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.twicomi",
+   "name": "Twicomi",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.twicomi-v1.6.1.apk",
+   "file": "tachiyomi-all.twicomi-v1.6.1.apk",
+   "size": 100503,
+   "sha256": "04a1b2d38afe5a29bc4e48bc6bb88548acfb103a02fcb98dec69855ff3872778",
+   "sources": [
+    {
+     "id": 4589056979500242728,
+     "name": "Twicomi",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.underdogsscans",
+   "name": "UnderDogs Scans",
+   "versionName": "1.6.0",
+   "versionCode": 106000,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.underdogsscans-v1.6.0.apk",
+   "file": "tachiyomi-en.underdogsscans-v1.6.0.apk",
+   "size": 134159,
+   "sha256": "047ed3407fadc974f68dcdb7d44fbce5790c45c8e53a32b6d8c01b401ccf6047",
+   "sources": [
+    {
+     "id": 2129925598322600624,
+     "name": "UnderDogs Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.valirscans",
+   "name": "Valir Scans",
+   "versionName": "1.6.35",
+   "versionCode": 106035,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.valirscans-v1.6.35.apk",
+   "file": "tachiyomi-en.valirscans-v1.6.35.apk",
+   "size": 104111,
+   "sha256": "1fb7b291bcce90894688291bf4bf6d0a7741e92f0f2e8cd890b4ff5e6a95a67c",
+   "sources": [
+    {
+     "id": 9114028255622294379,
+     "name": "Valir Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.vgperson",
+   "name": "vgperson",
+   "versionName": "1.6.9",
+   "versionCode": 106009,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.vgperson-v1.6.9.apk",
+   "file": "tachiyomi-en.vgperson-v1.6.9.apk",
+   "size": 82259,
+   "sha256": "afcb8b2f8926d92cdf1cdaa342f6e3c19183e8b816d92c959f6f23a73b98995d",
+   "sources": [
+    {
+     "id": 8735588151075137817,
+     "name": "vgperson",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.vinnieVeritas",
+   "name": "Vinne Veritas - CCC",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-0/tachiyomi-all.vinnieVeritas-v1.6.1.apk",
+   "file": "tachiyomi-all.vinnieVeritas-v1.6.1.apk",
+   "size": 80023,
+   "sha256": "14bce642aaf7c6253c05a31b45dd1679b4c6322c2acf5894cdd5ea6e18847467",
+   "sources": [
+    {
+     "id": 9005452006043030878,
+     "name": "Vinnie Veritas - CCC",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.shojoscans",
+   "name": "Violet Scans",
+   "versionName": "1.6.9",
+   "versionCode": 106009,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.shojoscans-v1.6.9.apk",
+   "file": "tachiyomi-en.shojoscans-v1.6.9.apk",
+   "size": 94415,
+   "sha256": "22f169363d7aeb8fcd90b4e9a47619a1031c9e39ee0c02b993e350e06d0f4719",
+   "sources": [
+    {
+     "id": 9079184529211162476,
+     "name": "Violet Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.visionhaze",
+   "name": "Vision Haze",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/0a06b5f-1/tachiyomi-en.visionhaze-v1.6.2.apk",
+   "file": "tachiyomi-en.visionhaze-v1.6.2.apk",
+   "size": 61003,
+   "sha256": "a02e28b1cfe7d9782d71c17c44413782a8dd184c2372308d3c5b28bce0b66fff",
+   "sources": [
+    {
+     "id": 3416472212573239071,
+     "name": "Vision Haze",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.arvenscans",
+   "name": "Vortex Scans",
+   "versionName": "1.6.95",
+   "versionCode": 106095,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-en.arvenscans-v1.6.95.apk",
+   "file": "tachiyomi-en.arvenscans-v1.6.95.apk",
+   "size": 150303,
+   "sha256": "1455ac9c8c4370ce69db69f0a8ff7af4bafda1c4025fa15784d38e5323041e11",
+   "sources": [
+    {
+     "id": 2559570015828016575,
+     "name": "Vortex Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.vyvymanga",
+   "name": "VyvyManga",
+   "versionName": "1.6.49",
+   "versionCode": 106049,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.vyvymanga-v1.6.49.apk",
+   "file": "tachiyomi-en.vyvymanga-v1.6.49.apk",
+   "size": 95663,
+   "sha256": "912ab2921611f6178eecde814be7acdd6f66c585ac41500682cb6fd836c3ae91",
+   "sources": [
+    {
+     "id": 6958928548959982041,
+     "name": "VyvyManga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.warforrayuba",
+   "name": "War For Rayuba",
+   "versionName": "1.6.6",
+   "versionCode": 106006,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.warforrayuba-v1.6.6.apk",
+   "file": "tachiyomi-en.warforrayuba-v1.6.6.apk",
+   "size": 70011,
+   "sha256": "cda1b5d47719fb6b96058b402deee98d745a701068d72d2c61ac83f54f5b2037",
+   "sources": [
+    {
+     "id": 9161629559428486377,
+     "name": "War For Rayuba",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.webcomics",
+   "name": "Webcomics",
+   "versionName": "1.6.14",
+   "versionCode": 106014,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.webcomics-v1.6.14.apk",
+   "file": "tachiyomi-all.webcomics-v1.6.14.apk",
+   "size": 115775,
+   "sha256": "8ba1ba4e3e343af774b0f812a1b8fb599900cbe46019b7d7c3d9ffe699b30516",
+   "sources": [
+    {
+     "id": 5830834696627804450,
+     "name": "Webcomics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.webtoons",
+   "name": "Webtoons.com",
+   "versionName": "1.6.9",
+   "versionCode": 106009,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.webtoons-v1.6.9.apk",
+   "file": "tachiyomi-all.webtoons-v1.6.9.apk",
+   "size": 98175,
+   "sha256": "3ce44a9898a0ae2d3819b8ca023192a76a9fdc785f097dde54cf34fae586a10c",
+   "sources": [
+    {
+     "id": 2522335540328470744,
+     "name": "Webtoons.com",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.weebcentral",
+   "name": "Weeb Central",
+   "versionName": "1.6.30",
+   "versionCode": 106030,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/de7742e/tachiyomi-en.weebcentral-v1.6.30.apk",
+   "file": "tachiyomi-en.weebcentral-v1.6.30.apk",
+   "size": 93683,
+   "sha256": "bdd3e7c7b19ee89c81fe2ef9d70b740f2b71435e2ddbe1a899b241d78f4eaaec",
+   "sources": [
+    {
+     "id": 2131019126180322627,
+     "name": "Weeb Central",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.writerscans",
+   "name": "Writer Scans",
+   "versionName": "1.6.32",
+   "versionCode": 106032,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.writerscans-v1.6.32.apk",
+   "file": "tachiyomi-en.writerscans-v1.6.32.apk",
+   "size": 117283,
+   "sha256": "6569a6c55e330f856da1bde770f04fac56e351b84b2efee43dfbb2fdf226e198",
+   "sources": [
+    {
+     "id": 561830040001881975,
+     "name": "Writer Scans",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.xcomic",
+   "name": "XCOMIC",
+   "versionName": "1.6.14",
+   "versionCode": 106014,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.xcomic-v1.6.14.apk",
+   "file": "tachiyomi-all.xcomic-v1.6.14.apk",
+   "size": 118207,
+   "sha256": "849a8986d40ed64e78c2d622f0d1911124b9c6724591c6e6a295cbef9ceee86b",
+   "sources": [
+    {
+     "id": 7503768123990313103,
+     "name": "XCOMIC",
+     "lang": "all"
+    },
+    {
+     "id": 1951931397842101209,
+     "name": "XCOMIC",
+     "lang": "en"
+    },
+    {
+     "id": 1056878809650357054,
+     "name": "XCOMIC",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.xkcd",
+   "name": "xkcd",
+   "versionName": "1.6.2",
+   "versionCode": 106002,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-all.xkcd-v1.6.2.apk",
+   "file": "tachiyomi-all.xkcd-v1.6.2.apk",
+   "size": 126328,
+   "sha256": "04aad282b88f4de9320ac10bdf0b12a5eb2d4bedae454671503304fd8acdbcda",
+   "sources": [
+    {
+     "id": 1538249443376436084,
+     "name": "xkcd",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.xoxocomics",
+   "name": "XOXO Comics",
+   "versionName": "1.6.19",
+   "versionCode": 106019,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.xoxocomics-v1.6.19.apk",
+   "file": "tachiyomi-en.xoxocomics-v1.6.19.apk",
+   "size": 77071,
+   "sha256": "d2350b4584f041e7ceff815cc7d2f76f6dd105ffb30b85cda1c797b76a70dec0",
+   "sources": [
+    {
+     "id": 2385956107618754468,
+     "name": "XOXO Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.xsanomanga",
+   "name": "XSano Manga",
+   "versionName": "1.6.22",
+   "versionCode": 106022,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.xsanomanga-v1.6.22.apk",
+   "file": "tachiyomi-ar.xsanomanga-v1.6.22.apk",
+   "size": 87462,
+   "sha256": "56ea8d4c7c0e680b7a2d29e795624fedb9508e0d160e5bcd232c4650103831dc",
+   "sources": [
+    {
+     "id": 6170348197605244575,
+     "name": "XSano Manga",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.yokai",
+   "name": "Yokai",
+   "versionName": "1.6.24",
+   "versionCode": 106024,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-0/tachiyomi-ar.yokai-v1.6.24.apk",
+   "file": "tachiyomi-ar.yokai-v1.6.24.apk",
+   "size": 84526,
+   "sha256": "59a053f5ad9459ce252f8ceb444b223da3b42b3a63bf5200cc0f282f623016ba",
+   "sources": [
+    {
+     "id": 4337506350787725909,
+     "name": "Yokai",
+     "lang": "ar"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.yskcomics",
+   "name": "YSK Comics",
+   "versionName": "1.6.5",
+   "versionCode": 106005,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/ef55299/tachiyomi-all.yskcomics-v1.6.5.apk",
+   "file": "tachiyomi-all.yskcomics-v1.6.5.apk",
+   "size": 110615,
+   "sha256": "701b2d33d4925ea6d3c8d9ebfc9f5845e32f007e5a288ace775fd47eaa746521",
+   "sources": [
+    {
+     "id": 9170389107417152397,
+     "name": "YSK Comics",
+     "lang": "ar"
+    },
+    {
+     "id": 177448809266948921,
+     "name": "YSK Comics",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.zazamanga",
+   "name": "Zazamanga",
+   "versionName": "1.6.73",
+   "versionCode": 106073,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.zazamanga-v1.6.73.apk",
+   "file": "tachiyomi-en.zazamanga-v1.6.73.apk",
+   "size": 98950,
+   "sha256": "93208c87996dd587ebd76e598300b5d0ad661b92650118ffd2d9e2a4aae8eb7b",
+   "sources": [
+    {
+     "id": 1264036757248780997,
+     "name": "Zazamanga",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.zh.zazhimi",
+   "name": "Zazhimi",
+   "versionName": "1.6.4",
+   "versionCode": 106004,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-2/tachiyomi-zh.zazhimi-v1.6.4.apk",
+   "file": "tachiyomi-zh.zazhimi-v1.6.4.apk",
+   "size": 102791,
+   "sha256": "d2b8ee0fda1562df30cf5d43a841538deca0f3135e9ef56402f79bcd1e6217fe",
+   "sources": [
+    {
+     "id": 6466445276541048432,
+     "name": "杂志迷",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.zealplane",
+   "name": "ZealPlane",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/9b6656f-0/tachiyomi-all.zealplane-v1.6.1.apk",
+   "file": "tachiyomi-all.zealplane-v1.6.1.apk",
+   "size": 75883,
+   "sha256": "7b954ff635c6a913602e56c197a4a5b31d3ce867e83e4f39a2bf095a4c134eae",
+   "sources": [
+    {
+     "id": 1110833543886426521,
+     "name": "ZealPlane",
+     "lang": "all"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.zinmangaart",
+   "name": "ZinManga.art",
+   "versionName": "1.6.1",
+   "versionCode": 106001,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.zinmangaart-v1.6.1.apk",
+   "file": "tachiyomi-en.zinmangaart-v1.6.1.apk",
+   "size": 121571,
+   "sha256": "8d008d60b19e468cce421b746c1551586d1d2b9d3f9cd24f3a457e0542c21ef7",
+   "sources": [
+    {
+     "id": 6258158339369741215,
+     "name": "ZinManga.art",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.zinmanganet",
+   "name": "Zinmanga.net",
+   "versionName": "1.6.65",
+   "versionCode": 106065,
+   "apkUrl": "https://github.com/keiyoushi/extensions/releases/download/19bb42f-1/tachiyomi-en.zinmanganet-v1.6.65.apk",
+   "file": "tachiyomi-en.zinmanganet-v1.6.65.apk",
+   "size": 121555,
+   "sha256": "dfda14e89535cdf43758fac3e1562e11d893bc30b716cdfaf9708ac7a45d92ec",
+   "sources": [
+    {
+     "id": 1987105317893699901,
+     "name": "Zinmanga.net",
+     "lang": "en"
+    }
+   ]
+  }
+ ]
+}

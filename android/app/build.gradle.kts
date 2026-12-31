@@ -61,6 +61,13 @@ android {
 
     buildTypes {
         release {
+            // NEVER minify/obfuscate: extension APKs are loaded at runtime
+            // and link against the host by exact fully-qualified class
+            // names (eu.kanade.tachiyomi.*, injekt, okhttp, ...). R8
+            // renaming those classes broke every extension install in
+            // v1.0.0 (NoClassDefFoundError on device, 2026-12-31).
+            isMinifyEnabled = false
+            isShrinkResources = false
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")
             } else {

@@ -68,3 +68,7 @@ android/app/upload-keystore.p12
 # Encrypted signing keystore IS committed on purpose (decrypted in CI
 # from a GitHub secret); the raw keystore never is.
 !android/signing/upload-keystore.p12.gpg
+
+# Bundled extension APKs are fetched in CI from the committed
+# manifest (tools/fetch_bundled_extensions.py), never committed.
+assets/bundled/*.apk

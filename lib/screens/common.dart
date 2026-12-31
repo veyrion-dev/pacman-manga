@@ -11,15 +11,21 @@ import 'manga_details.dart';
 /// never reach the screen.
 String sourceErrorMessage(S s, Object error) {
   if (error is SourceException) {
-    // Raw exception detail never reaches the screen.
-    return switch (error.kind) {
+    final base = switch (error.kind) {
       SourceErrorKind.network => s.errorNetwork,
       SourceErrorKind.rateLimited => s.errorRateLimited,
       SourceErrorKind.notFound => s.errorNotFound,
       _ => s.errorGeneric,
     };
+    // Technical detail is shown small under the localized message so a
+    // failure is diagnosable (v1.0.0 hid the real cause behind the
+    // generic message and every install looked identical).
+    final detail = error.detail.trim();
+    if (detail.isEmpty) return base;
+    final short = detail.length > 220 ? '${detail.substring(0, 220)}…' : detail;
+    return '$base\n($short)';
   }
-  return s.errorGeneric;
+  return '${s.errorGeneric}\n($error)';
 }
 
 String statusLabel(S s, MangaStatus status) => switch (status) {

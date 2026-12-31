@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 
 import '../core/app_scope.dart';
 import '../core/models.dart';
+import '../core/store.dart';
+import '../core/theme.dart';
 import '../core/strings.dart';
 import 'common.dart';
 
@@ -34,6 +36,9 @@ class _ReaderScreenState extends State<ReaderScreen> {
   PageController? _pageController;
   ScrollController? _scrollController;
   late String _chapterId;
+  AppController? _controller;
+  final Stopwatch _readingClock = Stopwatch();
+  int _flushedSeconds = 0;
 
   @override
   void initState() {
@@ -44,7 +49,25 @@ class _ReaderScreenState extends State<ReaderScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller = AppScope.of(context).controller;
+    if (!_readingClock.isRunning) _readingClock.start();
+  }
+
+  void _flushReadingTime() {
+    final total = _readingClock.elapsed.inSeconds;
+    final delta = total - _flushedSeconds;
+    if (delta > 0) {
+      _flushedSeconds = total;
+      _controller?.addReadingTime(widget.mangaId, delta);
+    }
+  }
+
+  @override
   void dispose() {
+    _flushReadingTime();
+    _readingClock.stop();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     _pageController?.dispose();
     _scrollController?.dispose();
@@ -110,6 +133,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
   }
 
   void _onPageChanged(int page) {
+    _flushReadingTime();
     setState(() => _page = page);
     final chapter = _chapter;
     if (chapter != null) {
@@ -319,72 +343,66 @@ class _ReaderScreenState extends State<ReaderScreen> {
       top: 0,
       left: 0,
       right: 0,
-      child: Container(
+      child: Padding(
         padding: EdgeInsets.only(
-          top: MediaQuery.of(context).padding.top + 6,
-          left: 8,
-          right: 8,
-          bottom: 10,
+          top: MediaQuery.of(context).padding.top + 8,
+          left: 12,
+          right: 12,
         ),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              const Color(0xFF12172B).withValues(alpha: 0.85),
-              Colors.transparent,
+        child: GlassSurface(
+          radius: 26,
+          tint: const Color(0xFF12172B),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+          child: Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      manga?.title ?? '',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 15,
+                      ),
+                    ),
+                    Text(
+                      chapter?.name ?? '',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 12.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                icon: Icon(
+                  chapter?.bookmark == true
+                      ? Icons.bookmark_rounded
+                      : Icons.bookmark_border_rounded,
+                  color: Colors.white,
+                ),
+                onPressed: chapter == null
+                    ? null
+                    : () => _scope.controller.toggleBookmark(chapter),
+              ),
+              IconButton(
+                icon: const Icon(Icons.tune_rounded, color: Colors.white),
+                tooltip: s.reader,
+                onPressed: () => _readerSettings(s),
+              ),
             ],
           ),
-        ),
-        child: Row(
-          children: [
-            IconButton(
-              icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    manga?.title ?? '',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
-                    ),
-                  ),
-                  Text(
-                    chapter?.name ?? '',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12.5,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            IconButton(
-              icon: Icon(
-                chapter?.bookmark == true
-                    ? Icons.bookmark_rounded
-                    : Icons.bookmark_border_rounded,
-                color: Colors.white,
-              ),
-              onPressed: chapter == null
-                  ? null
-                  : () => _scope.controller.toggleBookmark(chapter),
-            ),
-            IconButton(
-              icon: const Icon(Icons.tune_rounded, color: Colors.white),
-              tooltip: s.reader,
-              onPressed: () => _readerSettings(s),
-            ),
-          ],
         ),
       ),
     );
@@ -397,68 +415,62 @@ class _ReaderScreenState extends State<ReaderScreen> {
       bottom: 0,
       left: 0,
       right: 0,
-      child: Container(
+      child: Padding(
         padding: EdgeInsets.only(
           left: 12,
           right: 12,
-          top: 18,
-          bottom: MediaQuery.of(context).padding.bottom + 10,
+          bottom: MediaQuery.of(context).padding.bottom + 12,
         ),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.bottomCenter,
-            end: Alignment.topCenter,
-            colors: [
-              const Color(0xFF12172B).withValues(alpha: 0.85),
-              Colors.transparent,
-            ],
-          ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                IconButton(
-                  icon: const Icon(
-                    Icons.skip_previous_rounded,
-                    color: Colors.white,
+        child: GlassSurface(
+          radius: 26,
+          tint: const Color(0xFF12172B),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  IconButton(
+                    icon: const Icon(
+                      Icons.skip_previous_rounded,
+                      color: Colors.white,
+                    ),
+                    tooltip: s.previousChapter,
+                    onPressed: prev == null ? null : () => _openChapter(prev),
                   ),
-                  tooltip: s.previousChapter,
-                  onPressed: prev == null ? null : () => _openChapter(prev),
-                ),
-                Text(
-                  '${_page + 1} / ${_pages.length}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Expanded(
-                  child: Directionality(
-                    textDirection: mode == ReaderMode.pagerRtl
-                        ? TextDirection.rtl
-                        : TextDirection.ltr,
-                    child: Slider(
-                      value: _page.toDouble(),
-                      min: 0,
-                      max: (_pages.length - 1).toDouble().clamp(1, 1e9),
-                      divisions: _pages.length > 1 ? _pages.length - 1 : null,
-                      onChanged: (v) => _goToPage(v.round()),
+                  Text(
+                    '${_page + 1} / ${_pages.length}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                ),
-                IconButton(
-                  icon: const Icon(
-                    Icons.skip_next_rounded,
-                    color: Colors.white,
+                  Expanded(
+                    child: Directionality(
+                      textDirection: mode == ReaderMode.pagerRtl
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                      child: Slider(
+                        value: _page.toDouble(),
+                        min: 0,
+                        max: (_pages.length - 1).toDouble().clamp(1, 1e9),
+                        divisions: _pages.length > 1 ? _pages.length - 1 : null,
+                        onChanged: (v) => _goToPage(v.round()),
+                      ),
+                    ),
                   ),
-                  tooltip: s.nextChapter,
-                  onPressed: next == null ? null : () => _openChapter(next),
-                ),
-              ],
-            ),
-          ],
+                  IconButton(
+                    icon: const Icon(
+                      Icons.skip_next_rounded,
+                      color: Colors.white,
+                    ),
+                    tooltip: s.nextChapter,
+                    onPressed: next == null ? null : () => _openChapter(next),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

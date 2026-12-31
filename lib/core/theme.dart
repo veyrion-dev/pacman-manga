@@ -1,6 +1,13 @@
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
+    show
+        GlassContainer,
+        GlassQuality,
+        GlassTab,
+        GlassTabBar,
+        LiquidRoundedSuperellipse;
 import 'package:material_ui/material_ui.dart';
 
 import 'models.dart';
@@ -24,6 +31,9 @@ class SoftTokens extends ThemeExtension<SoftTokens> {
     required this.onAccent,
     required this.accentInk,
     required this.navy,
+    this.radiusScale = 1,
+    this.glass = true,
+    this.glassQuality = 'auto',
   });
 
   final Color base;
@@ -36,6 +46,16 @@ class SoftTokens extends ThemeExtension<SoftTokens> {
   final Color onAccent;
   final Color accentInk;
   final Color navy;
+
+  /// Shape style scale: soft 1, sharp 0.35, pill 1.8.
+  final double radiusScale;
+
+  /// Liquid Glass material on/off (Settings toggle).
+  final bool glass;
+  final String glassQuality;
+
+  double radius(double r) => math.min(r * radiusScale, 999);
+  double get buttonRadius => radiusScale >= 1.8 ? 999 : 20 * radiusScale;
 
   static const light = SoftTokens(
     base: Color(0xFFE7EBF2),
@@ -90,6 +110,9 @@ class SoftTokens extends ThemeExtension<SoftTokens> {
     Color? onAccent,
     Color? accentInk,
     Color? navy,
+    double? radiusScale,
+    bool? glass,
+    String? glassQuality,
   }) => SoftTokens(
     base: base ?? this.base,
     shadowDark: shadowDark ?? this.shadowDark,
@@ -101,6 +124,9 @@ class SoftTokens extends ThemeExtension<SoftTokens> {
     onAccent: onAccent ?? this.onAccent,
     accentInk: accentInk ?? this.accentInk,
     navy: navy ?? this.navy,
+    radiusScale: radiusScale ?? this.radiusScale,
+    glass: glass ?? this.glass,
+    glassQuality: glassQuality ?? this.glassQuality,
   );
 
   @override
@@ -118,6 +144,9 @@ class SoftTokens extends ThemeExtension<SoftTokens> {
       onAccent: c(onAccent, other.onAccent),
       accentInk: c(accentInk, other.accentInk),
       navy: c(navy, other.navy),
+      radiusScale: radiusScale + (other.radiusScale - radiusScale) * t,
+      glass: t < 0.5 ? glass : other.glass,
+      glassQuality: t < 0.5 ? glassQuality : other.glassQuality,
     );
   }
 }
@@ -135,8 +164,189 @@ const _labelStyle = TextStyle(
   fontWeight: FontWeight.w700,
 );
 
-ThemeData buildTheme({required bool dark, int accentIndex = 0}) {
-  final t = dark ? SoftTokens.dark : SoftTokens.light;
+/// One selectable colour theme (light + dark Soft UI tokens).
+class AppThemeDef {
+  const AppThemeDef({
+    required this.id,
+    required this.nameAr,
+    required this.nameEn,
+    required this.light,
+    required this.dark,
+  });
+
+  final String id;
+  final String nameAr;
+  final String nameEn;
+  final SoftTokens light;
+  final SoftTokens dark;
+
+  String name(bool ar) => ar ? nameAr : nameEn;
+}
+
+Color _shift(Color color, double amount) {
+  final hsl = HSLColor.fromColor(color);
+  return hsl.withLightness((hsl.lightness + amount).clamp(0.0, 1.0)).toColor();
+}
+
+SoftTokens _tokens({
+  required bool dark,
+  required Color base,
+  required Color accent,
+  required Color onAccent,
+  required Color accentInk,
+  required Color navy,
+}) => SoftTokens(
+  base: base,
+  shadowDark: _shift(base, dark ? -0.055 : -0.11),
+  shadowLight: _shift(base, dark ? 0.055 : 0.045),
+  inset: _shift(base, dark ? -0.03 : -0.035),
+  textPrimary: dark ? const Color(0xFFF2F4F8) : const Color(0xFF1B2432),
+  textSecondary: dark ? const Color(0xFFB9C2D2) : const Color(0xFF3E4C63),
+  accent: accent,
+  onAccent: onAccent,
+  accentInk: accentInk,
+  navy: navy,
+);
+
+/// Selectable themes (Ahmed's order: different colours AND shapes —
+/// shapes are the separate soft/sharp/pill style in Settings).
+final List<AppThemeDef> appThemes = [
+  const AppThemeDef(
+    id: 'pacman',
+    nameAr: 'أصفر باك-مان',
+    nameEn: 'Pac-Man Yellow',
+    light: SoftTokens.light,
+    dark: SoftTokens.dark,
+  ),
+  AppThemeDef(
+    id: 'midnight',
+    nameAr: 'أزرق منتصف الليل',
+    nameEn: 'Midnight Blue',
+    light: _tokens(
+      dark: false,
+      base: const Color(0xFFE3EAF6),
+      accent: const Color(0xFF2B62E8),
+      onAccent: Colors.white,
+      accentInk: const Color(0xFF174EA6),
+      navy: const Color(0xFF101A33),
+    ),
+    dark: _tokens(
+      dark: true,
+      base: const Color(0xFF161D2E),
+      accent: const Color(0xFF4D84FF),
+      onAccent: const Color(0xFF0B1224),
+      accentInk: const Color(0xFF9DBDFF),
+      navy: const Color(0xFF0B1224),
+    ),
+  ),
+  AppThemeDef(
+    id: 'sakura',
+    nameAr: 'وردي ساكورا',
+    nameEn: 'Sakura Pink',
+    light: _tokens(
+      dark: false,
+      base: const Color(0xFFF7E7EE),
+      accent: const Color(0xFFFF6FA5),
+      onAccent: const Color(0xFF2B0A16),
+      accentInk: const Color(0xFFA4134F),
+      navy: const Color(0xFF331423),
+    ),
+    dark: _tokens(
+      dark: true,
+      base: const Color(0xFF2A1D24),
+      accent: const Color(0xFFFF7BAC),
+      onAccent: const Color(0xFF2B0A16),
+      accentInk: const Color(0xFFFFB3CC),
+      navy: const Color(0xFF1D0F16),
+    ),
+  ),
+  AppThemeDef(
+    id: 'emerald',
+    nameAr: 'أخضر زمردي',
+    nameEn: 'Emerald',
+    light: _tokens(
+      dark: false,
+      base: const Color(0xFFE2EFE7),
+      accent: const Color(0xFF0B7A44),
+      onAccent: Colors.white,
+      accentInk: const Color(0xFF0B6B3A),
+      navy: const Color(0xFF0C2B1C),
+    ),
+    dark: _tokens(
+      dark: true,
+      base: const Color(0xFF17241D),
+      accent: const Color(0xFF17B978),
+      onAccent: const Color(0xFF04240F),
+      accentInk: const Color(0xFF5FD68F),
+      navy: const Color(0xFF0A1F14),
+    ),
+  ),
+  AppThemeDef(
+    id: 'crimson',
+    nameAr: 'أحمر قرمزي',
+    nameEn: 'Crimson',
+    light: _tokens(
+      dark: false,
+      base: const Color(0xFFF6E6E8),
+      accent: const Color(0xFFD92D3A),
+      onAccent: Colors.white,
+      accentInk: const Color(0xFFA4131F),
+      navy: const Color(0xFF330F14),
+    ),
+    dark: _tokens(
+      dark: true,
+      base: const Color(0xFF2A1B1E),
+      accent: const Color(0xFFD92D3A),
+      onAccent: Colors.white,
+      accentInk: const Color(0xFFFF9AA2),
+      navy: const Color(0xFF1E0C10),
+    ),
+  ),
+  AppThemeDef(
+    id: 'violet',
+    nameAr: 'بنفسجي',
+    nameEn: 'Violet',
+    light: _tokens(
+      dark: false,
+      base: const Color(0xFFEAE6F7),
+      accent: const Color(0xFF6D4BD8),
+      onAccent: Colors.white,
+      accentInk: const Color(0xFF4B2FBF),
+      navy: const Color(0xFF1D1438),
+    ),
+    dark: _tokens(
+      dark: true,
+      base: const Color(0xFF211D30),
+      accent: const Color(0xFF8B6FFF),
+      onAccent: const Color(0xFF150F28),
+      accentInk: const Color(0xFFB9A7FF),
+      navy: const Color(0xFF150F28),
+    ),
+  ),
+];
+
+AppThemeDef themeById(String id) =>
+    appThemes.firstWhere((t) => t.id == id, orElse: () => appThemes.first);
+
+double shapeRadiusScale(String shapeStyle) => switch (shapeStyle) {
+  'sharp' => 0.35,
+  'pill' => 1.8,
+  _ => 1.0,
+};
+
+ThemeData buildTheme({
+  required bool dark,
+  String themeId = 'pacman',
+  String shapeStyle = 'soft',
+  bool liquidGlass = true,
+  String glassQuality = 'auto',
+}) {
+  final def = themeById(themeId);
+  final t = (dark ? def.dark : def.light).copyWith(
+    radiusScale: shapeRadiusScale(shapeStyle),
+    glass: liquidGlass,
+    glassQuality: glassQuality,
+  );
   final scheme = ColorScheme(
     brightness: dark ? Brightness.dark : Brightness.light,
     primary: t.accent,
@@ -174,7 +384,7 @@ ThemeData buildTheme({required bool dark, int accentIndex = 0}) {
     highlightColor: Colors.transparent,
     hoverColor: Colors.transparent,
     appBarTheme: AppBarTheme(
-      backgroundColor: t.base,
+      backgroundColor: t.glass ? t.base.withValues(alpha: 0.72) : t.base,
       elevation: 0,
       scrolledUnderElevation: 0,
       foregroundColor: t.textPrimary,
@@ -195,7 +405,7 @@ ThemeData buildTheme({required bool dark, int accentIndex = 0}) {
       labelStyle: _labelStyle,
     ),
     chipTheme: base.chipTheme.copyWith(
-      backgroundColor: t.base,
+      backgroundColor: t.glass ? t.base.withValues(alpha: 0.55) : t.base,
       selectedColor: t.accent,
       checkmarkColor: t.onAccent,
       side: BorderSide.none,
@@ -228,7 +438,9 @@ ThemeData buildTheme({required bool dark, int accentIndex = 0}) {
           fontWeight: FontWeight.w800,
           fontSize: 15,
         ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(t.buttonRadius),
+        ),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
@@ -240,16 +452,18 @@ ThemeData buildTheme({required bool dark, int accentIndex = 0}) {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: t.textPrimary,
-        backgroundColor: t.base,
+        backgroundColor: t.glass ? t.base.withValues(alpha: 0.5) : t.base,
         side: BorderSide(color: t.shadowDark, width: 1.4),
         minimumSize: const Size(48, 52),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(t.buttonRadius),
+        ),
         textStyle: _labelStyle,
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: t.inset,
+      fillColor: t.glass ? t.inset.withValues(alpha: 0.55) : t.inset,
       hintStyle: TextStyle(
         color: t.textSecondary,
         fontFamily: _font,
@@ -258,15 +472,15 @@ ThemeData buildTheme({required bool dark, int accentIndex = 0}) {
       prefixIconColor: t.accentInk,
       suffixIconColor: t.textSecondary,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(t.radius(18)),
         borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(t.radius(18)),
         borderSide: BorderSide.none,
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(t.radius(18)),
         borderSide: BorderSide(color: t.accentInk, width: 1.6),
       ),
     ),
@@ -301,7 +515,9 @@ ThemeData buildTheme({required bool dark, int accentIndex = 0}) {
     dialogTheme: DialogThemeData(
       backgroundColor: t.base,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(t.radius(28)),
+      ),
       titleTextStyle: TextStyle(
         fontFamily: _font,
         fontFamilyFallback: _fontFallback,
@@ -317,7 +533,7 @@ ThemeData buildTheme({required bool dark, int accentIndex = 0}) {
       ),
     ),
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: t.base,
+      backgroundColor: t.glass ? t.base.withValues(alpha: 0.88) : t.base,
       surfaceTintColor: Colors.transparent,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
@@ -399,6 +615,12 @@ class _PressScaleState extends State<PressScale> {
 
 enum SoftStyle { raised, inset, flat }
 
+/// Liquid Glass surface language (Ahmed's order, iPhone-style):
+/// translucent tinted fill, gradient sheen (fake refraction), 1px
+/// specular edge highlight brighter at the top, soft dual shadows.
+/// List rows use this faked material (no per-row BackdropFilter, so
+/// scrolling stays jank-free on midrange phones); floating surfaces
+/// use [GlassSurface] with real backdrop blur.
 class SoftSurface extends StatelessWidget {
   const SoftSurface({
     super.key,
@@ -420,34 +642,153 @@ class SoftSurface extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.soft;
+    final r = t.radius(radius);
     final content = padding == null
         ? child
         : Padding(padding: padding!, child: child);
     final inner = Material(type: MaterialType.transparency, child: content);
-    return Container(
-      decoration: BoxDecoration(
-        color: style == SoftStyle.inset ? t.inset : t.base,
-        borderRadius: BorderRadius.circular(radius),
-        border: borderColor == null
-            ? null
-            : Border.all(color: borderColor!, width: 1.5),
-        boxShadow: style == SoftStyle.raised ? t.raised(depth) : const [],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(radius),
-        child: style == SoftStyle.inset
-            ? CustomPaint(
-                foregroundPainter: _InsetPainter(
-                  radius: radius,
-                  dark: t.shadowDark,
-                  light: t.shadowLight,
-                ),
-                child: inner,
-              )
-            : inner,
-      ),
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final decoration = BoxDecoration(
+      color: t.glass ? null : (style == SoftStyle.inset ? t.inset : t.base),
+      gradient: t.glass
+          ? LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: style == SoftStyle.inset
+                  ? [
+                      t.inset.withValues(alpha: dark ? 0.62 : 0.55),
+                      t.base.withValues(alpha: dark ? 0.5 : 0.42),
+                    ]
+                  : [
+                      Color.alphaBlend(
+                        Colors.white.withValues(alpha: dark ? 0.10 : 0.38),
+                        t.base,
+                      ).withValues(alpha: dark ? 0.66 : 0.58),
+                      t.base.withValues(alpha: dark ? 0.52 : 0.44),
+                    ],
+            )
+          : null,
+      borderRadius: BorderRadius.circular(r),
+      border: borderColor == null
+          ? null
+          : Border.all(color: borderColor!, width: 1.5),
+      boxShadow: style == SoftStyle.raised ? t.raised(depth) : const [],
+    );
+    Widget body = ClipRRect(
+      borderRadius: BorderRadius.circular(r),
+      child: style == SoftStyle.inset
+          ? CustomPaint(
+              foregroundPainter: _InsetPainter(
+                radius: r,
+                dark: t.shadowDark,
+                light: t.shadowLight,
+              ),
+              child: inner,
+            )
+          : inner,
+    );
+    if (t.glass) {
+      body = CustomPaint(
+        foregroundPainter: _SpecularEdgePainter(radius: r, dark: dark),
+        child: body,
+      );
+    }
+    return RepaintBoundary(
+      child: Container(decoration: decoration, child: body),
     );
   }
+}
+
+/// Real Liquid Glass for floating/overlay surfaces only (bottom bar,
+/// reader controls): backdrop blur clipped to the shape, translucent
+/// tint, specular edge. Blur sigma is capped for midrange GPUs.
+class GlassSurface extends StatelessWidget {
+  const GlassSurface({
+    super.key,
+    required this.child,
+    this.radius = 30,
+    this.padding,
+    this.sigma = 18,
+    this.tint,
+  });
+
+  final Widget child;
+  final double radius;
+  final EdgeInsets? padding;
+  final double sigma;
+  final Color? tint;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.soft;
+    final r = t.radius(radius);
+    final fill = (tint ?? t.base).withValues(alpha: t.glass ? 0.55 : 1);
+    final content = padding == null
+        ? child
+        : Padding(padding: padding!, child: child);
+    if (t.glass) {
+      // liquid_glass_widgets 1.35.0 (MIT): real shader glass on
+      // floating surfaces only. Premium by default here; the user's
+      // quality setting can cap it, and adaptiveQuality in wrap()
+      // benchmarks the device and degrades gracefully.
+      final quality = switch (t.glassQuality) {
+        'standard' => GlassQuality.standard,
+        'minimal' => GlassQuality.minimal,
+        _ => GlassQuality.premium,
+      };
+      return RepaintBoundary(
+        child: GlassContainer(
+          shape: LiquidRoundedSuperellipse(borderRadius: r),
+          quality: quality,
+          useOwnLayer: true,
+          padding: padding,
+          child: child,
+        ),
+      );
+    }
+    final body = Container(
+      decoration: BoxDecoration(
+        color: fill,
+        borderRadius: BorderRadius.circular(r),
+        boxShadow: t.raised(5),
+      ),
+      child: content,
+    );
+    return RepaintBoundary(child: body);
+  }
+}
+
+/// 1px specular edge: bright at the top (light source), fading down —
+/// the Liquid Glass rim highlight.
+class _SpecularEdgePainter extends CustomPainter {
+  const _SpecularEdgePainter({required this.radius, required this.dark});
+
+  final double radius;
+  final bool dark;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = (Offset.zero & size).deflate(0.6);
+    final rrect = RRect.fromRectAndRadius(rect, Radius.circular(radius));
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.1
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          Colors.white.withValues(alpha: dark ? 0.42 : 0.85),
+          Colors.white.withValues(alpha: dark ? 0.10 : 0.25),
+          Colors.white.withValues(alpha: dark ? 0.22 : 0.45),
+        ],
+        stops: const [0, 0.55, 1],
+      ).createShader(rect);
+    canvas.drawRRect(rrect, paint);
+  }
+
+  @override
+  bool shouldRepaint(_SpecularEdgePainter old) =>
+      old.radius != radius || old.dark != dark;
 }
 
 class _InsetPainter extends CustomPainter {
@@ -793,85 +1134,111 @@ class GlassBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.soft;
+    if (t.glass) {
+      // Package tab bar: premium glass platter + jelly indicator.
+      return GlassTabBar.bottom(
+        tabs: [
+          for (var i = 0; i < items.length; i++)
+            GlassTab(
+              icon: Icon(i == index ? items[i].activeIcon : items[i].icon),
+              label: items[i].label,
+            ),
+        ],
+        selectedIndex: index,
+        onTabSelected: onChanged,
+        horizontalPadding: 16,
+        verticalPadding: 20,
+        barHeight: 68,
+        barBorderRadius: t.radius(30),
+        indicatorColor: t.accent,
+        selectedIconColor: t.onAccent,
+        selectedLabelColor: t.onAccent,
+        unselectedIconColor: t.textSecondary,
+        unselectedLabelColor: t.textSecondary,
+        quality: switch (t.glassQuality) {
+          'standard' => GlassQuality.standard,
+          'minimal' => GlassQuality.minimal,
+          _ => GlassQuality.premium,
+        },
+      );
+    }
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-      child: Container(
-        height: 68,
-        decoration: BoxDecoration(
-          color: t.base,
-          borderRadius: BorderRadius.circular(30),
-          boxShadow: t.raised(5),
-        ),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final slot = constraints.maxWidth / items.length;
-            final rtl = Directionality.of(context) == TextDirection.rtl;
-            final indicatorStart = rtl
-                ? constraints.maxWidth - slot * (index + 1)
-                : slot * index;
-            return Stack(
-              children: [
-                AnimatedPositioned(
-                  duration: const Duration(milliseconds: 420),
-                  curve: const Cubic(0.34, 1.4, 0.64, 1),
-                  left: indicatorStart + 6,
-                  top: 8,
-                  width: slot - 12,
-                  height: 52,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: t.accent,
-                      borderRadius: BorderRadius.circular(22),
+      child: GlassSurface(
+        radius: 30,
+        child: SizedBox(
+          height: 68,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final slot = constraints.maxWidth / items.length;
+              final rtl = Directionality.of(context) == TextDirection.rtl;
+              final indicatorStart = rtl
+                  ? constraints.maxWidth - slot * (index + 1)
+                  : slot * index;
+              return Stack(
+                children: [
+                  AnimatedPositioned(
+                    duration: const Duration(milliseconds: 420),
+                    curve: const Cubic(0.34, 1.4, 0.64, 1),
+                    left: indicatorStart + 6,
+                    top: 8,
+                    width: slot - 12,
+                    height: 52,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: t.accent,
+                        borderRadius: BorderRadius.circular(t.radius(22)),
+                      ),
                     ),
                   ),
-                ),
-                Row(
-                  children: [
-                    for (var i = 0; i < items.length; i++)
-                      Expanded(
-                        child: Semantics(
-                          button: true,
-                          selected: i == index,
-                          label: items[i].label,
-                          child: PressScale(
-                            onTap: () => onChanged(i),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  i == index
-                                      ? items[i].activeIcon
-                                      : items[i].icon,
-                                  size: 24,
-                                  color: i == index
-                                      ? t.onAccent
-                                      : t.textSecondary,
-                                ),
-                                const SizedBox(height: 3),
-                                Text(
-                                  items[i].label,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: i == index
-                                        ? FontWeight.w800
-                                        : FontWeight.w500,
+                  Row(
+                    children: [
+                      for (var i = 0; i < items.length; i++)
+                        Expanded(
+                          child: Semantics(
+                            button: true,
+                            selected: i == index,
+                            label: items[i].label,
+                            child: PressScale(
+                              onTap: () => onChanged(i),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    i == index
+                                        ? items[i].activeIcon
+                                        : items[i].icon,
+                                    size: 24,
                                     color: i == index
                                         ? t.onAccent
                                         : t.textSecondary,
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    items[i].label,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: i == index
+                                          ? FontWeight.w800
+                                          : FontWeight.w500,
+                                      color: i == index
+                                          ? t.onAccent
+                                          : t.textSecondary,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                  ],
-                ),
-              ],
-            );
-          },
+                    ],
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

@@ -32,6 +32,7 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
+import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 import java.util.Collections
@@ -266,15 +267,40 @@ class ExtensionBridge(private val context: Context) : MethodChannel.MethodCallHa
         val name = url.substringAfterLast('/').substringBefore('?')
             .ifBlank { "extension.apk" }
         val target = File(dir, name)
-        if (target.exists()) target.setWritable(true)
-        URL(url).openStream().use { input ->
-            target.outputStream().use { input.copyTo(it) }
+        // Download to a .part file with explicit timeouts/UA and an
+        // HTTP status check, then rename: a failed download must never
+        // leave a truncated APK that later fails to load mysteriously.
+        val part = File(dir, "$name.part")
+        if (part.exists()) { part.setWritable(true); part.delete() }
+        val connection = URL(url).openConnection() as HttpURLConnection
+        connection.connectTimeout = 30_000
+        connection.readTimeout = 60_000
+        connection.instanceFollowRedirects = true
+        connection.setRequestProperty("User-Agent", "PacManManga/1.1")
+        val code = connection.responseCode
+        if (code !in 200..299) {
+            throw IllegalStateException("Extension download HTTP $code: $url")
+        }
+        connection.inputStream.use { input ->
+            part.outputStream().use { input.copyTo(it) }
+        }
+        if (part.length() == 0L) {
+            part.delete()
+            throw IllegalStateException("Extension download empty: $url")
+        }
+        if (target.exists()) { target.setWritable(true); target.delete() }
+        if (!part.renameTo(target)) {
+            part.copyTo(target, overwrite = true)
+            part.delete()
         }
         target.setReadOnly()
         // A re-download replaces whatever was loaded from this path before.
         loadedByPath.remove(target.absolutePath)
 
         val pkgInfo = runCatching { archiveInfo(target.absolutePath) }.getOrNull()
+            ?: throw IllegalArgumentException(
+                "Downloaded file is not a valid extension APK (${target.length()} bytes): $url",
+            )
         val fingerprint = pkgInfo?.let { signingFingerprint(it) }
         try {
             verifyFingerprint(target.absolutePath, fingerprint, expectedFingerprint)

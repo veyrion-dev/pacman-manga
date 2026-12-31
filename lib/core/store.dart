@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'models.dart';
+import 'profile.dart';
 import 'source.dart';
 import 'source_filter.dart';
 
@@ -80,9 +81,17 @@ class AppController extends ChangeNotifier {
   final List<ExtensionRepo> extensionRepos = [];
   final List<InstalledExtension> installedExtensions = [];
   AppSettings settings = AppSettings();
+  UserProfile profile = UserProfile();
+
+  /// Persisted reading time per manga id, in seconds (reader sessions).
+  final Map<String, int> readingSecondsByManga = {};
 
   /// Bundled dated source-health verdicts (broken / blocked-here).
   SourceHealth sourceHealth = SourceHealth.empty;
+
+  /// Bundled extension pkg -> display name (for the Removed section).
+  final Map<String, String> bundledNames = {};
+  List<BundledExtension> bundledManifest = const [];
 
   bool loaded = false;
   String? loadError;
@@ -114,6 +123,8 @@ class AppController extends ChangeNotifier {
     updates.clear();
     extensionRepos.clear();
     installedExtensions.clear();
+    readingSecondsByManga.clear();
+    profile = UserProfile(joinedAt: DateTime.now().millisecondsSinceEpoch);
     settings = AppSettings();
     loadError = null;
     await _persist();
@@ -130,6 +141,8 @@ class AppController extends ChangeNotifier {
     'extensionRepos': extensionRepos.map((r) => r.toJson()).toList(),
     'installedExtensions': installedExtensions.map((e) => e.toJson()).toList(),
     'settings': settings.toJson(),
+    'profile': profile.toJson(),
+    'readingSecondsByManga': readingSecondsByManga,
   };
 
   /// Throws [StoreCorruptException] on invalid data without mutating state
@@ -158,6 +171,16 @@ class AppController extends ChangeNotifier {
     final parsedSettings = rawSettings is Map
         ? AppSettings.fromJson(Map<String, dynamic>.from(rawSettings))
         : AppSettings();
+    final rawProfile = data['profile'];
+    final parsedProfile = rawProfile is Map
+        ? UserProfile.fromJson(Map<String, dynamic>.from(rawProfile))
+        : UserProfile();
+    final rawReading = data['readingSecondsByManga'];
+    final parsedReading = <String, int>{
+      if (rawReading is Map)
+        for (final e in rawReading.entries)
+          '${e.key}': (e.value as num?)?.toInt() ?? 0,
+    };
     if (validate && manga.any((m) => m.sourceId.isEmpty)) {
       throw const StoreCorruptException('Manga row missing sourceId');
     }
@@ -189,6 +212,10 @@ class AppController extends ChangeNotifier {
       ..clear()
       ..addAll(exts);
     settings = parsedSettings;
+    profile = parsedProfile;
+    readingSecondsByManga
+      ..clear()
+      ..addAll(parsedReading);
   }
 
   Future<void> _persist() async {
@@ -516,4 +543,28 @@ class AppController extends ChangeNotifier {
   int get totalChaptersRead => chapterById.values.where((c) => c.read).length;
   int get totalDownloaded =>
       chapterById.values.where((c) => c.downloaded).length;
+
+  int get totalReadingSeconds =>
+      readingSecondsByManga.values.fold(0, (a, b) => a + b);
+
+  /// Reader session time; incognito writes nothing.
+  void addReadingTime(String mangaId, int seconds) {
+    if (seconds <= 0 || settings.incognito) return;
+    readingSecondsByManga[mangaId] =
+        (readingSecondsByManga[mangaId] ?? 0) + seconds;
+    _changed();
+  }
+
+  void updateProfile(void Function(UserProfile p) fn) {
+    fn(profile);
+    _changed();
+  }
+
+  /// Joined date = first launch, persisted once.
+  void ensureJoinedDate() {
+    if (profile.joinedAt == 0) {
+      profile.joinedAt = DateTime.now().millisecondsSinceEpoch;
+      _changed();
+    }
+  }
 }

@@ -6,6 +6,7 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
     hide GlobalCupertinoLocalizations, GlobalMaterialLocalizations;
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'core/app_scope.dart';
@@ -18,6 +19,7 @@ import 'screens/browse.dart';
 import 'screens/library.dart';
 import 'screens/more_settings.dart';
 import 'screens/updates_history.dart';
+import 'services/bundled_extensions.dart';
 import 'services/downloads.dart';
 import 'services/extension_bridge.dart';
 import 'services/local_source.dart';
@@ -25,6 +27,7 @@ import 'services/mangadex.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await LiquidGlassWidgets.initialize();
   final docs = await getApplicationDocumentsDirectory();
   final store = await LocalStore.appDefault();
   final sources = <String, MangaSource>{
@@ -44,12 +47,35 @@ Future<void> main() async {
   }
   // Default Keiyoushi repository ships with the app, pinned (Ahmed's
   // order): reseeded whenever missing; other repos can still be added.
-  if (controller.loadError == null) controller.ensureDefaultRepo();
+  if (controller.loadError == null) {
+    controller.ensureDefaultRepo();
+    controller.ensureJoinedDate();
+  }
   // Reload installed extensions into the Kotlin host so their
   // sources are available immediately. Failures (non-Android, missing
   // file) leave the built-in sources working.
   final bridge = ExtensionBridge();
+  // Bundled sources ship inside the app (Ahmed's order): seed records
+  // and register sources immediately, offline; APKs extract+load
+  // lazily on first use so startup stays fast.
+  if (controller.loadError == null) {
+    try {
+      final manifest = parseBundledManifest(
+        await rootBundle.loadString('assets/bundled_extensions.json'),
+      );
+      await seedBundledExtensions(
+        controller: controller,
+        bridge: bridge,
+        manifest: manifest,
+        docsDir: docs,
+      );
+    } catch (_) {
+      // Manifest missing (dev build without fetch step): repo install
+      // still works; bundled seeding retries next launch.
+    }
+  }
   for (final ext in controller.installedExtensions) {
+    if (ext.bundled) continue; // lazy-loaded on first use
     if (controller.sourceHealth.brokenPkgs.contains(ext.pkgName) ||
         looksAdultOnly(ext.name)) {
       continue; // removed by Ahmed's source rules
@@ -117,32 +143,48 @@ class PacManMangaApp extends StatelessWidget {
           'en' => const Locale('en'),
           _ => null,
         };
-        return MaterialApp(
-          title: 'Pac-Man Manga',
-          debugShowCheckedModeBanner: false,
-          locale: locale,
-          supportedLocales: const [Locale('ar'), Locale('en')],
-          localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          themeMode: switch (settings.themeMode) {
-            'light' => ThemeMode.light,
-            'dark' => ThemeMode.dark,
-            _ => ThemeMode.system,
-          },
-          theme: buildTheme(dark: false, accentIndex: settings.accentIndex),
-          darkTheme: buildTheme(dark: true, accentIndex: settings.accentIndex),
-          builder: (context, child) => AppScope(
-            controller: controller,
-            downloads: downloads,
-            bridge: bridge,
-            child: child ?? const SizedBox.shrink(),
+        return LiquidGlassWidgets.wrap(
+          brightnessResolver: Theme.maybeBrightnessOf,
+          adaptiveQuality: settings.glassQuality == 'auto',
+          child: MaterialApp(
+            title: 'Pac-Man Manga',
+            debugShowCheckedModeBanner: false,
+            locale: locale,
+            supportedLocales: const [Locale('ar'), Locale('en')],
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            themeMode: switch (settings.themeMode) {
+              'light' => ThemeMode.light,
+              'dark' => ThemeMode.dark,
+              _ => ThemeMode.system,
+            },
+            theme: buildTheme(
+              dark: false,
+              themeId: settings.themeId,
+              shapeStyle: settings.shapeStyle,
+              liquidGlass: settings.liquidGlass,
+              glassQuality: settings.glassQuality,
+            ),
+            darkTheme: buildTheme(
+              dark: true,
+              themeId: settings.themeId,
+              shapeStyle: settings.shapeStyle,
+              liquidGlass: settings.liquidGlass,
+              glassQuality: settings.glassQuality,
+            ),
+            builder: (context, child) => AppScope(
+              controller: controller,
+              downloads: downloads,
+              bridge: bridge,
+              child: child ?? const SizedBox.shrink(),
+            ),
+            home: controller.loadError != null
+                ? RecoveryScreen(controller: controller)
+                : const HomeShell(),
           ),
-          home: controller.loadError != null
-              ? RecoveryScreen(controller: controller)
-              : const HomeShell(),
         );
       },
     );
