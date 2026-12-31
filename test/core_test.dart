@@ -11,6 +11,17 @@ import 'package:pacman_manga/services/local_source.dart';
 import 'package:pacman_manga/services/mangadex.dart';
 import 'package:pacman_manga/services/repo_index.dart';
 
+Future<void> deleteTempDir(Directory dir) async {
+  for (var attempt = 0; attempt < 20; attempt++) {
+    try {
+      if (await dir.exists()) await dir.delete(recursive: true);
+      return;
+    } on FileSystemException {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+  }
+}
+
 MangaItem manga(String id, {bool inLibrary = false}) => MangaItem(
   sourceId: 'mangadex',
   sourceMangaId: id,
@@ -85,7 +96,7 @@ void main() {
       );
     });
 
-    tearDown(() async => tmp.delete(recursive: true));
+    tearDown(() => deleteTempDir(tmp));
 
     test('backup export/import round-trip', () async {
       final m = controller.upsertManga(manga('a', inLibrary: true));
@@ -430,7 +441,7 @@ void main() {
   group('local source import', () {
     test('CBZ import extracts chapters and guards traversal', () async {
       final tmp = await Directory.systemTemp.createTemp('mihon-local-test');
-      addTearDown(() => tmp.delete(recursive: true));
+      addTearDown(() => deleteTempDir(tmp));
       final archive = Archive()
         ..addFile(ArchiveFile.bytes('Chapter 1/002.jpg', [1, 2, 3]))
         ..addFile(ArchiveFile.bytes('Chapter 1/001.jpg', [4, 5, 6]))
@@ -452,7 +463,7 @@ void main() {
 
     test('archive without images is refused', () async {
       final tmp = await Directory.systemTemp.createTemp('mihon-local-test');
-      addTearDown(() => tmp.delete(recursive: true));
+      addTearDown(() => deleteTempDir(tmp));
       final archive = Archive()..addFile(ArchiveFile.bytes('readme.txt', [1]));
       final cbz = File('${tmp.path}/empty.cbz');
       await cbz.writeAsBytes(ZipEncoder().encode(archive));

@@ -6,6 +6,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pacman_manga/services/app_update.dart';
 
+Future<void> deleteTempDir(Directory dir) async {
+  for (var attempt = 0; attempt < 20; attempt++) {
+    try {
+      if (await dir.exists()) await dir.delete(recursive: true);
+      return;
+    } on FileSystemException {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+  }
+}
+
 String hashOf(List<int> bytes) => sha256.convert(bytes).toString();
 
 UpdateManifest manifest({
@@ -207,7 +218,7 @@ void main() {
   group('prepare pipeline', () {
     late Directory dir;
     setUp(() async => dir = await Directory.systemTemp.createTemp('upd'));
-    tearDown(() async => dir.delete(recursive: true));
+    tearDown(() => deleteTempDir(dir));
 
     UpdateManifest realManifest() {
       final apkBytes = utf8.encode('new-apk-bytes');

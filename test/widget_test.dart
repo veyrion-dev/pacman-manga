@@ -17,6 +17,17 @@ import 'package:pacman_manga/screens/reader.dart';
 import 'package:pacman_manga/services/downloads.dart';
 import 'package:pacman_manga/services/extension_bridge.dart';
 
+Future<void> deleteTempDir(Directory dir) async {
+  for (var attempt = 0; attempt < 20; attempt++) {
+    try {
+      if (await dir.exists()) await dir.delete(recursive: true);
+      return;
+    } on FileSystemException {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+  }
+}
+
 class FakeSource implements MangaSource {
   FakeSource(this.pageFile, {this.id = 'fake', this.name = 'Fake Source'});
 
@@ -207,14 +218,14 @@ void main() {
     ]);
   });
 
-  tearDownAll(() async => tmp.delete(recursive: true));
+  tearDownAll(() => deleteTempDir(tmp));
 
   Future<({AppController controller, DownloadManager downloads})> makeApp(
     WidgetTester tester, {
     required String language,
   }) async {
     final dir = await Directory.systemTemp.createTemp('mihon-app-test');
-    addTearDown(() => dir.delete(recursive: true));
+    addTearDown(() => deleteTempDir(dir));
     final source = FakeSource(pageFile.path);
     final controller = AppController(
       store: LocalStore(File('${dir.path}/store.json')),
