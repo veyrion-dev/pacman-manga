@@ -1,0 +1,13 @@
+Pac-Man Manga
+Copyright (c) 2026 Ahmed
+
+The bundled source-API components under android/source-api (the extension
+host interface classes that third-party source extensions compile and run
+against) are licensed under the Apache License, Version 2.0; the full
+licence text is in the LICENSE file. Those components are included so
+that existing community source extensions can run inside this app; their
+original copyright notices are preserved in the source files.
+
+Manga content is not hosted by this app. Sources are provided by
+third-party extensions from the default Keiyoushi extension repository
+and belong to their respective owners.

@@ -1,0 +1,3816 @@
+{
+ "generated": "2026-12-31",
+ "repo": "https://github.com/keiyoushi/extensions/raw/repo/index.pb",
+ "broken": [
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.ariatoon",
+   "name": "AriaToon",
+   "lang": "ar",
+   "reason": "popular endpoint HTTP 404 (site/path dead)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.hijala",
+   "name": "Hijala",
+   "lang": "ar",
+   "reason": "site redirects to a Discord invite (site gone/parked), popular empty"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangatrend",
+   "name": "Manga Trend",
+   "lang": "en",
+   "reason": "popular returned 0 manga with HTTP 200 (deterministic empty)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwazone",
+   "name": "ManhwaZone",
+   "lang": "en",
+   "reason": "popular endpoint HTTP 404 (site/path dead)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.monochromecustom",
+   "name": "Monochrome Custom",
+   "lang": "en",
+   "reason": "popular endpoint HTTP 404 (site/path dead)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.murimscan",
+   "name": "MurimScan",
+   "lang": "en",
+   "reason": "domain parked (redirects to /lander), popular endpoint returns HTML not data"
+  }
+ ],
+ "blockedHere": [
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.onemangaco",
+   "name": "1Manga.co",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.allanime",
+   "name": "AllManga",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Call to wrong <init> method\nException Details:\n  Location:\n    keiyoushi/source/Generated.<init>()V @94: invokespecial\n  Reason:\n    Type 'java/la"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.anyonemanga",
+   "name": "Anyone Manga",
+   "lang": "ar",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.areamanga",
+   "name": "Area Manga",
+   "lang": "ar",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (52): curl: (52) Empty reply from server\n000\nhttps://ar.kenmanga.com/manga/?page=1&order=popular || java.io.IOException: cu"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.bakaloli",
+   "name": "Bakaloli",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.bakkinselfhosted",
+   "name": "Bakkin Self-hosted",
+   "lang": "en",
+   "reason": "self-hosted source: needs user's own server address/login in settings"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.batcave",
+   "name": "BatCave",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.NoSuchMethodError): stage=popular java.lang.NoSuchMethodError: d3: method 'void <init>()' not found || java.lang.NoSuchMethodError: d3: method 'void <init>()' not found"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.battleinfivesecondsaftermeeting",
+   "name": "Battle In 5 Seconds After Meeting",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.bookorbit",
+   "name": "BookOrbit",
+   "lang": "all",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Call to wrong <init> method\nException Details:\n  Location:\n    keiyoushi/source/Generated.<init>()V @98: invokespecial\n  Reason:\n    Type 'java/la"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.bookwalker",
+   "name": "BookWalker",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack in putfield\nException Details:\n  Location:\n    a5.beginStructure(Lkotlinx/serialization/descriptors/SerialDescriptor;"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.boratscans",
+   "name": "Borat Scans",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (18): curl: (18) transfer closed with outstanding read data remaining\n403\nhttps://boratscans.com/wp-admin/admin-ajax.php ||"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.aryascans",
+   "name": "BrainRotComics",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.chikari",
+   "name": "Chikari",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.InstantiationError): stage=popular java.lang.InstantiationError: eu.kanade.tachiyomi.source.model.Filter$Select || java.lang.InstantiationError: eu.kanade.tachiyomi.source.model.Filter$Select"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.coffeemangaunoriginal",
+   "name": "Coffee Manga (Unoriginal)",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack\nException Details:\n  Location:\n    s5.o(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLkot"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.comicfury",
+   "name": "Comic Fury",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.InstantiationError): stage=load java.lang.InstantiationError: r || java.lang.InstantiationError: r"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.comicgrowl",
+   "name": "Comic Growl",
+   "lang": "all",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangamob",
+   "name": "Comivex",
+   "lang": "en",
+   "reason": "HTTP 522 server error after retry (may be transient)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.comix",
+   "name": "Comix",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Bad type on operand stack in putfield\nException Details:\n  Location:\n    s1.<clinit>()V @74: putfield\n  Reason:\n    Type 's1' (current frame, stac"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.crunchyrollmanga",
+   "name": "Crunchyroll Manga",
+   "lang": "en",
+   "reason": "HTTP 401 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.cubari",
+   "name": "Cubari",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Call to wrong <init> method\nException Details:\n  Location:\n    y2.invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object; @982: invokespecial\n  Rea"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.detectiveconanar",
+   "name": "Detective Conan Ar",
+   "lang": "ar",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (18): curl: (18) transfer closed with outstanding read data remaining\n403\nhttps://manga.detectiveconanar.com/wp-admin/admin"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.digitalcomicmuseum",
+   "name": "Digital Comic Museum",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.dragontea",
+   "name": "DragonTea",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (18): curl: (18) transfer closed with outstanding read data remaining\n403\nhttps://dragontea.ink/wp-admin/admin-ajax.php || "
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.dreammanga",
+   "name": "Dream-Manga",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Call to wrong <init> method\nException Details:\n  Location:\n    x.<init>()V @14: invokespecial\n  Reason:\n    Type 'java/lang/Object' (constant pool"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.duskoryvile",
+   "name": "Duskoryvile",
+   "lang": "ar",
+   "reason": "popular empty behind login/JS-challenge page in harness (may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.dynasty",
+   "name": "Dynasty Scans",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Call to wrong <init> method\nException Details:\n  Location:\n    keiyoushi/source/Generated.<init>()V @87: invokespecial\n  Reason:\n    Type 'java/la"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ezmanga",
+   "name": "EZmanga",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 503); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.flamecomics",
+   "name": "Flame Comics",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.IncompatibleClassChangeError): stage=popular java.lang.IncompatibleClassChangeError: Class java.lang.Object does not implement the requested interface java.util.Comparator || java.lang.IncompatibleClassChangeErr"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.frierenonline",
+   "name": "Frieren Online",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.galaxydegenscans",
+   "name": "GalaxyDegenScans",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received\n000\nhttps://gdscans.com/wp-admin/admin-"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.globalcomix",
+   "name": "GlobalComix",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.InstantiationError): stage=load java.lang.InstantiationError: t1 || java.lang.InstantiationError: t1"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.googledrive",
+   "name": "Google Drive",
+   "lang": "all",
+   "reason": "unclassified harness failure (conservative): stage=popular java.lang.Exception: Add Google Drive folder links in the extension settings || java.lang.Exception: Add Google Drive folder links in the extension settings"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.gourmetscans",
+   "name": "Gourmet Scans",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received\n000\nhttps://gourmetsupremacy.com/wp-adm"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.grimscans",
+   "name": "Grim Scans",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (47): curl: (47) Maximum (10) redirects followed\n308\nhttps://grimscans.com/ || java.io.IOException: curl transport failed ("
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.harimangauscom",
+   "name": "HariManga.us.com",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (52): curl: (52) Empty reply from server\n000\nhttps://www.harimanga.us.com/home?s=&post_type=wp-manga&op=&author=&artist=&re"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hiperdex",
+   "name": "Hiperdex",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hiveworks",
+   "name": "Hiveworks Comics",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack\nException Details:\n  Location:\n    b2.r(Ljava/util/List;Ljava/lang/String;Leu/kanade/tachiyomi/source/model/FilterLis"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hunlightcomics",
+   "name": "Hunlight Comics",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://hunlightcomics.com/wp-admin"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.infinityscans",
+   "name": "InfinityScans",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.inkr",
+   "name": "INKR",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://icq-api.inkr.com/v1/title/f"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.jellyfin",
+   "name": "Jellyfin",
+   "lang": "all",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Call to wrong <init> method\nException Details:\n  Location:\n    keiyoushi/source/Generated.<init>()V @98: invokespecial\n  Reason:\n    Type 'java/la"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kmanga",
+   "name": "K Manga",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Call to wrong <init> method\nException Details:\n  Location:\n    k4.invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object; @990: invokespecial\n  Rea"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kaliscanorg",
+   "name": "KaliScan.org (unoriginal)",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://kaliscan.org/wp-admin/admin"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.kawiimanga",
+   "name": "Kawii Manga",
+   "lang": "ar",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack\nException Details:\n  Location:\n    j3.m(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/jvm"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kenscans",
+   "name": "Ken Scans",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kissmangain",
+   "name": "Kissmanga.in",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://kissmanga.in/wp-admin/admin"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.wearehunger",
+   "name": "KokoMangas",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.komga",
+   "name": "Komga",
+   "lang": "all",
+   "reason": "self-hosted source: needs user's own server address/login in settings"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ksgroupscans",
+   "name": "KSGroupScans",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://ksgroupscans.com/wp-admin/a"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lagoonscans",
+   "name": "Lagoon Scans",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.lanraragi",
+   "name": "LANraragi",
+   "lang": "all",
+   "reason": "unclassified harness failure (conservative): stage=popular java.lang.IllegalArgumentException: Expected URL scheme 'http' or 'https' but no scheme was found for androi... || java.lang.IllegalArgumentException: Expected URL sc"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.lavascans",
+   "name": "Lava Scans",
+   "lang": "ar",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (18): curl: (18) transfer closed with outstanding read data remaining\n403\nhttps://lavascans.com/manga/?page=1&order=popular"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lhtranslation",
+   "name": "LHTranslation",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://lhtranslation.net/wp-admin/"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.linkmanga",
+   "name": "LinkManga",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://linkmanga.com/wp-admin/admi"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lovesjanescans",
+   "name": "Lovesjane Scans",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received\n000\nhttps://lovesjane.site/wp-admin/adm"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.madaradex",
+   "name": "MadaraDex",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Bad type on operand stack\nException Details:\n  Location:\n    keiyoushi/source/Generated.<init>()V @66: invokespecial\n  Reason:\n    Type 'kotlin/jv"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.madokami",
+   "name": "Madokami",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack\nException Details:\n  Location:\n    k2.z([BJLjava/nio/charset/Charset;Lq1;Lkotlin/coroutines/jvm/internal/Continuation"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangaeclipse",
+   "name": "Manga Eclipse",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://mangaeclipse.com/wp-admin/a"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangamillion",
+   "name": "Manga Million",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack in putfield\nException Details:\n  Location:\n    u2.beginStructure(Lkotlinx/serialization/descriptors/SerialDescriptor;"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangamtl",
+   "name": "Manga MTL",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (18): curl: (18) transfer closed with outstanding read data remaining\n403\nhttps://mtlmanga.org/manga/?m_orderby=trending ||"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangamulti",
+   "name": "Manga Multi",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 503); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangaomega",
+   "name": "Manga Omega",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.NoClassDefFoundError): stage=popular java.lang.NoClassDefFoundError: com/squareup/zstd/okio/OkioZstd || java.lang.NoClassDefFoundError: com/squareup/zstd/okio/OkioZstd <- java.lang.ClassNotFoundException"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangaplus",
+   "name": "MANGA Plus by SHUEISHA",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack in putfield\nException Details:\n  Location:\n    n3.beginStructure(Lkotlinx/serialization/descriptors/SerialDescriptor;"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangastarz",
+   "name": "Manga Starz",
+   "lang": "ar",
+   "reason": "popular empty behind login/JS-challenge page in harness (may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangatales",
+   "name": "Manga Tales",
+   "lang": "ar",
+   "reason": "harness/host gap (java.lang.InstantiationError): stage=popular java.lang.InstantiationError: eu.kanade.tachiyomi.source.model.Filter$Group || java.lang.InstantiationError: eu.kanade.tachiyomi.source.model.Filter$Group"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangaup",
+   "name": "Manga UP!",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Call to wrong <init> method\nException Details:\n  Location:\n    k4.invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object; @975: invokespecial\n  Rea"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangabay",
+   "name": "Manga-Bay",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://manga-bay.biz/comix/ || jav"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangacloud",
+   "name": "MangaCloud",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack\nException Details:\n  Location:\n    l4.m(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Con"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangadar",
+   "name": "MangaDar",
+   "lang": "ar",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangadotnet",
+   "name": "MangaDot",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangafire",
+   "name": "MangaFire",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangafox",
+   "name": "MangaFox",
+   "lang": "en",
+   "reason": "HTTP 522 server error after retry (may be transient)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangafoxfun",
+   "name": "MangaFox.fun",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangagg",
+   "name": "MangaGG",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://mangagg.com/wp-admin/admin-"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangago",
+   "name": "Mangago",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (18): curl: (18) transfer closed with outstanding read data remaining\n403\nhttps://www.mangago.me/genre/all/1/?f=1&o=1&sortb"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangahere",
+   "name": "Mangahere",
+   "lang": "en",
+   "reason": "HTTP 522 server error after retry (may be transient)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangahereonl",
+   "name": "MangaHere.onl",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangahome",
+   "name": "MangaHome",
+   "lang": "en",
+   "reason": "HTTP 522 server error after retry (may be transient)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangahubio",
+   "name": "MangaHub",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangakakalotfun",
+   "name": "Mangakakalot.fun",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://mangakakalot.fun/graphql ||"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangalek",
+   "name": "Mangalek",
+   "lang": "ar",
+   "reason": "popular empty behind login/JS-challenge page in harness (may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangalink",
+   "name": "Mangalink",
+   "lang": "ar",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangalionz",
+   "name": "MangaLionz",
+   "lang": "ar",
+   "reason": "popular empty behind login/JS-challenge page in harness (may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangalix",
+   "name": "MangaLix",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 503); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangamelon",
+   "name": "MangaMelon",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://api.mangamelon.com/api/mang"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangamo",
+   "name": "Mangamo",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://identitytoolkit.googleapis."
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manganelo",
+   "name": "Manganato",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (18): curl: (18) transfer closed with outstanding read data remaining\n403\nhttps://www.saiyanmanga.com/manga-list/hot-manga?"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manganel",
+   "name": "MangaNel",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://manganel.me/graphql || java"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangaonlinefun",
+   "name": "MangaOnline.fun",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://mangaonline.fun/graphql || "
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangaowlio",
+   "name": "MangaOwl.io (unoriginal)",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received\n000\nhttps://mangaowl.io/wp-admin/admin-"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangapandaonl",
+   "name": "MangaPanda.onl",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://mangapanda.onl/graphql || j"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangaplaza",
+   "name": "MangaPlaza",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack in putfield\nException Details:\n  Location:\n    p.intercept(Lokhttp3/Interceptor$Chain;)Lokhttp3/Response; @602: putfi"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangareadorg",
+   "name": "MangaRead.org",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://www.mangaread.org/wp-admin/"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangareadersite",
+   "name": "MangaReader.site",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://mangareader.site/graphql ||"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangaspark",
+   "name": "MangaSpark",
+   "lang": "ar",
+   "reason": "popular empty behind login/JS-challenge page in harness (may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangasushi",
+   "name": "Mangasushi",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://mangasushi.org/wp-admin/adm"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangatek",
+   "name": "MangaTek",
+   "lang": "ar",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack\nException Details:\n  Location:\n    f5.n(Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/jvm/internal/Continua"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangatoday",
+   "name": "MangaToday",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received\n000\nhttps://mangatoday.fun/graphql || j"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangatown",
+   "name": "Mangatown",
+   "lang": "en",
+   "reason": "HTTP 522 server error after retry (may be transient)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangayi",
+   "name": "MangaYi",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mango",
+   "name": "Mango",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Bad type on operand stack\nException Details:\n  Location:\n    keiyoushi/source/Generated.i(Lkeiyoushi/source/Generated;ILjava/lang/String;Leu/kanad"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhuaplus",
+   "name": "Manhua Plus",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhuanext",
+   "name": "Manhuanext",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (28): curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received\n000\nhttps://manhuanext.com/wp-admin/adm"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.manhuarm",
+   "name": "Manhuarm",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (18): curl: (18) transfer closed with outstanding read data remaining\n403\nhttps://manhuarm.com/manga/?sort=trending&_m=1 ||"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwareads",
+   "name": "Manhwa Reads",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwatoon",
+   "name": "Manhwa Toon",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwatoons",
+   "name": "Manhwa Toons",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaread",
+   "name": "ManhwaRead",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (52): curl: (52) Empty reply from server\n000\nhttps://manhwaread.com/?s=&sortby=weekly_top&order=desc || java.io.IOException"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwatop",
+   "name": "Manhwatop",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.meitoon",
+   "name": "MeiToon",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (18): curl: (18) transfer closed with outstanding read data remaining\n403\nhttps://meitoon.org/ || java.io.IOException: curl"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mgreadio",
+   "name": "Mgread.io",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mlbblore",
+   "name": "MLBB Lore",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.namicomi",
+   "name": "NamiComi",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.InstantiationError): stage=popular java.lang.InstantiationError: c || java.lang.InstantiationError: c"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.networkshare",
+   "name": "Network Share",
+   "lang": "all",
+   "reason": "unclassified harness failure (conservative): stage=popular java.lang.Exception: Set the share's address in the extension settings || java.lang.Exception: Set the share's address in the extension settings"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.niadd",
+   "name": "Niadd",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (52): curl: (52) Empty reply from server\n000\nhttps://www.niadd.com/list/Hot-Manga.html || java.io.IOException: curl transpo"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.novelcool",
+   "name": "NovelCool",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (52): curl: (52) Empty reply from server\n000\nhttps://api.novelcool.com/elite/hot/ || java.io.IOException: curl transport fa"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.onemangainfo",
+   "name": "OneManga.info",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.onisaga",
+   "name": "OniSaga",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (18): curl: (18) transfer closed with outstanding read data remaining\n403\nhttps://onisaga.com/api/age-confirmation || java."
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.peppercarrot",
+   "name": "Pepper&Carrot",
+   "lang": "all",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Call to wrong <init> method\nException Details:\n  Location:\n    keiyoushi/source/Generated.<init>()V @82: invokespecial\n  Reason:\n    Type 'java/la"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.pixiv",
+   "name": "Pixiv",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (18): curl: (18) transfer closed with outstanding read data remaining\n403\nhttps://www.pixiv.net/touch/ajax/ranking/illust?m"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.procomic",
+   "name": "ProComic",
+   "lang": "ar",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack\nException Details:\n  Location:\n    v4.n(Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/jvm/internal/Continua"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ragescans",
+   "name": "Rage Scans",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ravenscans",
+   "name": "Raven Scans",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readcomicsonline",
+   "name": "Read Comics Online",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readonepunchmanmangaonlinetwo",
+   "name": "Read One-Punch Man Manga Online",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Call to wrong <init> method\nException Details:\n  Location:\n    keiyoushi/source/Generated.<init>()V @218: invokespecial\n  Reason:\n    Type 'java/l"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.reimanga",
+   "name": "ReiManga",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Call to wrong <init> method\nException Details:\n  Location:\n    keiyoushi/source/Generated.<init>()V @93: invokespecial\n  Reason:\n    Type 'java/la"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.renascans",
+   "name": "Renascans",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.s2manga",
+   "name": "S2Manga",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.seanime",
+   "name": "Seanime",
+   "lang": "all",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Call to wrong <init> method\nException Details:\n  Location:\n    keiyoushi/source/Generated.<init>()V @87: invokespecial\n  Reason:\n    Type 'java/la"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.setsuscans",
+   "name": "Setsu Scans",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.sleepytranslations",
+   "name": "Sleepy Translations",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.spiderscans",
+   "name": "Spider Scans",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=load java.lang.VerifyError: Bad type on operand stack\nException Details:\n  Location:\n    b2.i(Lb2;Lr1;Ljava/util/List;ZZLkotlin/coroutines/jvm/internal/ContinuationImpl;)Ljav"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.stellarsaber",
+   "name": "StellarSaber",
+   "lang": "ar",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.tcbscans",
+   "name": "TCB Scans",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.NoSuchMethodError): stage=load java.lang.NoSuchMethodError: 'android.content.pm.ApplicationInfo android.content.Context.getApplicationInfo()' || java.lang.reflect.InvocationTargetException: null <- ja"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.teamshadowi",
+   "name": "Team Shadowi",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.thelibraryofohara",
+   "name": "The Library of Ohara",
+   "lang": "en",
+   "reason": "unclassified harness failure (conservative): stage=popular java.lang.NullPointerException: Cannot invoke \"Object.getClass()\" because \"<local1>\" is null || java.lang.NullPointerException: Cannot invoke \"Object.getClass()\" beca"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.tidalscans",
+   "name": "Tidal Scans",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (52): curl: (52) Empty reply from server\n000\nhttps://tidalscans.com/api/v1/series.json || java.io.IOException: curl transpo"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toongod",
+   "name": "ToonGod",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toonily",
+   "name": "Toonily",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (52): curl: (52) Empty reply from server\n000\nhttps://toonily.com/serie/?m_orderby=views || java.io.IOException: curl transp"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toonizy",
+   "name": "Toonizy",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toonkotsu",
+   "name": "Toonkotsu",
+   "lang": "en",
+   "reason": "network failure in harness after retry: stage=popular java.io.IOException: curl transport failed (18): curl: (18) transfer closed with outstanding read data remaining\n403\nhttps://toonkotsu.com/api/browse?sort=follows&rat"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.toonsutra",
+   "name": "Toonsutra",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.InstantiationError): stage=load java.lang.InstantiationError: v5 || java.lang.InstantiationError: v5"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.topmanhua",
+   "name": "Top Manhua",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.tritiniascans",
+   "name": "TritiniaScans",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.vizshonenjump",
+   "name": "VIZ",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack in putfield\nException Details:\n  Location:\n    ta.C(Leu/kanade/tachiyomi/source/model/SManga;)Ld9; @370: putfield\n  R"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.voyceme",
+   "name": "Voyce.Me",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.webdexscans",
+   "name": "Webdex Scans",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.webnex",
+   "name": "Webnex",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.webnovel",
+   "name": "WebNovel",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.webtoonlib",
+   "name": "WebtoonLib",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack\nException Details:\n  Location:\n    c4.m(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/jvm"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.webtoonxyz",
+   "name": "WebtoonXYZ",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.twitter",
+   "name": "X/Twitter",
+   "lang": "all",
+   "reason": "unclassified harness failure (conservative): stage=popular java.io.IOException: Log in via WebView. || java.io.IOException: Log in via WebView."
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.xomanga",
+   "name": "XoManga",
+   "lang": "en",
+   "reason": "harness/host gap (java.lang.VerifyError): stage=popular java.lang.VerifyError: Bad type on operand stack\nException Details:\n  Location:\n    j3.m(Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/jvm/internal/Continua"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.yakshacomics",
+   "name": "YakshaComics",
+   "lang": "en",
+   "reason": "HTTP 403 (login/geo/bot wall in harness; may work on device)"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.yurivan",
+   "name": "Yurivan",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.zipcomic",
+   "name": "ZipComic",
+   "lang": "en",
+   "reason": "Cloudflare challenge (HTTP 403); may work on device WebView"
+  }
+ ],
+ "nsfwExcluded": [
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.eighteenporncomic",
+   "name": "18 Porn Comic",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentai3",
+   "name": "3Hentai",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.fourkhd",
+   "name": "4KHD",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.fourporncomic",
+   "name": "4PornComic",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.eightmusesxxx",
+   "name": "8Muses (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.ahrigallery",
+   "name": "Ahri Gallery",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.airibox",
+   "name": "Airibox",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.akuma",
+   "name": "Akuma",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.allporncomic",
+   "name": "AllPornComic",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.allporncomicio",
+   "name": "AllPornComic.io",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.allporncomicsco",
+   "name": "AllPornComics.co",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.apcomics",
+   "name": "AP Comics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.arhentai",
+   "name": "AR Hentai",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.arabtoons",
+   "name": "Arab Toons",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.arabmanhwa",
+   "name": "ArabManhwa",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.arabshentai",
+   "name": "Arabs Hentai",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.arabtaku",
+   "name": "Arabtaku",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.arbxcomix",
+   "name": "ArbxComix",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.asmhentai",
+   "name": "AsmHentai",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.asuratoons",
+   "name": "Asuratoons (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.babesrater",
+   "name": "Babes Rater",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.babesource",
+   "name": "BabeSource",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.baobua",
+   "name": "BaoBua",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.baramangaonline",
+   "name": "Bara Manga Online",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.buondua",
+   "name": "Buon Dua",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.buttsmithy",
+   "name": "buttsmithy",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.cartoonporn",
+   "name": "CartoonPorn",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.cathexis",
+   "name": "Cathexis",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.cinblue",
+   "name": "Cin.blue",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.coomer",
+   "name": "Coomer",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.cosplayrule34",
+   "name": "CosplayRule34",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.cosplaytele",
+   "name": "CosplayTele",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.cucumbermanga",
+   "name": "Cucumber Manga",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.cutiecomics",
+   "name": "Cutie Comics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.danbooru",
+   "name": "Danbooru",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.desirescans",
+   "name": "DesireScans",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.dlsite",
+   "name": "DLsite",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.id.blkomik",
+   "name": "DokiBL",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.dorotoons",
+   "name": "Doro Toons",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.doudoudoujin",
+   "name": "DouDouDoujin",
+   "lang": "all",
+   "reason": "adult doujin site by name/metadata, index MIXED"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.doujinio",
+   "name": "Doujin.io - J18",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.doujins",
+   "name": "Doujins",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.doujiva",
+   "name": "Doujiva",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.e621",
+   "name": "e621",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.eahentai",
+   "name": "EAHentai",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangafree",
+   "name": "Eggplants",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.eggporncomics",
+   "name": "Eggporncomics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.elitebabes",
+   "name": "Elite Babes",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.empirewebtoon",
+   "name": "Empire Webtoon",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.erisscans",
+   "name": "Eris Scans",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ero18x",
+   "name": "Ero18x",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.erofus",
+   "name": "Erofus",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.everiaclub",
+   "name": "Everia.club",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.everiaclubcom",
+   "name": "EveriaClub (unoriginal)",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.fairiesvstentacles",
+   "name": "Fairies vs Tentacles",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.femjoyhunter",
+   "name": "Femjoy Hunter",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.foamgirl",
+   "name": "FoamGirl",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.freeadultcomix",
+   "name": "Free Adult Comix",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.fsicomics",
+   "name": "FSI Comics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.ftvhunter",
+   "name": "FTV Hunter",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.futapo",
+   "name": "Futapo",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.galleryepic",
+   "name": "Gallery Epic",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.gaoqingpao",
+   "name": "Gaoqingpao",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.gedecomix",
+   "name": "GEDE Comix",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.gelbooru",
+   "name": "Gelbooru",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangahen",
+   "name": "Gensura",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.girlstop",
+   "name": "GirlsTop",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.goonscans",
+   "name": "Goon Scans",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hdporncomics",
+   "name": "HD Porn Comics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentaicosplay",
+   "name": "Hentai Cosplay",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaidesi",
+   "name": "Hentai Desi",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentaiimage",
+   "name": "Hentai Image",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.hentailek",
+   "name": "Hentai Lek",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.hentaislayer",
+   "name": "Hentai Slayer",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentainame",
+   "name": "Hentai.name",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaiyoga",
+   "name": "Hentai.yoga",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentai1io",
+   "name": "Hentai1.io",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentai18",
+   "name": "Hentai18",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentai20lol",
+   "name": "Hentai20 (Unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentai20ink",
+   "name": "Hentai20.ink (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentai4free",
+   "name": "Hentai4Free",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentaiclap",
+   "name": "HentaiClap",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaidad",
+   "name": "HentaiDad",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaideck",
+   "name": "HentaiDeck",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentaienvy",
+   "name": "HentaiEnvy",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentaiera",
+   "name": "HentaiEra",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaifc",
+   "name": "HentaiFC",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaiforce",
+   "name": "HentaiForce",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentaifox",
+   "name": "HentaiFox",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaifull",
+   "name": "HentaiFull",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentaihand",
+   "name": "HentaiHand",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaihere",
+   "name": "HentaiHere",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaikisu",
+   "name": "HentaiKisu",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaikun",
+   "name": "HentaiKun",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentailoop",
+   "name": "HentaiLoop",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentainexus",
+   "name": "HentaiNexus",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentaipaw",
+   "name": "HentaiPaw",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaipill",
+   "name": "HentaiPill",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentairead",
+   "name": "HentaiRead",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaireadio",
+   "name": "HentaiRead.io",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentairox",
+   "name": "HentaiRox",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentairun",
+   "name": "HentaiRun",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaxxl",
+   "name": "HentaiTnT",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaixcomic",
+   "name": "HentaiXComic",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaixdickgirl",
+   "name": "HentaiXDickgirl",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentaixyuri",
+   "name": "HentaiXYuri",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hentaizap",
+   "name": "HentaiZap",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hentara",
+   "name": "Hentara",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hm2d",
+   "name": "HM2D",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hotcomics",
+   "name": "HotComics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.hotleak",
+   "name": "Hotleak",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.irovedout",
+   "name": "I Roved Out",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ilikecomix",
+   "name": "ILikeComix",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.imhentai",
+   "name": "IMHentai",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.jjcos",
+   "name": "JJCOS",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.joymiihub",
+   "name": "Joymii Hub",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.junmeitu",
+   "name": "Junmeitu",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kaizenscan",
+   "name": "Kaizen Scan",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.kemono",
+   "name": "Kemono",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kingcomix",
+   "name": "KingComiX",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.kiutaku",
+   "name": "Kiutaku",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.koharu",
+   "name": "Koakuma",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kotokotek",
+   "name": "Kotokotek",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.kusowanka",
+   "name": "Kusowanka",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.lectorhentai",
+   "name": "Lector Hentai",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lgbtics",
+   "name": "Lgbtics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lgbtoon",
+   "name": "LGBToon",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lunatoons",
+   "name": "Luna Toons",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.luscious",
+   "name": "Luscious",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mahouirexnohentaikarte",
+   "name": "Mahouirexnohentaikarte",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manga18x",
+   "name": "Manga 18x",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.arabhentai",
+   "name": "Manga Bab",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangadrama",
+   "name": "Manga Drama",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangalotus",
+   "name": "Manga Lotus (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manga18club",
+   "name": "Manga18.Club",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manga18free",
+   "name": "Manga18Free",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.manga18fx",
+   "name": "Manga18fx",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.manga18me",
+   "name": "Manga18Me",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangacrazy",
+   "name": "MangaCrazy",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangahot",
+   "name": "MangaFast",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangaforfreecom",
+   "name": "Mangaforfree.com",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangaforfree",
+   "name": "MangaForFree.net",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangahub",
+   "name": "MangaHub",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangamaniacs",
+   "name": "MangaManiacs",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangaparktv",
+   "name": "MangaPark.tv (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangasincensura",
+   "name": "Mangas Sin Censura",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwacomics",
+   "name": "Manhwa Comics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.manhwadashraw",
+   "name": "Manhwa-raw",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwa18",
+   "name": "Manhwa18",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.manhwa18cc",
+   "name": "Manhwa18.cc",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.manhwa18net",
+   "name": "Manhwa18.net",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwa18today",
+   "name": "Manhwa18.today",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwa18dash",
+   "name": "Manhwa18Dash",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwa18tx",
+   "name": "Manhwa18TX",
+   "lang": "en",
+   "reason": "adult-only by name (18+ manhwa site), index MIXED"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwa210",
+   "name": "Manhwa210",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwa68",
+   "name": "Manhwa68",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.manhwaclubnet",
+   "name": "ManhwaClub.net",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaden",
+   "name": "ManhwaDen",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwah",
+   "name": "ManhwaH",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwahubto",
+   "name": "ManhwaHub.to",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwalike",
+   "name": "Manhwalike",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaus",
+   "name": "ManhwaUS",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwax",
+   "name": "ManhwaX (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mehgazone",
+   "name": "Mehgazone",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.metarthunter",
+   "name": "Metart Hunter",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.milftoon",
+   "name": "Milftoon",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.misskon",
+   "name": "MissKon",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mitaku",
+   "name": "Mitaku",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.multporn",
+   "name": "Multporn",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.myadultcomics",
+   "name": "MyAdultComics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.myhentaicomics",
+   "name": "MyHentaiComics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.myhentaigallery",
+   "name": "MyHentaiGallery",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.myreadingcomic",
+   "name": "MyReadingComic",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.myreadingmanga",
+   "name": "MyReadingManga",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mythtoons",
+   "name": "Myth Toons",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.naisho",
+   "name": "Naisho",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.nakedpics",
+   "name": "NakedPics",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.nhentaiyaoi",
+   "name": "nHentai Yaoi",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.nhentaicom",
+   "name": "nHentai.com (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.nhentaito",
+   "name": "NHentai.to",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.nhentaiwebsite",
+   "name": "NHentai.website",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.nhentaixxx",
+   "name": "NHentai.xxx",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ninehentai",
+   "name": "NineHentai",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.nortverse",
+   "name": "Nortverse",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.novelcrow",
+   "name": "NovelCrow",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.noveldex",
+   "name": "NovelDex",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.nsfwalbum",
+   "name": "NSFWalbum",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.octopusmanga",
+   "name": "OctopusManga",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.oglaf",
+   "name": "Oglaf",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ohjoysextoy",
+   "name": "Oh Joy Sex Toy",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.omegascans",
+   "name": "Omega Scans",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.onlythebesthentai",
+   "name": "Only The Best Hentai",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.onlyhaven",
+   "name": "OnlyHaven",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.oppaistream",
+   "name": "Oppai Stream",
+   "lang": "en",
+   "reason": "adult-only by name/metadata (oppai), index MIXED"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.orchisasia",
+   "name": "Orchisasia",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.ososedki",
+   "name": "OSOSEDKI",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.pandachaika",
+   "name": "PandaChaika",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.paradisebl",
+   "name": "Paradise BL",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.paradisescans",
+   "name": "Paradise Scans",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.paritehaber",
+   "name": "Paritehaber",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.pawchive",
+   "name": "Pawchive",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.petrotechsociety",
+   "name": "Petrotechsociety",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.photos18",
+   "name": "Photos18",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.playmatehunter",
+   "name": "Playmate Hunter",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.porncomix",
+   "name": "PornComix",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.pornhwame",
+   "name": "Pornhwa.me",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.pornhwapro",
+   "name": "Pornhwa.pro",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.id.pornhwa18",
+   "name": "Pornhwa18",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.pornhwadbreader",
+   "name": "PornhwaDB Reader",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.pornhwaz",
+   "name": "Pornhwaz",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.pornpics",
+   "name": "PornPics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.pornsticky",
+   "name": "PornSticky",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readchainsawmanmangaonline",
+   "name": "Read Chainsaw Man Manga Online",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.readmanga18",
+   "name": "ReadManga18",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.reinbach",
+   "name": "Reinbach Art",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.revivalscans",
+   "name": "Revival Scans",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.rokuhentai",
+   "name": "RokuHentai",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.rosesquadscans",
+   "name": "Rose Squad Scans",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.rubycomics",
+   "name": "Ruby Comics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.rule34",
+   "name": "Rule34",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.rule34comic",
+   "name": "Rule34Comic",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.sankakucomplex",
+   "name": "Sankaku Complex",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.seraphicdeviltry",
+   "name": "SeraphicDeviltry",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.sexkomix2",
+   "name": "SexKomix2",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.simplycosplay",
+   "name": "Simply Cosplay",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.simplyhentai",
+   "name": "Simply Hentai",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.spyfakku",
+   "name": "SpyFakku",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.stashapp",
+   "name": "StashApp",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.sunshinebutterflyscans",
+   "name": "Sunshine Butterfly Scans",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.susunova",
+   "name": "Susunova",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.sxypix",
+   "name": "SxyPix",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.tailspace",
+   "name": "Tailspace",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.templescan",
+   "name": "Temple Scan",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.theblank",
+   "name": "The Blank",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.thehentai",
+   "name": "The Hentai",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.toomics",
+   "name": "Toomics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toondex",
+   "name": "Toondex",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.heytoon",
+   "name": "ToonHey",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.toonlook",
+   "name": "ToonLook",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.toonspace",
+   "name": "ToonSpace",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toonilyme",
+   "name": "ToonTop",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toptoon",
+   "name": "Toptoon",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.transfusions",
+   "name": "Transfusions",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.v2ph",
+   "name": "V2PH",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.vixenlogic",
+   "name": "Vixen Logic",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.wporncomics",
+   "name": "W Porn Comics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.webtoonhentai",
+   "name": "Webtoon Hentai (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.webtoonscan",
+   "name": "WebtoonScan",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.wildtoon",
+   "name": "Wildtoon",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.xarthunter",
+   "name": "XArt Hunter",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.xasiatalbums",
+   "name": "Xasiat Albums",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.xiutaku",
+   "name": "Xiutaku",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.xlecx",
+   "name": "XlecX",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.xyzcomics",
+   "name": "XYZ Comics",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.yabai",
+   "name": "Yabai",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.yaoihavenreborn",
+   "name": "Yaoi Haven Reborn",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.yaoimangaonline",
+   "name": "Yaoi Manga Online",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.yaoime",
+   "name": "Yaoi.me",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.yaoihub",
+   "name": "Yaoihub",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.yaoiscan",
+   "name": "YaoiScan",
+   "lang": "en",
+   "reason": "adult BL/yaoi scan site by name/metadata, index MIXED"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.yaoiscanme",
+   "name": "YaoiScan (Unoriginal)",
+   "lang": "en",
+   "reason": "adult BL/yaoi scan site by name/metadata, index MIXED"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.yellownote",
+   "name": "YellowNote",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.yespornpics",
+   "name": "YesPornPics",
+   "lang": "all",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.yiffcomics",
+   "name": "Yiff Comics (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.yonabar",
+   "name": "Yona Bar",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.yurimoonsub",
+   "name": "Yuri Moon Sub",
+   "lang": "ar",
+   "reason": "contentWarning=3 (NSFW) in repo index"
+  }
+ ],
+ "mixedKept": [
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.onemangaco",
+   "name": "1Manga.co",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.achymanga",
+   "name": "AchyManga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.allanime",
+   "name": "AllManga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.arenascans",
+   "name": "Arena Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.iimanga",
+   "name": "ARESManga",
+   "lang": "ar",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.artlapsa",
+   "name": "Art Lapsa",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.asmotoon",
+   "name": "Asmodeus Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.athreascans",
+   "name": "Athrea Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.atsumaru",
+   "name": "Atsumaru",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.bakaloli",
+   "name": "Bakaloli",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.batcave",
+   "name": "BatCave",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.bbato",
+   "name": "Bbato",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.bookwalker",
+   "name": "BookWalker",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.es.capibaratraductor",
+   "name": "CapibaraTraductor",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.chikari",
+   "name": "Chikari",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.clanmanhwa",
+   "name": "ClanManhwa",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.cocomic",
+   "name": "Cocomic",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.coffeemangaunoriginal",
+   "name": "Coffee Manga (Unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.comicasura",
+   "name": "Comic Asura",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.comicfury",
+   "name": "Comic Fury",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.comicklive",
+   "name": "Comick (Unoriginal)",
+   "lang": "all",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.comicland",
+   "name": "ComicLand",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.comicomoe",
+   "name": "Comico.moe",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.comix",
+   "name": "Comix",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.comizy",
+   "name": "Comizy",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.coolmic",
+   "name": "Coolmic",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.crunchyrollmanga",
+   "name": "Crunchyroll Manga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.cyrisia",
+   "name": "Cyrisia",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.dankefurslesen",
+   "name": "Danke fürs Lesen",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.dashtoon",
+   "name": "Dashtoon",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.decadencescans",
+   "name": "Decadence Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.deviantart",
+   "name": "DeviantArt",
+   "lang": "all",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.divascans",
+   "name": "Diva Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.dreammanga",
+   "name": "Dream-Manga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.duskoryvile",
+   "name": "Duskoryvile",
+   "lang": "ar",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.dynasty",
+   "name": "Dynasty Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ebookrenta",
+   "name": "EbookRenta",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.emaqi",
+   "name": "emaqi",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.extrafabulouscomics",
+   "name": "Extra Fabulous Comics",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.fropi",
+   "name": "Fropi",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.galaxydegenscans",
+   "name": "GalaxyDegenScans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.globalcomix",
+   "name": "GlobalComix",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.googledrive",
+   "name": "Google Drive",
+   "lang": "all",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.gourmetscans",
+   "name": "Gourmet Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hachirumi",
+   "name": "Hachirumi",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.harimangacouk",
+   "name": "HariManga.co.uk",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.harimangauscom",
+   "name": "HariManga.us.com",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hiperdex",
+   "name": "Hiperdex",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.historyofhyrule",
+   "name": "History of Hyrule",
+   "lang": "all",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.honeytoon",
+   "name": "Honeytoon",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hunlightcomics",
+   "name": "Hunlight Comics",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.hyakuro",
+   "name": "Hyakuro Translations",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.ithinkilikeyou",
+   "name": "I Think I Like You",
+   "lang": "all",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.indianmanga",
+   "name": "IndianManga",
+   "lang": "all",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.infinityscans",
+   "name": "InfinityScans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.inkora",
+   "name": "Inkora",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.inkr",
+   "name": "INKR",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.inkrush",
+   "name": "Inkwell",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.internetarchive",
+   "name": "Internet Archive",
+   "lang": "all",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kaliscanorg",
+   "name": "KaliScan.org (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kaliscansorg",
+   "name": "KaliScans.org (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kappabeast",
+   "name": "Kappa Beast",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kemonocafe",
+   "name": "Kemono Café",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kensscan",
+   "name": "Kensscan",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.keroscans",
+   "name": "KeroScans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kingofshojo",
+   "name": "King of Shojo",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kissmangain",
+   "name": "Kissmanga.in",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kitsunedawn",
+   "name": "Kitsune Dawn",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kodansha",
+   "name": "Kodansha",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.kodokustudio",
+   "name": "Kodoku Studio",
+   "lang": "all",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.wearehunger",
+   "name": "KokoMangas",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.komix",
+   "name": "Komix",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ksgroupscans",
+   "name": "KSGroupScans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kunmangaonline",
+   "name": "Kun Manga Online",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kunmangacouk",
+   "name": "KunManga.co.uk",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.kuramanga",
+   "name": "KuraManga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lazymonkiscans",
+   "name": "Lazy Monki Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.lemoon",
+   "name": "Lemoon",
+   "lang": "all",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lezhincomics",
+   "name": "Lezhin Comics",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.likemangas",
+   "name": "LikeMangas (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.lilymanga",
+   "name": "Lily Manga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.linkmanga",
+   "name": "LinkManga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.lunaranime",
+   "name": "Lunar Manga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.madaradex",
+   "name": "MadaraDex",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangaball",
+   "name": "Manga Ball",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangadass",
+   "name": "Manga Dass",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangadistrict",
+   "name": "Manga District",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangamtl",
+   "name": "Manga MTL",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangaplustv",
+   "name": "MANGA Plus TV (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangabay",
+   "name": "Manga-Bay",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangauno",
+   "name": "Manga.uno",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangaar",
+   "name": "MangaAR",
+   "lang": "ar",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangabat",
+   "name": "Mangabat",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangablaze",
+   "name": "MangaBlaze",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangade",
+   "name": "MangaDE",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangadex",
+   "name": "MangaDex",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangadna",
+   "name": "MangaDNA",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangadotnet",
+   "name": "MangaDot",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangafire",
+   "name": "MangaFire",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangafox",
+   "name": "MangaFox",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangafoxfun",
+   "name": "MangaFox.fun",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangafreak",
+   "name": "Mangafreak",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangarawclub",
+   "name": "MangaGeko",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangagg",
+   "name": "MangaGG",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangago",
+   "name": "Mangago",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangahere",
+   "name": "Mangahere",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangahereonl",
+   "name": "MangaHere.onl",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangahome",
+   "name": "MangaHome",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangahubio",
+   "name": "MangaHub",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangabuddy",
+   "name": "MangaK",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangakakalot",
+   "name": "Mangakakalot",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangakakalotfun",
+   "name": "Mangakakalot.fun",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangakatana",
+   "name": "MangaKatana",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangalix",
+   "name": "MangaLix",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.rawkumame",
+   "name": "MangaMachina",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangamelon",
+   "name": "MangaMelon",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manganelo",
+   "name": "Manganato",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manganel",
+   "name": "MangaNel",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manganow",
+   "name": "MangaNow",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangaonlinefun",
+   "name": "MangaOnline.fun",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangaowlio",
+   "name": "MangaOwl.io (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangapandaonl",
+   "name": "MangaPanda.onl",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangapill",
+   "name": "MangaPill",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangaplaza",
+   "name": "MangaPlaza",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangareadorg",
+   "name": "MangaRead.org",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangareadersite",
+   "name": "MangaReader.site",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangastash",
+   "name": "Mangastash",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.mangataro",
+   "name": "MangaTaro",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangatoday",
+   "name": "MangaToday",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mangatown",
+   "name": "Mangatown",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.mangatuk",
+   "name": "MangaTuk",
+   "lang": "ar",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.manhuarm",
+   "name": "Manhuarm",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhuatop",
+   "name": "ManhuaTop",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwareads",
+   "name": "Manhwa Reads",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwatoon",
+   "name": "Manhwa Toon",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwatoons",
+   "name": "Manhwa Toons",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwabuddy",
+   "name": "ManhwaBuddy",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaddict",
+   "name": "Manhwaddict",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaclan",
+   "name": "ManhwaFan",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwagalaxy",
+   "name": "ManhwaGalaxy",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaonline",
+   "name": "ManhwaOnline",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaread",
+   "name": "ManhwaRead",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwatop",
+   "name": "Manhwatop",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwaz",
+   "name": "ManhwaZ",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.manhwazone",
+   "name": "ManhwaZone",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.manta",
+   "name": "Manta Comics",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mgreadio",
+   "name": "Mgread.io",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mistscans",
+   "name": "Mist Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.murimscan",
+   "name": "MurimScan",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.mymangalist",
+   "name": "MyMangaList",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.neonichiban",
+   "name": "Neon Ichiban",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.nexcomic",
+   "name": "NexComic",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.niadd",
+   "name": "Niadd",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.novelcool",
+   "name": "NovelCool",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ocecomic",
+   "name": "OceComic",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.azuki",
+   "name": "Omoi",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.onemangainfo",
+   "name": "OneManga.info",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.onisaga",
+   "name": "OniSaga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.peachbl",
+   "name": "Peach BL",
+   "lang": "ar",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.pixiv",
+   "name": "Pixiv",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.ar.procomic",
+   "name": "ProComic",
+   "lang": "ar",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.qtoonunoriginal",
+   "name": "Qtoon (unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.ravenscans",
+   "name": "Raven Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.reimanga",
+   "name": "ReiManga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.roliascan",
+   "name": "Rolia Scan",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.s2manga",
+   "name": "S2Manga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.sacachispa",
+   "name": "SACACHISPA",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.saymanhwa",
+   "name": "SayManhwa",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.schalescans",
+   "name": "Schale Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.seanime",
+   "name": "Seanime",
+   "lang": "all",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.seinagi",
+   "name": "Seinagi",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.armageddon",
+   "name": "SilentQuill",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.spiderscans",
+   "name": "Spider Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.swarm",
+   "name": "Swarm",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.tapastic",
+   "name": "Tapas",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.tappytoon",
+   "name": "Tappytoon",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.teamshadowi",
+   "name": "Team Shadowi",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.theduckwebcomics",
+   "name": "The Duck Webcomics",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.tidalscans",
+   "name": "Tidal Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.timelesstoons",
+   "name": "TimelessToons",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.tinyview",
+   "name": "Tinyview",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toonhub",
+   "name": "Toon Hub",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toongod",
+   "name": "ToonGod",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toongodcc",
+   "name": "ToonGod (Unoriginal)",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toonily",
+   "name": "Toonily",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toonizy",
+   "name": "Toonizy",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.toonkotsu",
+   "name": "Toonkotsu",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.topmanhua",
+   "name": "Top Manhua",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.topmanga",
+   "name": "TopManga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.topmanhuafan",
+   "name": "TopManhua.fan",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.twicomi",
+   "name": "Twicomi",
+   "lang": "all",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.underdogsscans",
+   "name": "UnderDogs Scans",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.vyvymanga",
+   "name": "VyvyManga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.webnex",
+   "name": "Webnex",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.webtoonlib",
+   "name": "WebtoonLib",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.webtoonxyz",
+   "name": "WebtoonXYZ",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.weebcentral",
+   "name": "Weeb Central",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.twitter",
+   "name": "X/Twitter",
+   "lang": "all",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.all.xcomic",
+   "name": "XCOMIC",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.xomanga",
+   "name": "XoManga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.yurivan",
+   "name": "Yurivan",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.zazamanga",
+   "name": "Zazamanga",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.zinmangaart",
+   "name": "ZinManga.art",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  },
+  {
+   "pkg": "eu.kanade.tachiyomi.extension.en.zinmanganet",
+   "name": "Zinmanga.net",
+   "lang": "en",
+   "reason": "contentWarning=2 (MIXED) kept per correction; may contain adult sections"
+  }
+ ],
+ "counts": {
+  "totalInIndex": 1842,
+  "enArAll": 758,
+  "nsfwExcludedContentWarning3": 261,
+  "adultByNameExcluded": 5,
+  "testSet": 492,
+  "mixedKeptContentWarning2": 204,
+  "safeContentWarning1": 288,
+  "works": 330,
+  "broken": 6,
+  "blockedHere": 156
+ }
+}

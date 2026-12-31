@@ -1,0 +1,900 @@
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import 'models.dart';
+import 'strings.dart';
+
+/// Clear Soft UI design system (flutter_soft_ui_design skill): same-color
+/// surfaces on the scaffold base, dual shadows from ONE physical light
+/// source (top-left, never mirrored in RTL), one accent — Pac-Man yellow
+/// with dark on-accent text. [SoftTokens.accentInk] is the readable amber
+/// for accent text/icons on the base; yellow itself fills primary actions,
+/// selected chips/segments and the bottom-bar indicator.
+class SoftTokens extends ThemeExtension<SoftTokens> {
+  const SoftTokens({
+    required this.base,
+    required this.shadowDark,
+    required this.shadowLight,
+    required this.inset,
+    required this.textPrimary,
+    required this.textSecondary,
+    required this.accent,
+    required this.onAccent,
+    required this.accentInk,
+    required this.navy,
+  });
+
+  final Color base;
+  final Color shadowDark;
+  final Color shadowLight;
+  final Color inset;
+  final Color textPrimary;
+  final Color textSecondary;
+  final Color accent;
+  final Color onAccent;
+  final Color accentInk;
+  final Color navy;
+
+  static const light = SoftTokens(
+    base: Color(0xFFE7EBF2),
+    shadowDark: Color(0xFFC2C9D6),
+    shadowLight: Color(0xFFFFFFFF),
+    inset: Color(0xFFDCE2EE),
+    textPrimary: Color(0xFF1B2432),
+    textSecondary: Color(0xFF46536A),
+    accent: Color(0xFFFFC21C),
+    onAccent: Color(0xFF201600),
+    accentInk: Color(0xFF7C4D00),
+    navy: Color(0xFF1D2440),
+  );
+
+  static const dark = SoftTokens(
+    base: Color(0xFF21242D),
+    shadowDark: Color(0xFF14161C),
+    shadowLight: Color(0xFF2E333F),
+    inset: Color(0xFF1A1D24),
+    textPrimary: Color(0xFFF2F4F8),
+    textSecondary: Color(0xFFB9C2D2),
+    accent: Color(0xFFFFC21C),
+    onAccent: Color(0xFF201600),
+    accentInk: Color(0xFFFFD34D),
+    navy: Color(0xFF12172B),
+  );
+
+  List<BoxShadow> raised([double depth = 6]) => depth <= 0
+      ? const []
+      : [
+          BoxShadow(
+            color: shadowDark,
+            offset: Offset(depth, depth),
+            blurRadius: depth * 2.2,
+          ),
+          BoxShadow(
+            color: shadowLight,
+            offset: Offset(-depth, -depth),
+            blurRadius: depth * 2.2,
+          ),
+        ];
+
+  @override
+  SoftTokens copyWith({
+    Color? base,
+    Color? shadowDark,
+    Color? shadowLight,
+    Color? inset,
+    Color? textPrimary,
+    Color? textSecondary,
+    Color? accent,
+    Color? onAccent,
+    Color? accentInk,
+    Color? navy,
+  }) => SoftTokens(
+    base: base ?? this.base,
+    shadowDark: shadowDark ?? this.shadowDark,
+    shadowLight: shadowLight ?? this.shadowLight,
+    inset: inset ?? this.inset,
+    textPrimary: textPrimary ?? this.textPrimary,
+    textSecondary: textSecondary ?? this.textSecondary,
+    accent: accent ?? this.accent,
+    onAccent: onAccent ?? this.onAccent,
+    accentInk: accentInk ?? this.accentInk,
+    navy: navy ?? this.navy,
+  );
+
+  @override
+  SoftTokens lerp(ThemeExtension<SoftTokens>? other, double t) {
+    if (other is! SoftTokens) return this;
+    Color c(Color a, Color b) => Color.lerp(a, b, t)!;
+    return SoftTokens(
+      base: c(base, other.base),
+      shadowDark: c(shadowDark, other.shadowDark),
+      shadowLight: c(shadowLight, other.shadowLight),
+      inset: c(inset, other.inset),
+      textPrimary: c(textPrimary, other.textPrimary),
+      textSecondary: c(textSecondary, other.textSecondary),
+      accent: c(accent, other.accent),
+      onAccent: c(onAccent, other.onAccent),
+      accentInk: c(accentInk, other.accentInk),
+      navy: c(navy, other.navy),
+    );
+  }
+}
+
+extension SoftContext on BuildContext {
+  SoftTokens get soft =>
+      Theme.of(this).extension<SoftTokens>() ?? SoftTokens.light;
+}
+
+const _font = 'NotoKufiArabic';
+const _fontFallback = ['NotoNaskhArabic', 'Roboto'];
+const _labelStyle = TextStyle(
+  fontFamily: _font,
+  fontFamilyFallback: _fontFallback,
+  fontWeight: FontWeight.w700,
+);
+
+ThemeData buildTheme({required bool dark, int accentIndex = 0}) {
+  final t = dark ? SoftTokens.dark : SoftTokens.light;
+  final scheme = ColorScheme(
+    brightness: dark ? Brightness.dark : Brightness.light,
+    primary: t.accent,
+    onPrimary: t.onAccent,
+    primaryContainer: t.accent,
+    onPrimaryContainer: t.onAccent,
+    secondary: t.accentInk,
+    onSecondary: dark ? t.onAccent : Colors.white,
+    secondaryContainer: t.inset,
+    onSecondaryContainer: t.textPrimary,
+    tertiary: t.navy,
+    onTertiary: Colors.white,
+    error: dark ? const Color(0xFFFF9A8A) : const Color(0xFFB42318),
+    onError: dark ? const Color(0xFF3A0A06) : Colors.white,
+    surface: t.base,
+    onSurface: t.textPrimary,
+    onSurfaceVariant: t.textSecondary,
+    surfaceContainerHighest: t.inset,
+    outline: t.shadowDark,
+    outlineVariant: t.shadowDark,
+  );
+  final base = dark ? ThemeData.dark() : ThemeData.light();
+  return base.copyWith(
+    colorScheme: scheme,
+    extensions: [t],
+    scaffoldBackgroundColor: t.base,
+    canvasColor: t.base,
+    textTheme: base.textTheme.apply(
+      fontFamily: _font,
+      fontFamilyFallback: _fontFallback,
+      bodyColor: t.textPrimary,
+      displayColor: t.textPrimary,
+    ),
+    splashFactory: NoSplash.splashFactory,
+    highlightColor: Colors.transparent,
+    hoverColor: Colors.transparent,
+    appBarTheme: AppBarTheme(
+      backgroundColor: t.base,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      foregroundColor: t.textPrimary,
+      titleTextStyle: TextStyle(
+        fontFamily: _font,
+        fontFamilyFallback: _fontFallback,
+        fontSize: 21,
+        fontWeight: FontWeight.w800,
+        color: t.textPrimary,
+      ),
+    ),
+    tabBarTheme: TabBarThemeData(
+      labelColor: t.accentInk,
+      unselectedLabelColor: t.textSecondary,
+      indicatorColor: t.accent,
+      indicatorSize: TabBarIndicatorSize.tab,
+      dividerColor: Colors.transparent,
+      labelStyle: _labelStyle,
+    ),
+    chipTheme: base.chipTheme.copyWith(
+      backgroundColor: t.base,
+      selectedColor: t.accent,
+      checkmarkColor: t.onAccent,
+      side: BorderSide.none,
+      elevation: 3,
+      pressElevation: 1,
+      shadowColor: t.shadowDark,
+      labelStyle: _labelStyle.copyWith(color: t.textPrimary),
+      secondaryLabelStyle: _labelStyle.copyWith(color: t.onAccent),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? t.accent : t.base,
+        ),
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? t.onAccent : t.textPrimary,
+        ),
+        side: WidgetStatePropertyAll(BorderSide(color: t.shadowDark)),
+        textStyle: const WidgetStatePropertyAll(_labelStyle),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: t.accent,
+        foregroundColor: t.onAccent,
+        minimumSize: const Size(48, 52),
+        elevation: 0,
+        textStyle: _labelStyle.copyWith(
+          fontWeight: FontWeight.w800,
+          fontSize: 15,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: t.accentInk,
+        textStyle: _labelStyle,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: t.textPrimary,
+        backgroundColor: t.base,
+        side: BorderSide(color: t.shadowDark, width: 1.4),
+        minimumSize: const Size(48, 52),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        textStyle: _labelStyle,
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: t.inset,
+      hintStyle: TextStyle(
+        color: t.textSecondary,
+        fontFamily: _font,
+        fontFamilyFallback: _fontFallback,
+      ),
+      prefixIconColor: t.accentInk,
+      suffixIconColor: t.textSecondary,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: BorderSide.none,
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: BorderSide.none,
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: BorderSide(color: t.accentInk, width: 1.6),
+      ),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? t.onAccent : t.base,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? t.accent : t.inset,
+      ),
+      trackOutlineColor: WidgetStatePropertyAll(t.shadowDark),
+    ),
+    checkboxTheme: CheckboxThemeData(
+      fillColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? t.accent : t.inset,
+      ),
+      checkColor: WidgetStatePropertyAll(t.onAccent),
+      side: BorderSide(color: t.shadowDark),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+    ),
+    sliderTheme: SliderThemeData(
+      activeTrackColor: t.accent,
+      inactiveTrackColor: t.inset,
+      thumbColor: t.accentInk,
+      overlayColor: t.accent.withValues(alpha: 0.18),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: t.accentInk,
+      linearTrackColor: t.inset,
+      circularTrackColor: t.inset,
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: t.base,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      titleTextStyle: TextStyle(
+        fontFamily: _font,
+        fontFamilyFallback: _fontFallback,
+        fontSize: 18,
+        fontWeight: FontWeight.w800,
+        color: t.textPrimary,
+      ),
+      contentTextStyle: TextStyle(
+        fontFamily: _font,
+        fontFamilyFallback: _fontFallback,
+        color: t.textPrimary,
+        height: 1.55,
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: t.base,
+      surfaceTintColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+      ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: t.navy,
+      contentTextStyle: const TextStyle(
+        fontFamily: _font,
+        fontFamilyFallback: _fontFallback,
+        color: Colors.white,
+        fontWeight: FontWeight.w600,
+      ),
+      actionTextColor: t.accent,
+    ),
+    listTileTheme: ListTileThemeData(
+      iconColor: t.accentInk,
+      textColor: t.textPrimary,
+      subtitleTextStyle: TextStyle(
+        color: t.textSecondary,
+        fontSize: 12.5,
+        fontFamily: _font,
+        fontFamilyFallback: _fontFallback,
+      ),
+    ),
+    iconTheme: IconThemeData(color: t.textPrimary),
+    dividerTheme: DividerThemeData(color: t.shadowDark, thickness: 1),
+  );
+}
+
+bool isDark(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark;
+
+/// Same-color rule: surfaces ARE the scaffold base; shadows separate them.
+Color cardColor(BuildContext context) => context.soft.base;
+
+List<BoxShadow> softShadow(BuildContext context, [double depth = 5]) =>
+    context.soft.raised(depth);
+
+/// Press-scale 0.97 with spring-back, no ripple.
+class PressScale extends StatefulWidget {
+  const PressScale({
+    super.key,
+    required this.child,
+    this.onTap,
+    this.onLongPress,
+  });
+
+  final Widget child;
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
+
+  @override
+  State<PressScale> createState() => _PressScaleState();
+}
+
+class _PressScaleState extends State<PressScale> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: (_) => setState(() => _down = true),
+      onTapCancel: () => setState(() => _down = false),
+      onTapUp: (_) => setState(() => _down = false),
+      onTap: widget.onTap,
+      onLongPress: widget.onLongPress,
+      child: AnimatedScale(
+        scale: _down && !reduceMotion ? 0.97 : 1,
+        duration: const Duration(milliseconds: 180),
+        curve: const Cubic(0.34, 1.4, 0.64, 1),
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+enum SoftStyle { raised, inset, flat }
+
+class SoftSurface extends StatelessWidget {
+  const SoftSurface({
+    super.key,
+    required this.child,
+    this.style = SoftStyle.raised,
+    this.depth = 6,
+    this.radius = 28,
+    this.padding,
+    this.borderColor,
+  });
+
+  final Widget child;
+  final SoftStyle style;
+  final double depth;
+  final double radius;
+  final EdgeInsets? padding;
+  final Color? borderColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.soft;
+    final content = padding == null
+        ? child
+        : Padding(padding: padding!, child: child);
+    final inner = Material(type: MaterialType.transparency, child: content);
+    return Container(
+      decoration: BoxDecoration(
+        color: style == SoftStyle.inset ? t.inset : t.base,
+        borderRadius: BorderRadius.circular(radius),
+        border: borderColor == null
+            ? null
+            : Border.all(color: borderColor!, width: 1.5),
+        boxShadow: style == SoftStyle.raised ? t.raised(depth) : const [],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: style == SoftStyle.inset
+            ? CustomPaint(
+                foregroundPainter: _InsetPainter(
+                  radius: radius,
+                  dark: t.shadowDark,
+                  light: t.shadowLight,
+                ),
+                child: inner,
+              )
+            : inner,
+      ),
+    );
+  }
+}
+
+class _InsetPainter extends CustomPainter {
+  const _InsetPainter({
+    required this.radius,
+    required this.dark,
+    required this.light,
+  });
+
+  final double radius;
+  final Color dark;
+  final Color light;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    void frame(Color color, Offset shift) {
+      final outer = Path()..addRect(rect.inflate(24));
+      final inner = Path()
+        ..addRRect(
+          RRect.fromRectAndRadius(rect.shift(shift), Radius.circular(radius)),
+        );
+      final hollow = Path.combine(PathOperation.difference, outer, inner);
+      canvas.save();
+      canvas.clipRRect(RRect.fromRectAndRadius(rect, Radius.circular(radius)));
+      canvas.drawPath(
+        hollow,
+        Paint()
+          ..color = color
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
+      );
+      canvas.restore();
+    }
+
+    frame(dark, const Offset(3, 3));
+    frame(light, const Offset(-3, -3));
+  }
+
+  @override
+  bool shouldRepaint(_InsetPainter old) =>
+      old.radius != radius || old.dark != dark || old.light != light;
+}
+
+class SoftCard extends StatelessWidget {
+  const SoftCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+    this.radius = 28,
+    this.depth = 4,
+    this.style = SoftStyle.raised,
+  });
+
+  final Widget child;
+  final EdgeInsets padding;
+  final double radius;
+  final double depth;
+  final SoftStyle style;
+
+  @override
+  Widget build(BuildContext context) => SoftSurface(
+    style: style,
+    depth: depth,
+    radius: radius,
+    padding: padding,
+    child: child,
+  );
+}
+
+/// Original wedge-mouth mark drawn in code: yellow disc eating a trail of
+/// manga page panels. Not copied artwork.
+class PacMark extends StatelessWidget {
+  const PacMark({super.key, this.size = 54});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) =>
+      CustomPaint(size: Size(size * 1.7, size), painter: _PacMarkPainter());
+}
+
+class _PacMarkPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = size.height / 2;
+    final center = Offset(r, r);
+    final path = Path()
+      ..moveTo(center.dx, center.dy)
+      ..arcTo(
+        Rect.fromCircle(center: center, radius: r),
+        math.pi / 5,
+        math.pi * 2 - math.pi * 2 / 5,
+        false,
+      )
+      ..close();
+    canvas.drawPath(path, Paint()..color = const Color(0xFFFFC21C));
+    final page = Paint()..color = Colors.white;
+    final line = Paint()
+      ..color = const Color(0xFF1D2440)
+      ..strokeWidth = size.height * 0.045
+      ..style = PaintingStyle.stroke;
+    for (var i = 0; i < 3; i++) {
+      final w = size.height * (0.42 - i * 0.07);
+      final h = w * 1.35;
+      final left = size.height * 1.12 + i * size.height * 0.34;
+      final rect = Rect.fromLTWH(left, center.dy - h / 2, w, h);
+      final rr = RRect.fromRectAndRadius(rect, Radius.circular(w * 0.18));
+      canvas.drawRRect(rr, page);
+      canvas.drawRRect(rr, line);
+      canvas.drawLine(
+        Offset(rect.left + w * 0.18, rect.top + h * 0.38),
+        Offset(rect.right - w * 0.18, rect.top + h * 0.38),
+        line,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PacMarkPainter old) => false;
+}
+
+class SectionTitle extends StatelessWidget {
+  const SectionTitle(this.text, {super.key, this.trailing});
+
+  final String text;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 22, 20, 10),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+            ),
+          ),
+          ?trailing,
+        ],
+      ),
+    );
+  }
+}
+
+class EmptyState extends StatelessWidget {
+  const EmptyState({
+    super.key,
+    required this.icon,
+    required this.message,
+    this.action,
+  });
+
+  final IconData icon;
+  final String message;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.soft;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SoftSurface(
+              style: SoftStyle.inset,
+              radius: 999,
+              padding: const EdgeInsets.all(22),
+              child: Icon(icon, size: 44, color: t.accentInk),
+            ),
+            const SizedBox(height: 18),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: t.textSecondary,
+                fontSize: 15,
+                height: 1.55,
+              ),
+            ),
+            if (action != null) ...[const SizedBox(height: 18), action!],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class ErrorState extends StatelessWidget {
+  const ErrorState({
+    super.key,
+    required this.s,
+    required this.message,
+    required this.onRetry,
+  });
+
+  final S s;
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return EmptyState(
+      icon: Icons.cloud_off_rounded,
+      message: message,
+      action: FilledButton.icon(
+        onPressed: onRetry,
+        icon: const Icon(Icons.refresh_rounded),
+        label: Text(s.retry),
+      ),
+    );
+  }
+}
+
+/// Manga cover with graceful placeholder (never a broken-image glyph).
+class CoverImage extends StatelessWidget {
+  const CoverImage({super.key, required this.manga, this.radius = 16});
+
+  final MangaItem manga;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.soft;
+    Widget placeholder() => Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [t.navy, const Color(0xFF2E3A6E)],
+        ),
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: constraints.maxWidth < 76
+                ? const PacMark(size: 22)
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const PacMark(size: 30),
+                      const SizedBox(height: 8),
+                      Flexible(
+                        child: Text(
+                          manga.title,
+                          textAlign: TextAlign.center,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12.5,
+                            height: 1.4,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+          ),
+        ),
+      ),
+    );
+    Widget image;
+    if (manga.coverPath.isNotEmpty && File(manga.coverPath).existsSync()) {
+      image = Image.file(
+        File(manga.coverPath),
+        fit: BoxFit.cover,
+        cacheWidth: 480,
+        errorBuilder: (_, _, _) => placeholder(),
+      );
+    } else if (manga.coverUrl.isNotEmpty) {
+      image = Image.network(
+        manga.coverUrl,
+        fit: BoxFit.cover,
+        cacheWidth: 480,
+        headers: const {'User-Agent': 'PacManManga/1.0'},
+        errorBuilder: (_, _, _) => placeholder(),
+        loadingBuilder: (context, child, progress) =>
+            progress == null ? child : placeholder(),
+      );
+    } else {
+      image = placeholder();
+    }
+    return ClipRRect(borderRadius: BorderRadius.circular(radius), child: image);
+  }
+}
+
+class CountBadge extends StatelessWidget {
+  const CountBadge({super.key, required this.count, this.icon});
+
+  final int count;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    if (count <= 0) return const SizedBox.shrink();
+    final t = context.soft;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      decoration: BoxDecoration(
+        color: t.accent,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 11, color: t.onAccent),
+            const SizedBox(width: 3),
+          ],
+          Text(
+            '$count',
+            style: TextStyle(
+              color: t.onAccent,
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Floating Soft UI bottom bar: raised same-color surface, spring-sliding
+/// yellow indicator, selected icon/label in dark on-accent.
+class GlassBottomBar extends StatelessWidget {
+  const GlassBottomBar({
+    super.key,
+    required this.index,
+    required this.onChanged,
+    required this.items,
+  });
+
+  final int index;
+  final ValueChanged<int> onChanged;
+  final List<({IconData icon, IconData activeIcon, String label})> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.soft;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+      child: Container(
+        height: 68,
+        decoration: BoxDecoration(
+          color: t.base,
+          borderRadius: BorderRadius.circular(30),
+          boxShadow: t.raised(5),
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final slot = constraints.maxWidth / items.length;
+            final rtl = Directionality.of(context) == TextDirection.rtl;
+            final indicatorStart = rtl
+                ? constraints.maxWidth - slot * (index + 1)
+                : slot * index;
+            return Stack(
+              children: [
+                AnimatedPositioned(
+                  duration: const Duration(milliseconds: 420),
+                  curve: const Cubic(0.34, 1.4, 0.64, 1),
+                  left: indicatorStart + 6,
+                  top: 8,
+                  width: slot - 12,
+                  height: 52,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: t.accent,
+                      borderRadius: BorderRadius.circular(22),
+                    ),
+                  ),
+                ),
+                Row(
+                  children: [
+                    for (var i = 0; i < items.length; i++)
+                      Expanded(
+                        child: Semantics(
+                          button: true,
+                          selected: i == index,
+                          label: items[i].label,
+                          child: PressScale(
+                            onTap: () => onChanged(i),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  i == index
+                                      ? items[i].activeIcon
+                                      : items[i].icon,
+                                  size: 24,
+                                  color: i == index
+                                      ? t.onAccent
+                                      : t.textSecondary,
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  items[i].label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: i == index
+                                        ? FontWeight.w800
+                                        : FontWeight.w500,
+                                    color: i == index
+                                        ? t.onAccent
+                                        : t.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+String formatBytes(int bytes) {
+  if (bytes < 1024) return '$bytes B';
+  if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
+  if (bytes < 1024 * 1024 * 1024) {
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+  return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(2)} GB';
+}
+
+String formatDate(int ms, S s) {
+  if (ms <= 0) return '';
+  final d = DateTime.fromMillisecondsSinceEpoch(ms);
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final day = DateTime(d.year, d.month, d.day);
+  final diff = today.difference(day).inDays;
+  if (diff == 0) return s.t('اليوم', 'Today');
+  if (diff == 1) return s.t('أمس', 'Yesterday');
+  return '${d.year}/${d.month.toString().padLeft(2, '0')}/${d.day.toString().padLeft(2, '0')}';
+}

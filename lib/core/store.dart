@@ -1,0 +1,519 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:path_provider/path_provider.dart';
+
+import 'models.dart';
+import 'source.dart';
+import 'source_filter.dart';
+
+class StoreCorruptException implements Exception {
+  const StoreCorruptException(this.message);
+  final String message;
+  @override
+  String toString() => message;
+}
+
+/// Atomic JSON file store. Saves are serialised through a future chain so
+/// concurrent unawaited saves cannot race on the same tmp file
+/// (apk-build-errors.md, Laqtati 2026-12-27).
+class LocalStore {
+  LocalStore(this.file);
+
+  final File file;
+  Future<void> _chain = Future.value();
+  Object? saveError;
+
+  static Future<LocalStore> appDefault() async {
+    final dir = await getApplicationDocumentsDirectory();
+    return LocalStore(File('${dir.path}/pacman-manga-store.json'));
+  }
+
+  Future<Map<String, dynamic>?> load() async {
+    if (!await file.exists()) return null;
+    final text = await file.readAsString();
+    if (text.trim().isEmpty) return null;
+    try {
+      final decoded = jsonDecode(text);
+      if (decoded is! Map<String, dynamic>) {
+        throw const StoreCorruptException('Store root is not an object');
+      }
+      return decoded;
+    } on FormatException catch (e) {
+      throw StoreCorruptException('Store JSON is corrupt: ${e.message}');
+    }
+  }
+
+  Future<void> save(Map<String, dynamic> data) {
+    final snapshot = jsonEncode(data);
+    _chain = _chain.then((_) async {
+      try {
+        await file.parent.create(recursive: true);
+        final tmp = File('${file.path}.tmp');
+        await tmp.writeAsString(snapshot, flush: true);
+        await tmp.rename(file.path);
+        saveError = null;
+      } catch (e) {
+        saveError = e;
+      }
+    });
+    return _chain;
+  }
+}
+
+class AppController extends ChangeNotifier {
+  AppController({required this.store, required this.sources});
+
+  final LocalStore store;
+
+  /// Registered catalogue sources by id (MangaDex, local, future bridge).
+  final Map<String, MangaSource> sources;
+
+  final Map<String, MangaItem> mangaById = {};
+  final Map<String, ChapterItem> chapterById = {};
+  final Map<String, List<String>> chapterIdsByManga = {};
+  final List<CategoryItem> categories = [];
+  final List<HistoryEntry> history = [];
+  final List<UpdateEntry> updates = [];
+  final List<ExtensionRepo> extensionRepos = [];
+  final List<InstalledExtension> installedExtensions = [];
+  AppSettings settings = AppSettings();
+
+  /// Bundled dated source-health verdicts (broken / blocked-here).
+  SourceHealth sourceHealth = SourceHealth.empty;
+
+  bool loaded = false;
+  String? loadError;
+
+  static const schemaVersion = 1;
+
+  Future<void> load() async {
+    try {
+      final data = await store.load();
+      if (data != null) applyData(data, validate: true);
+      loadError = null;
+    } on StoreCorruptException catch (e) {
+      // Fail closed: never overwrite a store we could not read.
+      loadError = e.message;
+    } catch (e) {
+      loadError = '$e';
+    }
+    loaded = true;
+    notifyListeners();
+  }
+
+  /// Explicit user choice on the recovery screen only.
+  Future<void> startFresh() async {
+    mangaById.clear();
+    chapterById.clear();
+    chapterIdsByManga.clear();
+    categories.clear();
+    history.clear();
+    updates.clear();
+    extensionRepos.clear();
+    installedExtensions.clear();
+    settings = AppSettings();
+    loadError = null;
+    await _persist();
+    notifyListeners();
+  }
+
+  Map<String, dynamic> exportData() => {
+    'schema': schemaVersion,
+    'manga': mangaById.values.map((m) => m.toJson()).toList(),
+    'chapters': chapterById.values.map((c) => c.toJson()).toList(),
+    'categories': categories.map((c) => c.toJson()).toList(),
+    'history': history.map((h) => h.toJson()).toList(),
+    'updates': updates.map((u) => u.toJson()).toList(),
+    'extensionRepos': extensionRepos.map((r) => r.toJson()).toList(),
+    'installedExtensions': installedExtensions.map((e) => e.toJson()).toList(),
+    'settings': settings.toJson(),
+  };
+
+  /// Throws [StoreCorruptException] on invalid data without mutating state
+  /// when [validate] first parses everything into temporaries.
+  void applyData(Map<String, dynamic> data, {bool validate = false}) {
+    List<Map<String, dynamic>> rows(String key) {
+      final raw = data[key];
+      if (raw == null) return const [];
+      if (raw is! List) throw StoreCorruptException('$key is not a list');
+      return raw.map((e) {
+        if (e is! Map) throw StoreCorruptException('$key row is not object');
+        return Map<String, dynamic>.from(e);
+      }).toList();
+    }
+
+    final manga = rows('manga').map(MangaItem.fromJson).toList();
+    final chapters = rows('chapters').map(ChapterItem.fromJson).toList();
+    final cats = rows('categories').map(CategoryItem.fromJson).toList();
+    final hist = rows('history').map(HistoryEntry.fromJson).toList();
+    final ups = rows('updates').map(UpdateEntry.fromJson).toList();
+    final repos = rows('extensionRepos').map(ExtensionRepo.fromJson).toList();
+    final exts = rows('installedExtensions')
+        .map(InstalledExtension.fromJson)
+        .toList();
+    final rawSettings = data['settings'];
+    final parsedSettings = rawSettings is Map
+        ? AppSettings.fromJson(Map<String, dynamic>.from(rawSettings))
+        : AppSettings();
+    if (validate && manga.any((m) => m.sourceId.isEmpty)) {
+      throw const StoreCorruptException('Manga row missing sourceId');
+    }
+
+    mangaById
+      ..clear()
+      ..addEntries(manga.map((m) => MapEntry(m.id, m)));
+    chapterById
+      ..clear()
+      ..addEntries(chapters.map((c) => MapEntry(c.id, c)));
+    chapterIdsByManga.clear();
+    for (final c in chapters) {
+      (chapterIdsByManga[c.mangaId] ??= []).add(c.id);
+    }
+    categories
+      ..clear()
+      ..addAll(cats)
+      ..sort((a, b) => a.order.compareTo(b.order));
+    history
+      ..clear()
+      ..addAll(hist);
+    updates
+      ..clear()
+      ..addAll(ups);
+    extensionRepos
+      ..clear()
+      ..addAll(repos);
+    installedExtensions
+      ..clear()
+      ..addAll(exts);
+    settings = parsedSettings;
+  }
+
+  Future<void> _persist() async {
+    if (loadError != null) return; // never overwrite an unreadable store
+    await store.save(exportData());
+  }
+
+  void _changed() {
+    notifyListeners();
+    unawaited(_persist());
+  }
+
+  // ---- Manga / chapters -------------------------------------------------
+
+  MangaItem upsertManga(MangaItem manga) {
+    final existing = mangaById[manga.id];
+    if (existing == null) {
+      mangaById[manga.id] = manga;
+      return manga;
+    }
+    existing.mergeDetails(manga);
+    return existing;
+  }
+
+  /// Merge a fresh chapter list, preserving read/bookmark/progress/download
+  /// state. Returns chapters that were not known before (for Updates).
+  List<ChapterItem> upsertChapters(
+    String mangaId,
+    List<ChapterItem> fresh, {
+    bool notify = true,
+  }) {
+    final added = <ChapterItem>[];
+    final ids = <String>[];
+    for (final ch in fresh) {
+      final existing = chapterById[ch.id];
+      if (existing == null) {
+        chapterById[ch.id] = ch;
+        added.add(ch);
+      } else {
+        existing
+          ..name = ch.name
+          ..number = ch.number
+          ..scanlator = ch.scanlator
+          ..language = ch.language
+          ..dateUpload = ch.dateUpload
+          ..url = ch.url;
+        if (ch.pagesCount > 0) existing.pagesCount = ch.pagesCount;
+      }
+      ids.add(ch.id);
+    }
+    // Keep chapters the source no longer lists (e.g. downloaded ones).
+    final previous = chapterIdsByManga[mangaId] ?? const <String>[];
+    for (final id in previous) {
+      if (!ids.contains(id) && chapterById.containsKey(id)) ids.add(id);
+    }
+    chapterIdsByManga[mangaId] = ids;
+    if (notify) _changed();
+    return added;
+  }
+
+  List<ChapterItem> chaptersFor(String mangaId) =>
+      (chapterIdsByManga[mangaId] ?? const [])
+          .map((id) => chapterById[id])
+          .whereType<ChapterItem>()
+          .toList();
+
+  List<MangaItem> get libraryManga =>
+      mangaById.values.where((m) => m.inLibrary).toList();
+
+  int unreadCount(String mangaId) =>
+      chaptersFor(mangaId).where((c) => !c.read).length;
+
+  int downloadedCount(String mangaId) =>
+      chaptersFor(mangaId).where((c) => c.downloaded).length;
+
+  int lastReadAt(String mangaId) {
+    var best = 0;
+    for (final h in history) {
+      if (h.mangaId == mangaId && h.readAt > best) best = h.readAt;
+    }
+    return best;
+  }
+
+  void setInLibrary(MangaItem manga, bool value) {
+    final stored = upsertManga(manga);
+    stored.inLibrary = value;
+    if (value && stored.dateAdded == 0) {
+      stored.dateAdded = DateTime.now().millisecondsSinceEpoch;
+    }
+    _changed();
+  }
+
+  void setMangaCategories(String mangaId, List<String> categoryIds) {
+    mangaById[mangaId]?.categoryIds = categoryIds;
+    _changed();
+  }
+
+  void markChapterRead(ChapterItem chapter, bool read) {
+    chapter.read = read;
+    if (!read) chapter.lastPageRead = 0;
+    _changed();
+  }
+
+  void toggleBookmark(ChapterItem chapter) {
+    chapter.bookmark = !chapter.bookmark;
+    _changed();
+  }
+
+  /// Reader progress. Incognito mode writes nothing.
+  void saveProgress(ChapterItem chapter, int page, int pagesCount) {
+    if (settings.incognito) return;
+    chapter.lastPageRead = page;
+    if (pagesCount > 0) chapter.pagesCount = pagesCount;
+    if (pagesCount > 0 && page >= pagesCount - 1) chapter.read = true;
+    _recordHistory(chapter, page);
+    _changed();
+  }
+
+  void _recordHistory(ChapterItem chapter, int page) {
+    history.removeWhere((h) => h.chapterId == chapter.id);
+    history.insert(
+      0,
+      HistoryEntry(
+        mangaId: chapter.mangaId,
+        chapterId: chapter.id,
+        readAt: DateTime.now().millisecondsSinceEpoch,
+        page: page,
+      ),
+    );
+    if (history.length > 500) history.removeRange(500, history.length);
+  }
+
+  void removeHistoryEntry(String chapterId) {
+    history.removeWhere((h) => h.chapterId == chapterId);
+    _changed();
+  }
+
+  void clearHistory() {
+    history.clear();
+    _changed();
+  }
+
+  // ---- Categories ---------------------------------------------------------
+
+  CategoryItem addCategory(String name) {
+    final cat = CategoryItem(
+      id: 'cat-${DateTime.now().microsecondsSinceEpoch}',
+      name: name.trim(),
+      order: categories.length,
+    );
+    categories.add(cat);
+    _changed();
+    return cat;
+  }
+
+  void renameCategory(String id, String name) {
+    for (final c in categories) {
+      if (c.id == id) c.name = name.trim();
+    }
+    _changed();
+  }
+
+  void deleteCategory(String id) {
+    categories.removeWhere((c) => c.id == id);
+    for (final m in mangaById.values) {
+      m.categoryIds = m.categoryIds.where((c) => c != id).toList();
+    }
+    _reorderCategories();
+    _changed();
+  }
+
+  /// [newIndex] is already adjusted for the removed item
+  /// (ReorderableListView.onReorderItem semantics).
+  void moveCategory(int oldIndex, int newIndex) {
+    final item = categories.removeAt(oldIndex);
+    categories.insert(newIndex, item);
+    _reorderCategories();
+    _changed();
+  }
+
+  void _reorderCategories() {
+    for (var i = 0; i < categories.length; i++) {
+      categories[i].order = i;
+    }
+  }
+
+  // ---- Updates ------------------------------------------------------------
+
+  void addUpdateEntries(List<UpdateEntry> entries) {
+    final known = updates.map((u) => u.chapterId).toSet();
+    updates.addAll(entries.where((e) => !known.contains(e.chapterId)));
+    updates.sort((a, b) => b.foundAt.compareTo(a.foundAt));
+    _changed();
+  }
+
+  void clearUpdates() {
+    updates.clear();
+    _changed();
+  }
+
+  // ---- Settings / repos / pins -------------------------------------------
+
+  void updateSettings(void Function(AppSettings s) fn) {
+    fn(settings);
+    _changed();
+  }
+
+  void togglePinSource(String sourceId) {
+    final pins = [...settings.pinnedSourceIds];
+    pins.contains(sourceId) ? pins.remove(sourceId) : pins.add(sourceId);
+    settings.pinnedSourceIds = pins;
+    _changed();
+  }
+
+  bool addExtensionRepo(String url) {
+    final clean = url.trim();
+    if (clean.isEmpty || extensionRepos.any((r) => r.url == clean)) {
+      return false;
+    }
+    extensionRepos.add(ExtensionRepo(url: clean));
+    _changed();
+    return true;
+  }
+
+  /// The default Keiyoushi repository ships with the app, pinned: it is
+  /// (re)seeded whenever missing, and the legacy spelling migrates to it.
+  void ensureDefaultRepo() {
+    var changed = false;
+    for (final repo in extensionRepos) {
+      if (repo.url == legacyDefaultRepoUrl) {
+        // ExtensionRepo.url is final; handled by rebuild below.
+        changed = true;
+      }
+    }
+    if (changed) {
+      final urls = extensionRepos
+          .map((r) => r.url == legacyDefaultRepoUrl ? defaultRepoUrl : r.url)
+          .toSet();
+      extensionRepos
+        ..clear()
+        ..addAll(urls.map((u) => ExtensionRepo(url: u)));
+    }
+    if (!extensionRepos.any((r) => r.url == defaultRepoUrl)) {
+      extensionRepos.insert(0, ExtensionRepo(url: defaultRepoUrl));
+      changed = true;
+    }
+    if (changed) _changed();
+  }
+
+  bool isDefaultRepo(String url) => url == defaultRepoUrl;
+
+  void removeExtensionRepo(String url) {
+    if (url == defaultRepoUrl) return; // pinned default repository
+    extensionRepos.removeWhere((r) => r.url == url);
+    _changed();
+  }
+
+  // ---- Hide / restore sources --------------------------------------------
+
+  bool isHiddenKey(String key) => settings.hiddenSourceKeys.contains(key);
+
+  void hideKey(String key) {
+    if (!settings.hiddenSourceKeys.contains(key)) {
+      settings.hiddenSourceKeys = [...settings.hiddenSourceKeys, key];
+      _changed();
+    }
+  }
+
+  void restoreKey(String key) {
+    settings.hiddenSourceKeys = settings.hiddenSourceKeys
+        .where((k) => k != key)
+        .toList();
+    _changed();
+  }
+
+  void restoreAllHidden() {
+    settings.hiddenSourceKeys = const [];
+    _changed();
+  }
+
+  /// Blocked-here extensions are hidden by default; restoring one opts it
+  /// back in, hiding it again returns it to the hidden section.
+  void restoreBlockedPkg(String pkg) {
+    if (!settings.restoredBlockedPkgs.contains(pkg)) {
+      settings.restoredBlockedPkgs = [...settings.restoredBlockedPkgs, pkg];
+    }
+    settings.hiddenSourceKeys = settings.hiddenSourceKeys
+        .where((k) => k != extensionHideKey(pkg))
+        .toList();
+    _changed();
+  }
+
+  void hideBlockedPkg(String pkg) {
+    settings.restoredBlockedPkgs = settings.restoredBlockedPkgs
+        .where((p) => p != pkg)
+        .toList();
+    _changed();
+  }
+
+  bool isSourceVisible(MangaSource source) => sourceVisible(
+    source,
+    health: sourceHealth,
+    hiddenKeys: settings.hiddenSourceKeys.toSet(),
+    restoredBlockedPkgs: settings.restoredBlockedPkgs.toSet(),
+  );
+
+  List<MangaSource> get visibleSources =>
+      sources.values.where(isSourceVisible).toList();
+
+  void upsertInstalledExtension(InstalledExtension ext) {
+    installedExtensions.removeWhere((e) => e.pkgName == ext.pkgName);
+    installedExtensions.add(ext);
+    _changed();
+  }
+
+  void removeInstalledExtension(String pkgName) {
+    installedExtensions.removeWhere((e) => e.pkgName == pkgName);
+    _changed();
+  }
+
+  void touch() => _changed();
+
+  // ---- Stats ---------------------------------------------------------------
+
+  int get totalChaptersRead => chapterById.values.where((c) => c.read).length;
+  int get totalDownloaded =>
+      chapterById.values.where((c) => c.downloaded).length;
+}

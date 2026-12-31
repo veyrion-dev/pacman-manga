@@ -1,0 +1,178 @@
+# Pac-Man Manga
+
+قارئ مانجا للأندرويد بالعربي والإنجليزي، بواجهة Soft UI ناعمة بلون أصفر
+مميز. التطبيق لا يستضيف أي محتوى؛ المصادر تأتي من إضافات خارجية،
+والمكتبة والتقدم والتنزيلات محفوظة على جهازك.
+
+## المزايا
+
+- **مكتبة** بشبكة أو قائمة، تصنيفات قابلة للترتيب، بحث وفلترة وفرز،
+  وشارات للفصول غير المقروءة والتنزيلات، وتحديد متعدد.
+- **قارئ** بصفحات من اليمين لليسار أو العكس، تمرير عمودي ووضع ويبتون،
+  تكبير، مناطق لمس للتنقل، شريط تقدم، تنقل بين الفصول، ووضع خفي لا
+  يسجل التقدم.
+- **مصادر عربية وإنجليزية فقط**: مستودع إضافات Keiyoushi يأتي مدمجًا
+  افتراضيًا مع التطبيق، ويمكن إضافة مستودعات أخرى. المصادر الإباحية
+  والمصادر التي ثبت بالاختبار أنها لا تعمل محذوفة، والمصادر المختلطة
+  تعمل بإعدادات تصنيف محتوى آمنة افتراضيًا. أي مصدر لا تريده يمكنك
+  **إخفاؤه واسترجاعه** في أي وقت من تبويب «المخفية» دون إلغاء تثبيته.
+- **بحث عام** في كل المصادر الظاهرة دفعة واحدة، وبحث وتصفح داخل كل مصدر
+  (الأشهر، الأحدث)، مع شاشة إعدادات لكل مصدر.
+- **تنزيلات** للقراءة دون اتصال: قائمة انتظار مع إيقاف واستئناف وإلغاء
+  وإعادة محاولة، وحساب مساحة التخزين.
+- **تحديثات وسجل**: فحص الفصول الجديدة لمكتبتك، وسجل قراءة بمتابعة
+  من حيث توقفت، وإحصائيات قراءة.
+- **نسخ احتياطي** JSON للمكتبة والتقدم والإعدادات والمصادر المخفية،
+  مع تصدير واستيراد والتحقق من سلامة الملف.
+- **واجهة Soft UI** بأسطح ناعمة وظلال مزدوجة، وضع فاتح وداكن، عربي
+  RTL وإنجليزي LTR (تلقائي/عربي/إنجليزي).
+- **تحديثات داخل التطبيق**: فحص تلقائي لإصدارات جديدة، وتنزيل باتش
+  صغير لكل معمارية (ApkDiffPatch) مع تحقق SHA-256 والتوقيع قبل
+  التثبيت، ورجوع تلقائي للملف الكامل عند أي فشل. لا يُثبَّت أي تحديث
+  دون تأكيدك في مثبّت النظام.
+
+## التثبيت
+
+من صفحة Releases في هذا المستودع، نزّل ملف APK المناسب لجهازك:
+
+- `pacman-manga-v<version>-arm64-v8a.apk` — أغلب الهواتف الحديثة.
+- `pacman-manga-v<version>-armeabi-v7a.apk` — أجهزة 32-بت القديمة.
+- `pacman-manga-v<version>-x86_64.apk` — المحاكيات.
+
+ثبّت الملف واسمح بالتثبيت من المصدر عند طلب النظام. التحديثات بعد
+ذلك تأتي من داخل التطبيق. يتطلب أندرويد 8.0 أو أحدث.
+
+## الخصوصية
+
+- لا حساب، لا إعلانات، لا تتبع.
+- المكتبة والتقدم والإعدادات والتنزيلات على جهازك فقط، ولا تغادره إلا
+  إذا صدّرت نسخة احتياطية بنفسك.
+- الاتصالات الشبكية تكون مع مواقع المصادر التي تفتحها، ومستودع
+  الإضافات عند تصفح الإضافات، وصفحة إصدارات هذا المستودع عند فحص
+  التحديثات.
+
+## المصادر
+
+المستودع الافتراضي المدمج:
+`https://github.com/keiyoushi/extensions/raw/repo/index.pb`
+
+تُعرض المصادر العربية والإنجليزية فقط من أي مستودع، وتُستبعد المصادر
+الإباحية والمصادر التي ثبت أنها لا تعمل. بعض المصادر قد تحجبها حماية
+المواقع (مثل Cloudflare) على بعض الشبكات؛ هذه تظهر مخفية افتراضيًا
+ويمكن استرجاعها من تبويب «المخفية» لتجربتها على جهازك. في فحص
+2026-12-31 اختُبرت 492 إضافة عربية/إنجليزية فعليًا: 330 تعمل، و6 ثبت
+أنها لا تعمل فحُذفت، و156 محجوبة في بيئة الاختبار فتبدأ مخفية قابلة
+للاسترجاع (التفاصيل في `docs/source-health-2026-12-31.md`). المحتوى نفسه
+يعود لأصحابه، والتطبيق مجرد قارئ.
+
+## البناء من المصدر
+
+Flutter 3.50.4 / Dart 3.14.4:
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release --split-per-abi
+```
+
+بدون ملف `android/key.properties` يُبنى التطبيق بتوقيع debug للتجربة
+المحلية؛ إصدارات Releases موقعة بالمفتاح الثابت للتطبيق.
+
+## الترخيص
+
+مكونات واجهة المصادر المدمجة مرخصة Apache-2.0 (انظر `LICENSE`
+و`NOTICE`). بقية الكود © أحمد.
+
+---
+
+# Pac-Man Manga (English)
+
+An Arabic/English manga reader for Android with a soft Soft UI design
+and a signature yellow accent. The app hosts no content; sources come
+from third-party extensions, and your library, progress, and downloads
+stay on your device.
+
+## Features
+
+- **Library** with grid/list views, reorderable categories, search,
+  filters, sorting, unread/download badges, and multi-selection.
+- **Reader** with right-to-left or left-to-right paging, vertical and
+  webtoon scrolling, zoom, tap zones, a progress slider, chapter
+  navigation, and an incognito mode that records no progress.
+- **Arabic and English sources only**: the Keiyoushi extension
+  repository is seeded by default, and you can add other repositories.
+  Pornographic sources and sources verified broken by live testing are
+  removed; mixed sources run with safe content-rating defaults. Any
+  source you don't want can be **hidden and restored** anytime from the
+  Hidden tab, without uninstalling it.
+- **Global search** across all visible sources at once, plus per-source
+  popular/latest/search browsing and per-source preference screens.
+- **Downloads** for offline reading: a queue with pause, resume,
+  cancel, retry, and storage accounting.
+- **Updates and history**: new-chapter checks for your library, reading
+  history with continue-where-you-left-off, and reading statistics.
+- **JSON backup** of library, progress, settings, and hidden sources,
+  with export/import and file validation.
+- **Soft UI** interface with soft surfaces and dual shadows, light and
+  dark themes, Arabic RTL and English LTR (Auto/Arabic/English).
+- **In-app updates**: automatic checks for new releases, small
+  per-architecture delta patches (ApkDiffPatch) with SHA-256 and
+  signature verification before install, and automatic fallback to the
+  full APK on any failure. Nothing installs without your confirmation
+  in the system installer.
+
+## Install
+
+From this repository's Releases page, download the APK for your device:
+
+- `pacman-manga-v<version>-arm64-v8a.apk` — most modern phones.
+- `pacman-manga-v<version>-armeabi-v7a.apk` — older 32-bit devices.
+- `pacman-manga-v<version>-x86_64.apk` — emulators.
+
+Install the file and allow installs from that source when Android asks.
+Later updates arrive inside the app. Requires Android 8.0 or newer.
+
+## Privacy
+
+- No account, no ads, no tracking.
+- Library, progress, settings, and downloads live only on your device
+  and leave it only if you export a backup yourself.
+- Network connections go to the source sites you open, the extension
+  repository when you browse extensions, and this repository's releases
+  when checking for updates.
+
+## Sources
+
+Default seeded repository:
+`https://github.com/keiyoushi/extensions/raw/repo/index.pb`
+
+Only Arabic and English sources are shown from any repository;
+pornographic sources and sources verified not to work are excluded.
+Some sources may be blocked by site protection (such as Cloudflare) on
+some networks; those start hidden and can be restored from the Hidden
+tab to try on your device. In the 2026-12-31 health check, 492
+Arabic/English extensions were actually tested: 330 work, 6 were
+verified broken and removed, and 156 were blocked in the test
+environment and start hidden but restorable (details in
+`docs/source-health-2026-12-31.md`). Content belongs to its owners; this app is
+only a reader.
+
+## Build from source
+
+Flutter 3.50.4 / Dart 3.14.4:
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release --split-per-abi
+```
+
+Without `android/key.properties` the app builds debug-signed for local
+testing; Releases are signed with the app's fixed release key.
+
+## Licence
+
+The bundled source-API components are licensed under Apache-2.0 (see
+`LICENSE` and `NOTICE`). The rest of the code is © Ahmed.

@@ -1,0 +1,486 @@
+/// Domain models for Pac-Man Manga: original Dart models for manga,
+/// chapter, category, history, downloads and extension repositories.
+library;
+
+enum MangaStatus { unknown, ongoing, completed, hiatus, cancelled }
+
+MangaStatus mangaStatusFromName(String? name) => MangaStatus.values.firstWhere(
+  (s) => s.name == name,
+  orElse: () => MangaStatus.unknown,
+);
+
+class MangaItem {
+  MangaItem({
+    required this.sourceId,
+    required this.sourceMangaId,
+    required this.title,
+    this.author = '',
+    this.artist = '',
+    this.description = '',
+    this.genres = const [],
+    this.status = MangaStatus.unknown,
+    this.coverUrl = '',
+    this.coverPath = '',
+    this.url = '',
+    this.inLibrary = false,
+    this.categoryIds = const [],
+    this.dateAdded = 0,
+    this.lastUpdateCheck = 0,
+    this.initialized = false,
+  });
+
+  final String sourceId;
+  final String sourceMangaId;
+  String title;
+  String author;
+  String artist;
+  String description;
+  List<String> genres;
+  MangaStatus status;
+  String coverUrl;
+
+  /// Local cover file (local source imports).
+  String coverPath;
+  String url;
+  bool inLibrary;
+  List<String> categoryIds;
+  int dateAdded;
+  int lastUpdateCheck;
+  bool initialized;
+
+  String get id => '$sourceId:$sourceMangaId';
+
+  MangaItem copy() => MangaItem.fromJson(toJson());
+
+  Map<String, dynamic> toJson() => {
+    'sourceId': sourceId,
+    'sourceMangaId': sourceMangaId,
+    'title': title,
+    'author': author,
+    'artist': artist,
+    'description': description,
+    'genres': genres,
+    'status': status.name,
+    'coverUrl': coverUrl,
+    'coverPath': coverPath,
+    'url': url,
+    'inLibrary': inLibrary,
+    'categoryIds': categoryIds,
+    'dateAdded': dateAdded,
+    'lastUpdateCheck': lastUpdateCheck,
+    'initialized': initialized,
+  };
+
+  factory MangaItem.fromJson(Map<String, dynamic> j) => MangaItem(
+    sourceId: j['sourceId'] as String? ?? '',
+    sourceMangaId: j['sourceMangaId'] as String? ?? '',
+    title: j['title'] as String? ?? '',
+    author: j['author'] as String? ?? '',
+    artist: j['artist'] as String? ?? '',
+    description: j['description'] as String? ?? '',
+    genres: ((j['genres'] as List?) ?? const []).map((e) => '$e').toList(),
+    status: mangaStatusFromName(j['status'] as String?),
+    coverUrl: j['coverUrl'] as String? ?? '',
+    coverPath: j['coverPath'] as String? ?? '',
+    url: j['url'] as String? ?? '',
+    inLibrary: j['inLibrary'] as bool? ?? false,
+    categoryIds: ((j['categoryIds'] as List?) ?? const [])
+        .map((e) => '$e')
+        .toList(),
+    dateAdded: (j['dateAdded'] as num?)?.toInt() ?? 0,
+    lastUpdateCheck: (j['lastUpdateCheck'] as num?)?.toInt() ?? 0,
+    initialized: j['initialized'] as bool? ?? false,
+  );
+
+  /// Merge fresh source details into the stored copy, keeping user state.
+  void mergeDetails(MangaItem fresh) {
+    title = fresh.title.isNotEmpty ? fresh.title : title;
+    author = fresh.author.isNotEmpty ? fresh.author : author;
+    artist = fresh.artist.isNotEmpty ? fresh.artist : artist;
+    description = fresh.description.isNotEmpty
+        ? fresh.description
+        : description;
+    if (fresh.genres.isNotEmpty) genres = fresh.genres;
+    if (fresh.status != MangaStatus.unknown) status = fresh.status;
+    coverUrl = fresh.coverUrl.isNotEmpty ? fresh.coverUrl : coverUrl;
+    coverPath = fresh.coverPath.isNotEmpty ? fresh.coverPath : coverPath;
+    url = fresh.url.isNotEmpty ? fresh.url : url;
+    initialized = true;
+  }
+}
+
+class ChapterItem {
+  ChapterItem({
+    required this.mangaId,
+    required this.sourceChapterId,
+    required this.name,
+    this.number = -1,
+    this.scanlator = '',
+    this.language = '',
+    this.dateUpload = 0,
+    this.read = false,
+    this.bookmark = false,
+    this.lastPageRead = 0,
+    this.pagesCount = 0,
+    this.downloaded = false,
+    this.url = '',
+  });
+
+  final String mangaId;
+  final String sourceChapterId;
+  String name;
+  double number;
+  String scanlator;
+  String language;
+  int dateUpload;
+  bool read;
+  bool bookmark;
+  int lastPageRead;
+  int pagesCount;
+  bool downloaded;
+  String url;
+
+  String get id => '$mangaId|$sourceChapterId';
+
+  Map<String, dynamic> toJson() => {
+    'mangaId': mangaId,
+    'sourceChapterId': sourceChapterId,
+    'name': name,
+    'number': number,
+    'scanlator': scanlator,
+    'language': language,
+    'dateUpload': dateUpload,
+    'read': read,
+    'bookmark': bookmark,
+    'lastPageRead': lastPageRead,
+    'pagesCount': pagesCount,
+    'downloaded': downloaded,
+    'url': url,
+  };
+
+  factory ChapterItem.fromJson(Map<String, dynamic> j) => ChapterItem(
+    mangaId: j['mangaId'] as String? ?? '',
+    sourceChapterId: j['sourceChapterId'] as String? ?? '',
+    name: j['name'] as String? ?? '',
+    number: (j['number'] as num?)?.toDouble() ?? -1,
+    scanlator: j['scanlator'] as String? ?? '',
+    language: j['language'] as String? ?? '',
+    dateUpload: (j['dateUpload'] as num?)?.toInt() ?? 0,
+    read: j['read'] as bool? ?? false,
+    bookmark: j['bookmark'] as bool? ?? false,
+    lastPageRead: (j['lastPageRead'] as num?)?.toInt() ?? 0,
+    pagesCount: (j['pagesCount'] as num?)?.toInt() ?? 0,
+    downloaded: j['downloaded'] as bool? ?? false,
+    url: j['url'] as String? ?? '',
+  );
+}
+
+/// One readable page: either a remote image URL or a local file.
+class PageItem {
+  const PageItem({
+    required this.index,
+    this.imageUrl = '',
+    this.filePath = '',
+    this.headers = const {},
+  });
+
+  final int index;
+  final String imageUrl;
+  final String filePath;
+  final Map<String, String> headers;
+
+  bool get isLocal => filePath.isNotEmpty;
+}
+
+class CategoryItem {
+  CategoryItem({required this.id, required this.name, this.order = 0});
+
+  final String id;
+  String name;
+  int order;
+
+  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'order': order};
+
+  factory CategoryItem.fromJson(Map<String, dynamic> j) => CategoryItem(
+    id: j['id'] as String? ?? '',
+    name: j['name'] as String? ?? '',
+    order: (j['order'] as num?)?.toInt() ?? 0,
+  );
+}
+
+class HistoryEntry {
+  HistoryEntry({
+    required this.mangaId,
+    required this.chapterId,
+    required this.readAt,
+    this.page = 0,
+  });
+
+  final String mangaId;
+  final String chapterId;
+  int readAt;
+  int page;
+
+  Map<String, dynamic> toJson() => {
+    'mangaId': mangaId,
+    'chapterId': chapterId,
+    'readAt': readAt,
+    'page': page,
+  };
+
+  factory HistoryEntry.fromJson(Map<String, dynamic> j) => HistoryEntry(
+    mangaId: j['mangaId'] as String? ?? '',
+    chapterId: j['chapterId'] as String? ?? '',
+    readAt: (j['readAt'] as num?)?.toInt() ?? 0,
+    page: (j['page'] as num?)?.toInt() ?? 0,
+  );
+}
+
+/// A new chapter discovered by a library update check.
+class UpdateEntry {
+  UpdateEntry({
+    required this.mangaId,
+    required this.chapterId,
+    required this.foundAt,
+  });
+
+  final String mangaId;
+  final String chapterId;
+  final int foundAt;
+
+  Map<String, dynamic> toJson() => {
+    'mangaId': mangaId,
+    'chapterId': chapterId,
+    'foundAt': foundAt,
+  };
+
+  factory UpdateEntry.fromJson(Map<String, dynamic> j) => UpdateEntry(
+    mangaId: j['mangaId'] as String? ?? '',
+    chapterId: j['chapterId'] as String? ?? '',
+    foundAt: (j['foundAt'] as num?)?.toInt() ?? 0,
+  );
+}
+
+/// An extension repository (index.pb URL). Extensions install through
+/// the Kotlin bridge (see docs/EXTENSIONS.md).
+class ExtensionRepo {
+  ExtensionRepo({required this.url, this.name = ''});
+
+  final String url;
+  String name;
+
+  Map<String, dynamic> toJson() => {'url': url, 'name': name};
+
+  factory ExtensionRepo.fromJson(Map<String, dynamic> j) => ExtensionRepo(
+    url: j['url'] as String? ?? '',
+    name: j['name'] as String? ?? '',
+  );
+}
+
+/// An extension APK installed from a repository and hosted by the Kotlin
+/// bridge. Persisted so its sources reload on app start.
+class InstalledExtension {
+  InstalledExtension({
+    required this.pkgName,
+    required this.name,
+    required this.versionName,
+    required this.path,
+    this.repoUrl = '',
+    this.signingFingerprint = '',
+    this.sources = const [],
+  });
+
+  final String pkgName;
+  String name;
+  String versionName;
+  String path;
+  String repoUrl;
+  String signingFingerprint;
+
+  /// Each: {id: int, name: String, lang: String, supportsLatest: bool}
+  List<Map<String, dynamic>> sources;
+
+  Map<String, dynamic> toJson() => {
+    'pkgName': pkgName,
+    'name': name,
+    'versionName': versionName,
+    'path': path,
+    'repoUrl': repoUrl,
+    'signingFingerprint': signingFingerprint,
+    'sources': sources,
+  };
+
+  factory InstalledExtension.fromJson(Map<String, dynamic> j) =>
+      InstalledExtension(
+        pkgName: j['pkgName'] as String? ?? '',
+        name: j['name'] as String? ?? '',
+        versionName: j['versionName'] as String? ?? '',
+        path: j['path'] as String? ?? '',
+        repoUrl: j['repoUrl'] as String? ?? '',
+        signingFingerprint: j['signingFingerprint'] as String? ?? '',
+        sources: ((j['sources'] as List?) ?? const [])
+            .whereType<Map<dynamic, dynamic>>()
+            .map((e) => Map<String, dynamic>.from(e))
+            .toList(),
+      );
+}
+
+enum ReaderMode { pagerLtr, pagerRtl, vertical, webtoon }
+
+enum LibrarySort { title, lastRead, dateAdded, unreadCount }
+
+enum ChapterSort { numberDesc, numberAsc, dateDesc, dateAsc }
+
+class AppSettings {
+  AppSettings({
+    this.language = 'auto',
+    this.themeMode = 'system',
+    this.accentIndex = 0,
+    this.libraryGrid = true,
+    this.librarySort = LibrarySort.title,
+    this.readerMode = ReaderMode.pagerRtl,
+    this.readerBackground = 'black',
+    this.invertTapZones = false,
+    this.incognito = false,
+    this.chapterSort = ChapterSort.numberDesc,
+    this.downloadedOnly = false,
+    this.pinnedSourceIds = const [],
+    this.sourceLanguages = const ['en', 'ar'],
+    this.hiddenSourceKeys = const [],
+    this.restoredBlockedPkgs = const [],
+  });
+
+  /// auto | ar | en
+  String language;
+
+  /// system | light | dark
+  String themeMode;
+  int accentIndex;
+  bool libraryGrid;
+  LibrarySort librarySort;
+  ReaderMode readerMode;
+
+  /// black | white | gray
+  String readerBackground;
+  bool invertTapZones;
+  bool incognito;
+  ChapterSort chapterSort;
+
+  /// Library filter: show only manga with downloaded chapters.
+  bool downloadedOnly;
+  List<String> pinnedSourceIds;
+
+  /// Preferred chapter languages; only English/Arabic are ever kept.
+  List<String> sourceLanguages;
+
+  /// User-hidden sources/extensions ('source:ID' / 'ext:PKG').
+  List<String> hiddenSourceKeys;
+
+  /// Health-check blocked-here extensions the user restored.
+  List<String> restoredBlockedPkgs;
+
+  Map<String, dynamic> toJson() => {
+    'language': language,
+    'themeMode': themeMode,
+    'accentIndex': accentIndex,
+    'libraryGrid': libraryGrid,
+    'librarySort': librarySort.name,
+    'readerMode': readerMode.name,
+    'readerBackground': readerBackground,
+    'invertTapZones': invertTapZones,
+    'incognito': incognito,
+    'chapterSort': chapterSort.name,
+    'downloadedOnly': downloadedOnly,
+    'pinnedSourceIds': pinnedSourceIds,
+    'sourceLanguages': sourceLanguages,
+    'hiddenSourceKeys': hiddenSourceKeys,
+    'restoredBlockedPkgs': restoredBlockedPkgs,
+  };
+
+  factory AppSettings.fromJson(Map<String, dynamic> j) => AppSettings(
+    language: j['language'] as String? ?? 'auto',
+    themeMode: j['themeMode'] as String? ?? 'system',
+    accentIndex: (j['accentIndex'] as num?)?.toInt() ?? 0,
+    libraryGrid: j['libraryGrid'] as bool? ?? true,
+    librarySort: LibrarySort.values.firstWhere(
+      (e) => e.name == j['librarySort'],
+      orElse: () => LibrarySort.title,
+    ),
+    readerMode: ReaderMode.values.firstWhere(
+      (e) => e.name == j['readerMode'],
+      orElse: () => ReaderMode.pagerRtl,
+    ),
+    readerBackground: j['readerBackground'] as String? ?? 'black',
+    invertTapZones: j['invertTapZones'] as bool? ?? false,
+    incognito: j['incognito'] as bool? ?? false,
+    chapterSort: ChapterSort.values.firstWhere(
+      (e) => e.name == j['chapterSort'],
+      orElse: () => ChapterSort.numberDesc,
+    ),
+    downloadedOnly: j['downloadedOnly'] as bool? ?? false,
+    pinnedSourceIds: ((j['pinnedSourceIds'] as List?) ?? const [])
+        .map((e) => '$e')
+        .toList(),
+    sourceLanguages: ((j['sourceLanguages'] as List?) ?? const ['en', 'ar'])
+        .map((e) => '$e')
+        .where((e) => e == 'en' || e == 'ar')
+        .toList(),
+    hiddenSourceKeys: ((j['hiddenSourceKeys'] as List?) ?? const [])
+        .map((e) => '$e')
+        .toList(),
+    restoredBlockedPkgs: ((j['restoredBlockedPkgs'] as List?) ?? const [])
+        .map((e) => '$e')
+        .toList(),
+  );
+}
+
+/// Natural sort for file names with embedded numbers (page_2 < page_10).
+int naturalCompare(String a, String b) {
+  final re = RegExp(r'(\d+)|(\D+)');
+  final pa = re.allMatches(a.toLowerCase()).map((m) => m.group(0)!).toList();
+  final pb = re.allMatches(b.toLowerCase()).map((m) => m.group(0)!).toList();
+  for (var i = 0; i < pa.length && i < pb.length; i++) {
+    final na = int.tryParse(pa[i]);
+    final nb = int.tryParse(pb[i]);
+    if (na != null && nb != null) {
+      if (na != nb) return na.compareTo(nb);
+    } else {
+      final c = pa[i].compareTo(pb[i]);
+      if (c != 0) return c;
+    }
+  }
+  return pa.length.compareTo(pb.length);
+}
+
+/// Extract a chapter number from a chapter title like "Chapter 12.5".
+double parseChapterNumber(String name) {
+  final m = RegExp(
+    r'(?:chapter|ch\.?|episode|ep\.?|الفصل|فصل)\s*(\d+(?:\.\d+)?)',
+    caseSensitive: false,
+  ).firstMatch(name);
+  if (m != null) return double.tryParse(m.group(1)!) ?? -1;
+  final any = RegExp(r'(\d+(?:\.\d+)?)').firstMatch(name);
+  return any == null ? -1 : (double.tryParse(any.group(1)!) ?? -1);
+}
+
+List<ChapterItem> sortChapters(List<ChapterItem> chapters, ChapterSort sort) {
+  final list = [...chapters];
+  int byNumber(ChapterItem a, ChapterItem b) {
+    final na = a.number >= 0 ? a.number : double.maxFinite;
+    final nb = b.number >= 0 ? b.number : double.maxFinite;
+    final c = na.compareTo(nb);
+    return c != 0 ? c : a.dateUpload.compareTo(b.dateUpload);
+  }
+
+  switch (sort) {
+    case ChapterSort.numberAsc:
+      list.sort(byNumber);
+    case ChapterSort.numberDesc:
+      list.sort((a, b) => byNumber(b, a));
+    case ChapterSort.dateAsc:
+      list.sort((a, b) => a.dateUpload.compareTo(b.dateUpload));
+    case ChapterSort.dateDesc:
+      list.sort((a, b) => b.dateUpload.compareTo(a.dateUpload));
+  }
+  return list;
+}
