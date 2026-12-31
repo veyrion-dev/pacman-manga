@@ -15,10 +15,12 @@ import json
 import os
 import sys
 import urllib.request
+import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "assets", "bundled_extensions.json")
 OUT_DIR = os.path.join(ROOT, "assets", "bundled")
+ICON_DIR = os.path.join(ROOT, "assets", "bundled-icons")
 
 
 def sha256_of(path):
@@ -74,6 +76,27 @@ def main():
                 cached += 1
             else:
                 failures.append((name, status))
+    # Extract each extension's launcher icon (largest res/*.png =
+    # xxxhdpi) so sources show their real logo offline like Mihon.
+    os.makedirs(ICON_DIR, exist_ok=True)
+    icons = 0
+    for e in entries:
+        apk = os.path.join(OUT_DIR, e["file"])
+        if not os.path.exists(apk):
+            continue
+        try:
+            with zipfile.ZipFile(apk) as z:
+                pngs = [i for i in z.infolist()
+                        if i.filename.startswith("res/") and i.filename.endswith(".png")]
+                if not pngs:
+                    continue
+                best = max(pngs, key=lambda i: i.file_size)
+                with open(os.path.join(ICON_DIR, e["pkg"] + ".png"), "wb") as f:
+                    f.write(z.read(best.filename))
+                icons += 1
+        except Exception:  # noqa: BLE001 - icon is cosmetic, globe fallback
+            pass
+    print(f"bundled icons extracted: {icons}/{len(entries)}")
     total = sum(e["size"] for e in entries)
     print(
         f"bundled extensions: {len(entries)} entries, {total} bytes; "

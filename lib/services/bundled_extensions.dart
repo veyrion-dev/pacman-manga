@@ -100,6 +100,7 @@ Future<int> seedBundledExtensions({
       versionCode: b.versionCode,
       path: targetPath,
       bundled: true,
+      iconUrl: b.iconUrl,
       sources: [
         for (final s in b.sources)
           {...s, 'supportsLatest': s['supportsLatest'] ?? true},

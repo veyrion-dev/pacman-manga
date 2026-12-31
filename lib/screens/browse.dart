@@ -171,92 +171,130 @@ class _SourcesTab extends StatelessWidget {
   ) {
     final controller = scope.controller;
     final isPinned = controller.settings.pinnedSourceIds.contains(source.id);
+    void open() => Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SourceBrowseScreen(sourceId: source.id),
+      ),
+    );
+    Widget icon() {
+      final ext = source is ExtensionSource ? source : null;
+      Widget fallback() => Icon(
+        source.id == 'local'
+            ? Icons.folder_rounded
+            : source.id == 'mangadex'
+            ? Icons.menu_book_rounded
+            : Icons.language_rounded,
+        size: 20,
+        color: context.soft.accentInk,
+      );
+      if (ext != null && ext.iconAssetPath.isNotEmpty) {
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(9),
+          child: Image.asset(
+            ext.iconAssetPath,
+            width: 36,
+            height: 36,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => fallback(),
+          ),
+        );
+      }
+      if (ext != null && ext.iconUrl.isNotEmpty) {
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(9),
+          child: Image.network(
+            ext.iconUrl,
+            width: 36,
+            height: 36,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => fallback(),
+          ),
+        );
+      }
+      return fallback();
+    }
+
+    // Compact Mihon-density row; whole row opens the source, the small
+    // action buttons keep their own taps.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+      padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
       child: SoftCard(
-        padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
-        child: Row(
-          children: [
-            SoftSurface(
-              style: SoftStyle.inset,
-              radius: 16,
-              padding: const EdgeInsets.all(11),
-              child: Icon(
-                source.id == 'local'
-                    ? Icons.folder_rounded
-                    : source.id == 'mangadex'
-                    ? Icons.menu_book_rounded
-                    : Icons.language_rounded,
-                size: 22,
-                color: context.soft.accentInk,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    source.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textDirection: TextDirection.ltr,
-                    textAlign: TextAlign.start,
-                    style: const TextStyle(
-                      fontSize: 15.5,
-                      fontWeight: FontWeight.w700,
-                    ),
+        radius: 18,
+        padding: EdgeInsets.zero,
+        child: InkWell(
+          key: ValueKey('source-row-${source.id}'),
+          borderRadius: BorderRadius.circular(18),
+          onTap: open,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(10, 6, 2, 6),
+            child: Row(
+              children: [
+                SizedBox(width: 36, height: 36, child: Center(child: icon())),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        source.name,
+                        maxLines: 2,
+                        softWrap: true,
+                        textDirection: TextDirection.ltr,
+                        textAlign: TextAlign.start,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          height: 1.15,
+                        ),
+                      ),
+                      Text(
+                        source.id == 'local'
+                            ? s.t('على الجهاز', 'On device')
+                            : s.t('إضافة', 'Extension'),
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    source.id == 'local'
-                        ? s.t('على الجهاز', 'On device')
-                        : source.id.startsWith('ext:')
-                        ? s.t('إضافة', 'Extension')
-                        : s.t('مصدر مدمج', 'Built-in source'),
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (source is ExtensionSource)
-              IconButton(
-                icon: const Icon(Icons.settings_outlined),
-                tooltip: s.settings,
-                onPressed: () => _sourcePreferences(context, scope, s, source),
-              ),
-            IconButton(
-              icon: Icon(
-                isPinned ? Icons.push_pin_rounded : Icons.push_pin_outlined,
-              ),
-              tooltip: isPinned ? s.unpin : s.pin,
-              onPressed: () => controller.togglePinSource(source.id),
-            ),
-            IconButton(
-              icon: const Icon(Icons.visibility_off_outlined),
-              tooltip: s.hide,
-              onPressed: () {
-                controller.hideKey(sourceHideKey(source.id));
-                showMessage(
-                  context,
-                  s.t(
-                    'أُخفي ${source.name} — استرجعه من تبويب المخفية',
-                    'Hid ${source.name} — restore it from the Hidden tab',
-                  ),
-                );
-              },
-            ),
-            IconButton(
-              icon: const Icon(Icons.arrow_forward_ios_rounded, size: 18),
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => SourceBrowseScreen(sourceId: source.id),
                 ),
-              ),
+                if (source is ExtensionSource)
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.settings_outlined, size: 20),
+                    tooltip: s.settings,
+                    onPressed: () =>
+                        _sourcePreferences(context, scope, s, source),
+                  ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(
+                    isPinned ? Icons.push_pin_rounded : Icons.push_pin_outlined,
+                    size: 20,
+                  ),
+                  tooltip: isPinned ? s.unpin : s.pin,
+                  onPressed: () => controller.togglePinSource(source.id),
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.visibility_off_outlined, size: 20),
+                  tooltip: s.hide,
+                  onPressed: () {
+                    controller.hideKey(sourceHideKey(source.id));
+                    showMessage(
+                      context,
+                      s.t(
+                        'أُخفي ${source.name} — استرجعه من تبويب المخفية',
+                        'Hid ${source.name} — restore it from the Hidden tab',
+                      ),
+                    );
+                  },
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

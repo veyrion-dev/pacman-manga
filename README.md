@@ -18,6 +18,10 @@
   والمصادر التي ثبت بالاختبار أنها لا تعمل محذوفة، والمصادر المختلطة
   تعمل بإعدادات تصنيف محتوى آمنة افتراضيًا. أي مصدر لا تريده يمكنك
   **إخفاؤه واسترجاعه** في أي وقت من تبويب «المخفية» دون إلغاء تثبيته.
+- **صور سريعة**: كاش أغلفة وصفحات على الجهاز مع ترويسات المصدر،
+  وتحميل صفحات الفصل بالترتيب بحد أقصى 3 صور متوازية. المصادر
+  تظهر بشعاراتها الحقيقية وبأسماء كاملة في صفوف مدمجة تُفتح بضغطة
+  في أي مكان فيها.
 - **بحث عام** في كل المصادر الظاهرة دفعة واحدة، وبحث وتصفح داخل كل مصدر
   (الأشهر، الأحدث)، مع شاشة إعدادات لكل مصدر.
 - **تنزيلات** للقراءة دون اتصال: قائمة انتظار مع إيقاف واستئناف وإلغاء
@@ -117,6 +121,10 @@ stay on your device.
   removed; mixed sources run with safe content-rating defaults. Any
   source you don't want can be **hidden and restored** anytime from the
   Hidden tab, without uninstalling it.
+- **Fast images**: on-device cover/page cache with source headers,
+  chapter pages load in order with at most 3 parallel. Sources show
+  their real logos and full names in compact rows that open on a tap
+  anywhere.
 - **Global search** across all visible sources at once, plus per-source
   popular/latest/search browsing and per-source preference screens.
 - **Downloads** for offline reading: a queue with pause, resume,

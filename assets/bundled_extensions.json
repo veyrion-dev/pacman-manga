@@ -17,9 +17,11 @@
     {
      "id": 1073624495230267708,
      "name": "مانجا العاشق",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://3asq.online"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/manga3asq/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.achymanga",
@@ -34,9 +36,11 @@
     {
      "id": 2311891545723109443,
      "name": "AchyManga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://achymanga.online"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/achymanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.aethonwebcomics",
@@ -51,9 +55,11 @@
     {
      "id": 5210693156893032326,
      "name": "Aethon Webcomics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://aethonwebcomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/aethonwebcomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.akazascans",
@@ -68,9 +74,11 @@
     {
      "id": 8513894820944573933,
      "name": "Akaza Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://akazascans.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/akazascans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.alkhariqun",
@@ -85,9 +93,11 @@
     {
      "id": 7404661068058856786,
      "name": "Alkhariqun",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://skrolls.alkhariqun.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/alkhariqun/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.alphamanga",
@@ -102,9 +112,11 @@
     {
      "id": 370653027333714265,
      "name": "Alpha Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.alpha-manga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/alphamanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.aquamanga",
@@ -119,9 +131,11 @@
     {
      "id": 626267698662819838,
      "name": "Aqua Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://aquamanga.io"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/aquamanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.arcrelight",
@@ -136,9 +150,11 @@
     {
      "id": 6809555026902049727,
      "name": "Arc-Relight",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://arc-relight.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/arcrelight/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.arenascans",
@@ -153,9 +169,11 @@
     {
      "id": 8861274191478178487,
      "name": "Arena Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://arenascan.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/arenascans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.iimanga",
@@ -170,9 +188,11 @@
     {
      "id": 230017529540228175,
      "name": "ARESManga",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://fl-ares.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/iimanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.arknightscomics",
@@ -187,9 +207,11 @@
     {
      "id": 5973713386239249589,
      "name": "Arknights Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://arknights.global"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/arknightscomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.artlapsa",
@@ -204,9 +226,11 @@
     {
      "id": 734404203508686053,
      "name": "Art Lapsa",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://artlapsa.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/artlapsa/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.arvenscansnet",
@@ -221,9 +245,11 @@
     {
      "id": 640484333556017983,
      "name": "Arven Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://arventoons.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/arvenscansnet/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.asmotoon",
@@ -238,9 +264,11 @@
     {
      "id": 2076371496779298312,
      "name": "Asmodeus Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://asmotoon.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/asmotoon/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.assortedscans",
@@ -255,9 +283,11 @@
     {
      "id": 8088090686762347480,
      "name": "Assorted Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://assortedscans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/assortedscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.asterscans",
@@ -272,9 +302,11 @@
     {
      "id": 1931493862544259486,
      "name": "Aster Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://asterscans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/asterscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.asurascans",
@@ -289,9 +321,11 @@
     {
      "id": 6247824327199706550,
      "name": "Asura Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://asurascans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/asurascans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.athreascans",
@@ -306,9 +340,11 @@
     {
      "id": 427734044452073936,
      "name": "Athrea Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://athreascans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/athreascans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.atsumaru",
@@ -323,9 +359,11 @@
     {
      "id": 2327480808438768017,
      "name": "Atsumaru",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://atsu.moe"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/atsumaru/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.aurora",
@@ -340,9 +378,11 @@
     {
      "id": 9148518200946142514,
      "name": "Aurora",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://comicaurora.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/aurora/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.azora",
@@ -357,9 +397,11 @@
     {
      "id": 2482399499047903203,
      "name": "Azora",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://azorafly.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/azora/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.baetoon",
@@ -374,9 +416,11 @@
     {
      "id": 6907136690809864188,
      "name": "Baetoon",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://baetoon.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/baetoon/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.bakkin",
@@ -391,9 +435,11 @@
     {
      "id": 2005076600562293471,
      "name": "Bakkin",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://bakkin.moe/reader/"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/lib-multisrc/bakkin/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.bbato",
@@ -408,9 +454,11 @@
     {
      "id": 1678128543826757763,
      "name": "Bbato",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://bato1.co.uk"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/bbato/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.broccolisoup",
@@ -425,9 +473,11 @@
     {
      "id": 2175678633501332475,
      "name": "Broccoli Soup",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://politeandgood.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/broccolisoup/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.bunmanga",
@@ -442,9 +492,11 @@
     {
      "id": 5944672760629857205,
      "name": "Bun Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://bunmanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/bunmanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.es.capibaratraductor",
@@ -459,9 +511,11 @@
     {
      "id": 8394685727969585479,
      "name": "CapybaraTranslator",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://capybaratranslator.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/capibaratraductor/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.characterdesignreferences",
@@ -476,9 +530,11 @@
     {
      "id": 2016619251694025505,
      "name": "Character Design References",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://characterdesignreferences.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/characterdesignreferences/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.clanmanhwa",
@@ -493,9 +549,11 @@
     {
      "id": 5510574955012226010,
      "name": "ClanManhwa",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.clanmanhwa.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/clanmanhwa/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.clonemanga",
@@ -510,9 +568,11 @@
     {
      "id": 5740849136135469941,
      "name": "Clone Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manga.clone-army.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/clonemanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.cloudinsect",
@@ -527,14 +587,17 @@
     {
      "id": 2636590127264722226,
      "name": "CloudInsect",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://cloudinsect.com"
     },
     {
      "id": 6134198763572776095,
      "name": "CloudInsect",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://cloudinsect.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/cloudinsect/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.clowncorps",
@@ -549,9 +612,11 @@
     {
      "id": 285164574089229147,
      "name": "Clown Corps",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://clowncorps.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/clowncorps/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.cocomic",
@@ -566,9 +631,11 @@
     {
      "id": 3544369893051520689,
      "name": "Cocomic",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://cocomic.co"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/cocomic/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.coda",
@@ -583,9 +650,11 @@
     {
      "id": 8095432978075808698,
      "name": "CODA",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://coda-cj.jp"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/coda/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.collectedcurios",
@@ -600,9 +669,11 @@
     {
      "id": 1896428900030795228,
      "name": "Collected Curios",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.collectedcurios.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/collectedcurios/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.colorizedmangas",
@@ -617,9 +688,11 @@
     {
      "id": 2348696469980851942,
      "name": "Colorized Mangas",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://colorizedmangas.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/colorizedmangas/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.comicasura",
@@ -634,9 +707,11 @@
     {
      "id": 499082788596590240,
      "name": "Comic Asura",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://comicasura.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/comicasura/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.comicverse",
@@ -651,9 +726,11 @@
     {
      "id": 7487319247633385575,
      "name": "Comic Verse",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://arcomixverse.blogspot.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/comicverse/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.comichubfree",
@@ -668,9 +745,11 @@
     {
      "id": 2310489567413492709,
      "name": "ComicHubFree",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://comichubfree.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/comichubfree/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.comicimanga",
@@ -685,9 +764,11 @@
     {
      "id": 2508161185079893589,
      "name": "Comici Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manga.comici.jp"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/comicimanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.comicklive",
@@ -702,9 +783,11 @@
     {
      "id": 4972933717624256217,
      "name": "Comick (Unoriginal)",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://comick.live"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/comicklive/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.comicland",
@@ -719,9 +802,11 @@
     {
      "id": 6347123306532384776,
      "name": "ComicLand",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://comicland.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/comicland/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.comicomoe",
@@ -736,14 +821,17 @@
     {
      "id": 5086884720719915296,
      "name": "Comico.moe",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://comico.moe"
     },
     {
      "id": 3559700891137241617,
      "name": "Comico.moe",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://comico.moe"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/comicomoe/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.comicsgate",
@@ -758,9 +846,11 @@
     {
      "id": 8305275160230214656,
      "name": "ComicsGate",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://www.comicsgate.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/comicsgate/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.comicskingdom",
@@ -775,9 +865,11 @@
     {
      "id": 3350274514125477391,
      "name": "Comics Kingdom",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://wp.comicskingdom.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/comicskingdom/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.comikey",
@@ -792,9 +884,11 @@
     {
      "id": 2769857481066602061,
      "name": "Comikey",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://comikey.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/comikey/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.comizy",
@@ -809,9 +903,11 @@
     {
      "id": 7716662751992549719,
      "name": "Comizy",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://comizy.io"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/comizy/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.commitstrip",
@@ -826,9 +922,11 @@
     {
      "id": 5328240584854276436,
      "name": "Commit Strip",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.commitstrip.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/commitstrip/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.complexbowler",
@@ -843,9 +941,11 @@
     {
      "id": 6359307016277841551,
      "name": "Complex Bowler",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://complexbowler.neocities.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/complexbowler/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.coolmic",
@@ -860,9 +960,11 @@
     {
      "id": 5279120461134453793,
      "name": "Coolmic",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://coolmic.me"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/coolmic/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.explosm",
@@ -877,9 +979,11 @@
     {
      "id": 491094567635736188,
      "name": "Cyanide & Happiness",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://explosm.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/explosm/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.cyrisia",
@@ -894,9 +998,11 @@
     {
      "id": 6453616087790682125,
      "name": "Cyrisia",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://cyrisia.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/cyrisia/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.d9comics",
@@ -911,9 +1017,11 @@
     {
      "id": 8402307151004919938,
      "name": "D9 Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://d9comics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/d9comics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.dankefurslesen",
@@ -928,9 +1036,11 @@
     {
      "id": 370316150648855996,
      "name": "Danke fürs Lesen",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://danke.moe"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/dankefurslesen/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.darklegacycomics",
@@ -945,9 +1055,11 @@
     {
      "id": 1650720534254409337,
      "name": "Dark Legacy Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.darklegacycomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/darklegacycomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.darkscience",
@@ -962,9 +1074,11 @@
     {
      "id": 2059482759352416637,
      "name": "Dark Science",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://dresdencodak.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/darkscience/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.darthsdroids",
@@ -979,9 +1093,11 @@
     {
      "id": 1395072850055110585,
      "name": "Darths & Droids",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.darthsanddroids.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/darthsdroids/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.dashtoon",
@@ -996,9 +1112,11 @@
     {
      "id": 5660868393218262003,
      "name": "Dashtoon",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://dashtoon.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/dashtoon/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.dbnewhope",
@@ -1013,9 +1131,11 @@
     {
      "id": 909008906078523978,
      "name": "DB New Hope",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://dbnewhope.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/dbnewhope/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.dcuniverseinfinite",
@@ -1030,9 +1150,11 @@
     {
      "id": 3029240658650136439,
      "name": "DC Universe Infinite",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.dcuniverseinfinite.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/dcuniverseinfinite/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.deathtollscans",
@@ -1047,9 +1169,11 @@
     {
      "id": 4722346859737894698,
      "name": "Death Toll Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://reader.deathtollscans.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/deathtollscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.decadencescans",
@@ -1064,9 +1188,11 @@
     {
      "id": 7432245132662185058,
      "name": "Decadence Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://reader.decadencescans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/decadencescans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.despairmanga",
@@ -1081,9 +1207,11 @@
     {
      "id": 886527590434722171,
      "name": "Despair Manga",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://despair-world.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/despairmanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.deviantart",
@@ -1098,9 +1226,11 @@
     {
      "id": 5211324870873630158,
      "name": "DeviantArt",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://www.deviantart.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/deviantart/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.digimonweb",
@@ -1115,9 +1245,11 @@
     {
      "id": 8468605053315567898,
      "name": "Digimon Web",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://digimon.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/digimonweb/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.dilar",
@@ -1132,9 +1264,11 @@
     {
      "id": 7634600808243438399,
      "name": "Dilar",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://dilar.tube"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/dilar/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.divascans",
@@ -1149,9 +1283,11 @@
     {
      "id": 3513996752712952755,
      "name": "Diva Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://divascans.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/divascans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.dragonballmultiverse",
@@ -1166,14 +1302,17 @@
     {
      "id": 5855032551259176250,
      "name": "Dragon Ball Multiverse",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.dragonball-multiverse.com"
     },
     {
      "id": 3744905183009204736,
      "name": "Dragon Ball Multiverse",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://www.dragonball-multiverse.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/dragonballmultiverse/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.drakescans",
@@ -1188,9 +1327,11 @@
     {
      "id": 7298341958704597260,
      "name": "Drake Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://drakecomic.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/drakescans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.ebookrenta",
@@ -1205,9 +1346,11 @@
     {
      "id": 8412178155364465470,
      "name": "EbookRenta",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.ebookrenta.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/ebookrenta/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.egscomics",
@@ -1222,9 +1365,11 @@
     {
      "id": 6631281276194159210,
      "name": "El Goonish Shive",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.egscomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/egscomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.elanschool",
@@ -1239,9 +1384,11 @@
     {
      "id": 6159323532820101296,
      "name": "Elan School",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://elan.school"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/elanschool/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.elftoon",
@@ -1256,9 +1403,11 @@
     {
      "id": 7881856136524765210,
      "name": "Elf Toon",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://elftoon.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/elftoon/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.emaqi",
@@ -1273,9 +1422,11 @@
     {
      "id": 3383118804501081522,
      "name": "emaqi",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://emaqi.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/emaqi/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.eshadow",
@@ -1290,9 +1441,11 @@
     {
      "id": 8617573161604126293,
      "name": "EShadow",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://shadowss.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/eshadow/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.evascans",
@@ -1307,9 +1460,11 @@
     {
      "id": 1911019612901009263,
      "name": "Eva Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://evascans.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/evascans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.existentialcomics",
@@ -1324,9 +1479,11 @@
     {
      "id": 684582342346256208,
      "name": "Existential Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://existentialcomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/existentialcomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.extrafabulouscomics",
@@ -1341,9 +1498,11 @@
     {
      "id": 633679469952676219,
      "name": "Extra Fabulous Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.extrafabulouscomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/extrafabulouscomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.fanon",
@@ -1358,9 +1517,11 @@
     {
      "id": 8108607646357975667,
      "name": "Fanon",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.fanon.co"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/fanon/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.fastestmanga",
@@ -1375,14 +1536,17 @@
     {
      "id": 2159341238645919191,
      "name": "Fastest Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.fastestmanga.com/en"
     },
     {
      "id": 8174656475860495815,
      "name": "Fastest Manga",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://www.fastestmanga.com/ar"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/fastestmanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.fropi",
@@ -1397,9 +1561,11 @@
     {
      "id": 2370228991502152715,
      "name": "Fropi",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://fropi.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/fropi/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.gakamangas",
@@ -1414,9 +1580,11 @@
     {
      "id": 5246625723235112128,
      "name": "GakaMangas",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://gakamangas.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/gakamangas/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.suryascans",
@@ -1431,9 +1599,11 @@
     {
      "id": 1061713767402958340,
      "name": "Genz Toons",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://genztoons.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/genztoons/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.gocomics",
@@ -1448,9 +1618,11 @@
     {
      "id": 5960491017424675036,
      "name": "GoComics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.gocomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/gocomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.goda",
@@ -1465,9 +1637,11 @@
     {
      "id": 4273874799952447458,
      "name": "Goda",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manhuascans.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/lib-multisrc/goda/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.gwtb",
@@ -1482,9 +1656,11 @@
     {
      "id": 4006397036545425884,
      "name": "Gone with the Blastwave",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.blastwave-comic.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/gwtb/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.grabberzone",
@@ -1499,9 +1675,11 @@
     {
      "id": 7008887237419113673,
      "name": "Grabber Zone",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://grabber.zone"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/grabberzone/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.grrlpower",
@@ -1516,9 +1694,11 @@
     {
      "id": 1991252499508931836,
      "name": "Grrl Power Comic",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.grrlpowercomic.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/grrlpower/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.gunnerkriggcourt",
@@ -1533,9 +1713,11 @@
     {
      "id": 6036325841864340105,
      "name": "Gunnerkrigg Court",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.gunnerkrigg.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/gunnerkriggcourt/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.guya",
@@ -1550,9 +1732,11 @@
     {
      "id": 4637971935551651734,
      "name": "Guya",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://guya.cubari.moe"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/guya/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.hachirumi",
@@ -1567,9 +1751,11 @@
     {
      "id": 593241987912872030,
      "name": "Hachirumi",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://hachirumi.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/hachirumi/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.harimangacouk",
@@ -1584,9 +1770,11 @@
     {
      "id": 8911626613728790952,
      "name": "HariManga.co.uk",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.harimanga.co.uk"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/harimangacouk/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.historyofhyrule",
@@ -1601,9 +1789,11 @@
     {
      "id": 1995287596306677267,
      "name": "History of Hyrule",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://historyofhyrule.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/historyofhyrule/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.infernalvoidscans",
@@ -1618,9 +1808,11 @@
     {
      "id": 6311653253665366075,
      "name": "Hive Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://hivetoons.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/hivescans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.hizomanga",
@@ -1635,9 +1827,11 @@
     {
      "id": 4177563748162518441,
      "name": "Hizo Manga",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://hizomanga.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/hizomanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.hniscantrad",
@@ -1652,9 +1846,11 @@
     {
      "id": 4972198006998831006,
      "name": "HNI-Scantrad",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://hni-scantrad.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/hniscantrad/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.holonometria",
@@ -1669,9 +1865,11 @@
     {
      "id": 1334492919632049277,
      "name": "HOLONOMETRIA",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://holoearth.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/holonometria/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.honeytoon",
@@ -1686,9 +1884,11 @@
     {
      "id": 1063521896373496908,
      "name": "Honeytoon",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://honeytoon.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/honeytoon/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.honkaiimpact",
@@ -1703,9 +1903,11 @@
     {
      "id": 5652636928388608981,
      "name": "Honkai Impact 3rd",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manga.honkaiimpact3.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/honkaiimpact/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.hyakuro",
@@ -1720,9 +1922,11 @@
     {
      "id": 4981643024311726529,
      "name": "Hyakuro Translations",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://hyakuro.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/hyakuro/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.hypercomic",
@@ -1737,9 +1941,11 @@
     {
      "id": 793310137619152855,
      "name": "HYPERCOMIC",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://play.hypercomic.io"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/hypercomic/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.ithinkilikeyou",
@@ -1754,9 +1960,11 @@
     {
      "id": 8934072178713434939,
      "name": "I Think I Like You",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://ithinkilikeyou.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/ithinkilikeyou/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.indianmanga",
@@ -1771,9 +1979,11 @@
     {
      "id": 1782656309075563584,
      "name": "IndianManga",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://indianmanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/indianmanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.infinitescan",
@@ -1788,9 +1998,11 @@
     {
      "id": 8292631754651560785,
      "name": "Infinite-Scan",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.infinite-scan.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/infinitescan/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.inkora",
@@ -1805,9 +2017,11 @@
     {
      "id": 3924688286823005722,
      "name": "Inkora",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://inkora.spacely.tech"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/inkora/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.inkrush",
@@ -1822,9 +2036,11 @@
     {
      "id": 5752324338174300074,
      "name": "Inkwell",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://inkwelt.xyz"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/inkrush/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.internetarchive",
@@ -1839,9 +2055,11 @@
     {
      "id": 1829328537302010998,
      "name": "Internet Archive",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://archive.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/internetarchive/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.iromanga",
@@ -1856,9 +2074,11 @@
     {
      "id": 7441511735692249553,
      "name": "Iro Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://iromanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/iromanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.jnovel",
@@ -1873,9 +2093,11 @@
     {
      "id": 2482510125735992610,
      "name": "J-Novel",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://j-novel.club"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/jnovel/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.jagodibuja",
@@ -1890,9 +2112,11 @@
     {
      "id": 5211085235074917460,
      "name": "Jago Dibuja",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://jagodibuja.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/jagodibuja/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kaijimangaonline",
@@ -1907,9 +2131,11 @@
     {
      "id": 4534836110470234374,
      "name": "Kaiji Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://w9.kaijimanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kaijimangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kaliscansorg",
@@ -1924,9 +2150,11 @@
     {
      "id": 1879005209022234038,
      "name": "KaliScans.org (unoriginal)",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://kaliscans.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kaliscansorg/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kappabeast",
@@ -1941,9 +2169,11 @@
     {
      "id": 2598579144085032375,
      "name": "Kappa Beast",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://kappabeast.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kappabeast/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.karhscans",
@@ -1958,14 +2188,17 @@
     {
      "id": 895722086309547224,
      "name": "Karh Scans",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://karh.org"
     },
     {
      "id": 5148381288559705053,
      "name": "Karh Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://karh.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/karhscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kaynscans",
@@ -1980,9 +2213,11 @@
     {
      "id": 6622233282902198923,
      "name": "Kayn Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://kaynscans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kaynscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.keenspot",
@@ -1997,9 +2232,11 @@
     {
      "id": 3133607736276627986,
      "name": "Keenspot TwoKinds",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://twokinds.keenspot.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/keenspot/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kemonocafe",
@@ -2014,9 +2251,11 @@
     {
      "id": 8676020771282634711,
      "name": "Kemono Café",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://kemono.cafe"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kemonocafe/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kensscan",
@@ -2031,9 +2270,11 @@
     {
      "id": 8764527828239838961,
      "name": "Kensscan",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://kensscan.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kensscan/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.keroscans",
@@ -2048,9 +2289,11 @@
     {
      "id": 7842256049285233541,
      "name": "KeroScans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://keroscans.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/keroscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kewnscans",
@@ -2065,9 +2308,11 @@
     {
      "id": 2816768640766208312,
      "name": "Kewn Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://kewnscans.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kewnscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.killsixbilliondemons",
@@ -2082,9 +2327,11 @@
     {
      "id": 5520021760150818261,
      "name": "KillSixBillionDemons",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://killsixbilliondemons.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/killsixbilliondemons/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kingofshojo",
@@ -2099,9 +2346,11 @@
     {
      "id": 9153097368891994905,
      "name": "King of Shojo",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://kingofshojo.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kingofshojo/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kitsunedawn",
@@ -2116,9 +2365,11 @@
     {
      "id": 7739452864322240494,
      "name": "Kitsune Dawn",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://kitsunedawn.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kitsunedawn/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kodansha",
@@ -2133,9 +2384,11 @@
     {
      "id": 8879500923091081231,
      "name": "Kodansha",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://kodansha.us"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kodansha/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.kodokustudio",
@@ -2150,9 +2403,11 @@
     {
      "id": 4730948540511990292,
      "name": "Kodoku Studio",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://kodokustudio.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/kodokustudio/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.komix",
@@ -2167,9 +2422,11 @@
     {
      "id": 6862842453918709699,
      "name": "Komix",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://komix.to"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/komix/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kunmangaonline",
@@ -2184,9 +2441,11 @@
     {
      "id": 7947062020376654174,
      "name": "Kun Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.kunmanga.online"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kunmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kunmangacouk",
@@ -2201,9 +2460,11 @@
     {
      "id": 2059091935143168125,
      "name": "KunManga.co.uk",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.kunmanga.co.uk"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kunmangacouk/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.kuramanga",
@@ -2218,9 +2479,11 @@
     {
      "id": 7076475127850729187,
      "name": "KuraManga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://kuramanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/kuramanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.lazymonkiscans",
@@ -2235,9 +2498,11 @@
     {
      "id": 7621495388133559436,
      "name": "Lazy Monki Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://lazy-monki-scans.netlify.app"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/lazymonkiscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.leagueoflegends",
@@ -2252,9 +2517,11 @@
     {
      "id": 5421383187922044761,
      "name": "League of Legends",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://universe.leagueoflegends.com/en_us/comic/"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/leagueoflegends/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.lemoon",
@@ -2269,9 +2536,11 @@
     {
      "id": 2363849104410739815,
      "name": "Lemoon",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://lemoon.io"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/lemoon/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.leslievictims",
@@ -2286,9 +2555,11 @@
     {
      "id": 1228130671216317629,
      "name": "Leslie&Victims",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://leslie-victims.pages.dev"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/leslievictims/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.lezhincomics",
@@ -2303,9 +2574,11 @@
     {
      "id": 2387624497296551118,
      "name": "Lezhin Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.lezhinus.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/lezhincomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.likemangas",
@@ -2320,9 +2593,11 @@
     {
      "id": 4293927860953736460,
      "name": "LikeMangas (unoriginal)",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://likemangas.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/likemangas/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.lilymanga",
@@ -2337,9 +2612,11 @@
     {
      "id": 4480996639887718467,
      "name": "Lily Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://lilymanga.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/lilymanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.loadingartist",
@@ -2354,9 +2631,11 @@
     {
      "id": 1555415289901855998,
      "name": "Loading Artist",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://loadingartist.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/loadingartist/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.lolobun",
@@ -2371,9 +2650,11 @@
     {
      "id": 5291930108967632324,
      "name": "LoLoBun",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.lolobun.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/lolobun/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.lonertranslations",
@@ -2388,9 +2669,11 @@
     {
      "id": 323105186892383931,
      "name": "Loner Translations",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://loner-tl.blogspot.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/lonertranslations/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.luascans",
@@ -2405,9 +2688,11 @@
     {
      "id": 972271455406675873,
      "name": "Lua Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://luacomic.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/luascans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.luminaretranslations",
@@ -2422,9 +2707,11 @@
     {
      "id": 1698654724978495521,
      "name": "Luminare Translations",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://luminaretranslations.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/luminaretranslations/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.lunaranime",
@@ -2439,14 +2726,17 @@
     {
      "id": 5813468393870703615,
      "name": "Lunar Manga",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://lunarx.cz"
     },
     {
      "id": 7328677245254276970,
      "name": "Lunar Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://lunarx.cz"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/lunaranime/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.luxmanga",
@@ -2461,9 +2751,11 @@
     {
      "id": 9066204719461145317,
      "name": "LuxManga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://luxmanhwa.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/luxmanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.madarascans",
@@ -2478,9 +2770,11 @@
     {
      "id": 9025563662441338944,
      "name": "Madara Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://madarascans.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/madarascans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.magicaltranslators",
@@ -2495,9 +2789,11 @@
     {
      "id": 4033172788130537982,
      "name": "Magical Translators",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mahoushoujobu.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/magicaltranslators/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.magusmanga",
@@ -2512,9 +2808,11 @@
     {
      "id": 1589747287364201069,
      "name": "Magus Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://magustoon.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/magusmanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.mangaailand",
@@ -2529,9 +2827,11 @@
     {
      "id": 7109397520501699498,
      "name": "Manga Ai Land",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://manga-ai-land.blogspot.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangaailand/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.mangaball",
@@ -2546,14 +2846,17 @@
     {
      "id": 5763592680824441822,
      "name": "Manga Ball",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://mangaball.net"
     },
     {
      "id": 1448906013733277368,
      "name": "Manga Ball",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangaball.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangaball/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.mangaclub",
@@ -2568,14 +2871,17 @@
     {
      "id": 224439213405552464,
      "name": "Manga Club",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://www.mangaclub.net"
     },
     {
      "id": 2120743680974118208,
      "name": "Manga Club",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.mangaclub.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangaclub/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangadass",
@@ -2590,9 +2896,11 @@
     {
      "id": 5571661567325096882,
      "name": "Manga Dass",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangadass.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangadass/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangademon",
@@ -2607,9 +2915,11 @@
     {
      "id": 2900023289777642714,
      "name": "Manga Demon",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://demonicscans.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangademon/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangadistrict",
@@ -2624,9 +2934,11 @@
     {
      "id": 2964723819258267786,
      "name": "Manga District",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangadistrict.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangadistrict/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.mangadraft",
@@ -2641,9 +2953,11 @@
     {
      "id": 6866320578550428692,
      "name": "MangaDraft",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://www.mangadraft.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadraft/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.mangaorigin",
@@ -2658,9 +2972,11 @@
     {
      "id": 4359631801518093704,
      "name": "Manga Origin",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://teammangaorigin.blogspot.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangaorigin/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.mangapluscreators",
@@ -2675,9 +2991,11 @@
     {
      "id": 4994699950662723787,
      "name": "MANGA Plus Creators by SHUEISHA",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangaplus-creators.jp"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangapluscreators/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.mangaplustv",
@@ -2692,9 +3010,11 @@
     {
      "id": 8305105082034743630,
      "name": "MANGA Plus TV (unoriginal)",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangaplus.shueisha.tv"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangaplustv/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangauno",
@@ -2709,9 +3029,11 @@
     {
      "id": 4237239660432093896,
      "name": "Manga.uno",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manga.uno"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangauno/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.mangaar",
@@ -2726,9 +3048,11 @@
     {
      "id": 262751737011215494,
      "name": "مانغا عربي",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://mangaar.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangaar/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangabat",
@@ -2743,9 +3067,11 @@
     {
      "id": 4215511432986138970,
      "name": "Mangabat",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.mangabats.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangabat/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangablaze",
@@ -2760,9 +3086,11 @@
     {
      "id": 6145388266378605164,
      "name": "MangaBlaze",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangablaze.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangablaze/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangabolt",
@@ -2777,9 +3105,11 @@
     {
      "id": 2479028501198536052,
      "name": "MangaBolt",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangabolt.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangabolt/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangacherri",
@@ -2794,9 +3124,11 @@
     {
      "id": 9127501903906189261,
      "name": "MangaCherri",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangacherri.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangacherri/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangack",
@@ -2811,9 +3143,11 @@
     {
      "id": 7208855238528281651,
      "name": "Mangack",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangack.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangack/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.mangacloud",
@@ -2828,9 +3162,11 @@
     {
      "id": 1630897072449336068,
      "name": "MangaCloud",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://mangacloud.online"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangacloud/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangade",
@@ -2845,9 +3181,11 @@
     {
      "id": 3447999145778061665,
      "name": "MangaDE",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangade.io"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangade/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.mangadex",
@@ -2862,19 +3200,23 @@
     {
      "id": 6404943692147160087,
      "name": "MangaDex",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://mangadex.org"
     },
     {
      "id": 3339599426223341161,
      "name": "MangaDex",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://mangadex.org"
     },
     {
      "id": 2499283573021220255,
      "name": "MangaDex",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangadex.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadex/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.mangadna",
@@ -2889,14 +3231,17 @@
     {
      "id": 5181311401760417052,
      "name": "MangaDNA",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangadna.com"
     },
     {
      "id": 6255493077716027174,
      "name": "MangaDNA",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://mangadna.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangadna/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangafreak",
@@ -2911,9 +3256,11 @@
     {
      "id": 1201694572804778862,
      "name": "Mangafreak",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww3.mangafreak.me"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangafreak/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangarawclub",
@@ -2928,9 +3275,11 @@
     {
      "id": 734865402529567092,
      "name": "MangaGeko",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.mgeko.cc"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangarawclub/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangabuddy",
@@ -2945,9 +3294,11 @@
     {
      "id": 5020395055978987501,
      "name": "MangaK",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangak.io"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangabuddy/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangakakalot",
@@ -2962,9 +3313,11 @@
     {
      "id": 2528986671771677900,
      "name": "Mangakakalot",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.mangagoku.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangakakalot/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangakatana",
@@ -2979,9 +3332,11 @@
     {
      "id": 3170561626848540385,
      "name": "MangaKatana",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangakatana.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangakatana/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.rawkumame",
@@ -2996,9 +3351,11 @@
     {
      "id": 5509878196968851775,
      "name": "MangaMachina",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangamachina.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/rawkumame/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangamikan",
@@ -3013,9 +3370,11 @@
     {
      "id": 6285849454370177738,
      "name": "MangaMikan (unoriginal)",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangamikan.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangamikan/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.manganow",
@@ -3030,9 +3389,11 @@
     {
      "id": 855054225815309342,
      "name": "MangaNow",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manganow.to"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manganow/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangapill",
@@ -3047,9 +3408,11 @@
     {
      "id": 8448310129093543312,
      "name": "MangaPill",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangapill.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangapill/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.mangarabi",
@@ -3064,9 +3427,11 @@
     {
      "id": 3769621183183611390,
      "name": "Mangarabi",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://mangarabi.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangarabi/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangastash",
@@ -3081,9 +3446,11 @@
     {
      "id": 5621160175015051314,
      "name": "Mangastash",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangastash.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangastash/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.mangaswat",
@@ -3098,9 +3465,11 @@
     {
      "id": 7657007209499352344,
      "name": "MangaSwat",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://meshmanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangaswat/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.mangataro",
@@ -3115,9 +3484,11 @@
     {
      "id": 8358097306709528603,
      "name": "MangaTaro",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangataro.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangataro/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mangatellers",
@@ -3132,9 +3503,11 @@
     {
      "id": 3478835885302345699,
      "name": "Mangatellers",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://reader.mangatellers.gr"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mangatellers/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.mangatik",
@@ -3149,9 +3522,11 @@
     {
      "id": 7080835850401649994,
      "name": "MangaTik",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://mangatik.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangatik/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.mangatime",
@@ -3166,9 +3541,11 @@
     {
      "id": 215553151312092548,
      "name": "MangaTime",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://mangatime.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangatime/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.mangatoon",
@@ -3183,14 +3560,17 @@
     {
      "id": 4795663388852759880,
      "name": "MangaToon (Limited)",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangatoon.mobi"
     },
     {
      "id": 1468518519731863485,
      "name": "MangaToon (Limited)",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://ar.mangatoon.mobi"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mangatoon/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.mangatuk",
@@ -3205,9 +3585,11 @@
     {
      "id": 6924751245735287034,
      "name": "MangaTuk",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://mangatuk.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/mangatuk/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.manhatok",
@@ -3222,9 +3604,11 @@
     {
      "id": 743599002989616408,
      "name": "Manhatok",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://manhatok.blogspot.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/manhatok/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.manhuahot",
@@ -3239,9 +3623,11 @@
     {
      "id": 7638481723868333116,
      "name": "ManhuaHot",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manhuahot.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhuahot/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.manhuaplusorg",
@@ -3256,9 +3642,11 @@
     {
      "id": 5075089422240578347,
      "name": "ManhuaPlus (Unoriginal)",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manhuaplus.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhuaplusorg/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.manhuaplustop",
@@ -3273,9 +3661,11 @@
     {
      "id": 8481144117764948107,
      "name": "ManhuaPlus.top",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manhuaplus.top"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhuaplustop/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.manhuatop",
@@ -3290,9 +3680,11 @@
     {
      "id": 1903782575226230108,
      "name": "ManhuaTop",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manhuatop.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhuatop/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.manhuausunoriginal",
@@ -3307,9 +3699,11 @@
     {
      "id": 2037138148945354088,
      "name": "ManhuaUS (Unoriginal)",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manhuaus.club"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhuausunoriginal/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.manhwabuddy",
@@ -3324,9 +3718,11 @@
     {
      "id": 397029358682805931,
      "name": "ManhwaBuddy",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manhwabuddy.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhwabuddy/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.manhwaddict",
@@ -3341,9 +3737,11 @@
     {
      "id": 562792527363909585,
      "name": "Manhwaddict",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manhwaddict.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhwaddict/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.manhwaclan",
@@ -3358,9 +3756,11 @@
     {
      "id": 3313733609433811176,
      "name": "ManhwaFan",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.manhwafan.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhwafan/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.manhwagalaxy",
@@ -3375,9 +3775,11 @@
     {
      "id": 7576857265985588198,
      "name": "ManhwaGalaxy",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manhwagalaxy.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhwagalaxy/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.manhwaonline",
@@ -3392,9 +3794,11 @@
     {
      "id": 6460882153975501439,
      "name": "ManhwaOnline",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manhwaonline.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhwaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.manhwaz",
@@ -3409,9 +3813,11 @@
     {
      "id": 651625426989893977,
      "name": "ManhwaZ",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manhwaz.cc"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/manhwaz/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.manta",
@@ -3426,9 +3832,11 @@
     {
      "id": 8753096034341798862,
      "name": "Manta",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manta.net/en"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/manta/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.mayotune",
@@ -3443,9 +3851,11 @@
     {
      "id": 1480743237782384863,
      "name": "MayoTune",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mayochuu.xyz"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/mayotune/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.megatokyo",
@@ -3460,9 +3870,11 @@
     {
      "id": 2609498548705590664,
      "name": "Megatokyo",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://megatokyo.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/megatokyo/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mistscans",
@@ -3477,9 +3889,11 @@
     {
      "id": 5732165121603348598,
      "name": "Mist Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mistscans.to"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mistscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.monochromescans",
@@ -3494,9 +3908,11 @@
     {
      "id": 6808348229250819000,
      "name": "Monochrome Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://manga.d34d.one"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/lib-multisrc/monochrome/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.murim",
@@ -3511,9 +3927,11 @@
     {
      "id": 4966914277555229831,
      "name": "Murim",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://murim-manga.blogspot.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/murim/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.mymangalist",
@@ -3528,9 +3946,11 @@
     {
      "id": 623462228636558691,
      "name": "MyMangaList",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www5.mymangalist.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/mymangalist/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.neonichiban",
@@ -3545,9 +3965,11 @@
     {
      "id": 4552214939770602627,
      "name": "Neon Ichiban",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://neonichiban.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/neonichiban/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.nexcomic",
@@ -3562,9 +3984,11 @@
     {
      "id": 3024771939240549070,
      "name": "NexComic",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://nexcomic.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/nexcomic/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.nijitranslations",
@@ -3579,9 +4003,11 @@
     {
      "id": 2102294221965772686,
      "name": "Niji Translations",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://niji-translations.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/nijitranslations/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.ninkocomics",
@@ -3596,9 +4022,11 @@
     {
      "id": 6441436063565688111,
      "name": "Ninko Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ninkocomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/ninkocomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.novatoon",
@@ -3613,9 +4041,11 @@
     {
      "id": 3254222168243176446,
      "name": "Novatoon",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://novatoon.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/novatoon/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.nuviatoon",
@@ -3630,9 +4060,11 @@
     {
      "id": 9071935154458913856,
      "name": "Nuvia Toon",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://nuviatoon.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/nuviatoon/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.nuxscans",
@@ -3647,9 +4079,11 @@
     {
      "id": 5854986367394591788,
      "name": "Nux Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://nuxscans-comics.blogspot.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/nuxscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.nyanukafe",
@@ -3664,9 +4098,11 @@
     {
      "id": 3025454996745441538,
      "name": "Nyanu Kafe",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://nyanukafe.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/nyanukafe/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.nyraxmanga",
@@ -3681,9 +4117,11 @@
     {
      "id": 475657908968876226,
      "name": "Nyrax Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://nyraxmanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/nyraxmanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.nyxscans",
@@ -3698,9 +4136,11 @@
     {
      "id": 419822582289753882,
      "name": "Nyx Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://nyxscans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/nyxscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.otranslations",
@@ -3715,9 +4155,11 @@
     {
      "id": 8863679261776988936,
      "name": "O Translations",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://otl.moe"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/otranslations/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.ocecomic",
@@ -3732,9 +4174,11 @@
     {
      "id": 2461381064825938556,
      "name": "OceComic",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ocecomic.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/ocecomic/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.oduto",
@@ -3749,9 +4193,11 @@
     {
      "id": 1862668423724227387,
      "name": "Oduto",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://nb19u.blogspot.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/oduto/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.azuki",
@@ -3766,9 +4212,11 @@
     {
      "id": 8195282477201261072,
      "name": "Omoi",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.omoi.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/omoi/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.onepiecefans",
@@ -3783,9 +4231,11 @@
     {
      "id": 6602141352900990132,
      "name": "One Piece Fans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://one-piece-fans2.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/onepiecefans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.onepunchmanonline",
@@ -3800,9 +4250,11 @@
     {
      "id": 897097334505121559,
      "name": "One Punch Man Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://w21.1punchman.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/onepunchmanonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.onma",
@@ -3817,9 +4269,11 @@
     {
      "id": 335499577904379512,
      "name": "مانجا اون لاين",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://www.onma.me"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/onma/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.oots",
@@ -3834,9 +4288,11 @@
     {
      "id": 6973362428290892964,
      "name": "The Order Of The Stick (OOTS)",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.giantitp.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/oots/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.orionscans",
@@ -3851,9 +4307,11 @@
     {
      "id": 7776050777496310004,
      "name": "Orion Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://orion-scans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/orionscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.oriyami",
@@ -3868,9 +4326,11 @@
     {
      "id": 3786594066286839843,
      "name": "OriYami",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://oriyami.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/oriyami/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.palscans",
@@ -3885,9 +4345,11 @@
     {
      "id": 7143838905936492333,
      "name": "PALScans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://palscans.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/palscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.patchfriday",
@@ -3902,9 +4364,11 @@
     {
      "id": 5782663927698937256,
      "name": "Patch Friday",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://patchfriday.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/patchfriday/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.peachbl",
@@ -3919,9 +4383,11 @@
     {
      "id": 1091157818486681267,
      "name": "Peach BL",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://peach-bl.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/peachbl/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.philiascans",
@@ -3936,9 +4402,11 @@
     {
      "id": 5404809838386240671,
      "name": "Philia Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://philiascans.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/philiascans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.plumics",
@@ -3953,9 +4421,11 @@
     {
      "id": 6032776058439691872,
      "name": "Plumics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://plumics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/plumics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.pratilipicomics",
@@ -3970,9 +4440,11 @@
     {
      "id": 3754657473776987470,
      "name": "Pratilipi Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://pratilipicomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/pratilipicomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.projectsuki",
@@ -3987,9 +4459,11 @@
     {
      "id": 8965918600406781666,
      "name": "Project Suki",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://projectsuki.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/projectsuki/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.qiscans",
@@ -4004,9 +4478,11 @@
     {
      "id": 5806040666300479660,
      "name": "QiScans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://qimanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/qiscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.qtoonunoriginal",
@@ -4021,9 +4497,11 @@
     {
      "id": 7737368858056367259,
      "name": "Qtoon (unoriginal)",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://qtoon.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/qtoonunoriginal/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.questionablecontent",
@@ -4038,9 +4516,11 @@
     {
      "id": 5564060716297760161,
      "name": "Questionable Content",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.questionablecontent.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/questionablecontent/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.pmscans",
@@ -4055,9 +4535,11 @@
     {
      "id": 263040414613624318,
      "name": "Rackus",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://rackusreads.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/rackus/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.randowiz",
@@ -4072,9 +4554,11 @@
     {
      "id": 1502370949450941405,
      "name": "Randowiz",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://randowis.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/randowiz/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readattackontitanshingekinokyojinmanga",
@@ -4089,9 +4573,11 @@
     {
      "id": 8930801332831394412,
      "name": "Read Attack on Titan Shingeki no Kyojin Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww13.readsnk.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readattackontitanshingekinokyojinmanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readberserkmanga",
@@ -4106,9 +4592,11 @@
     {
      "id": 4917014756556380981,
      "name": "Read Berserk Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://readberserk.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/lib-multisrc/mangacatalog/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readblackclovermangaonline",
@@ -4123,9 +4611,11 @@
     {
      "id": 6485938153129890061,
      "name": "Read Black Clover Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://readblackclover.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/lib-multisrc/mangacatalog/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readbleachmangaonline",
@@ -4140,9 +4630,11 @@
     {
      "id": 8536242988682411945,
      "name": "Read Bleach Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww8.readbleachmanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readbleachmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readbluelockmangaonline",
@@ -4157,9 +4649,11 @@
     {
      "id": 808579735886687031,
      "name": "Read Blue Lock Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww3.bluelockread.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readbluelockmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readfairytailedenszeromangaonline",
@@ -4174,9 +4668,11 @@
     {
      "id": 1330793582354406642,
      "name": "Read Fairy Tail & Edens Zero Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww9.readfairytail.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/lib-multisrc/mangacatalog/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readhorimiyaonline",
@@ -4191,9 +4687,11 @@
     {
      "id": 855674716623999161,
      "name": "Read Horimiya Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://read-horimiya.online"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readhorimiyaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readichithewitchmangaonline",
@@ -4208,9 +4706,11 @@
     {
      "id": 3152007240050380198,
      "name": "Read Ichi the Witch Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww2.readichithewitch.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readichithewitchmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readjujutsukaisenmangaonline",
@@ -4225,9 +4725,11 @@
     {
      "id": 808850989053853006,
      "name": "Read Jujutsu Kaisen Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww7.readjujutsukaisen.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readjujutsukaisenmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readkagurabachimangaonline",
@@ -4242,9 +4744,11 @@
     {
      "id": 5627354626280682563,
      "name": "Read Kagurabachi Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww2.readkagurabachimanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readkagurabachimangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readkingdommangaonline",
@@ -4259,9 +4763,11 @@
     {
      "id": 7952360835727640966,
      "name": "Read Kingdom Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww6.readkingdom.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/lib-multisrc/mangacatalog/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.maidsamamangaonline",
@@ -4276,9 +4782,11 @@
     {
      "id": 7167497376777041176,
      "name": "Read Maid Sama Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://w14.maid-sama.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/maidsamamangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readnanatsunotaizai7deadlysinsmangaonline",
@@ -4293,9 +4801,11 @@
     {
      "id": 3945031984510180731,
      "name": "Read Nanatsu no Taizai 7 Deadly Sins Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww8.read7deadlysins.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readnanatsunotaizai7deadlysinsmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readonepiecemangaonline",
@@ -4310,9 +4820,11 @@
     {
      "id": 1061544757733451419,
      "name": "Read One Piece Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww13.readonepiece.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/lib-multisrc/mangacatalog/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readsakamotodaysmangaonline",
@@ -4327,9 +4839,11 @@
     {
      "id": 9061586347786095111,
      "name": "Read Sakamoto Days Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww3.readsakadays.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readsakamotodaysmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readsololevelingmangamanhwaonline",
@@ -4344,9 +4858,11 @@
     {
      "id": 1374366734159205648,
      "name": "Read Solo Leveling Manga Manhwa Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww5.readsololeveling.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readsololevelingmangamanhwaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.thebeginningaftertheendmangaonline",
@@ -4361,9 +4877,11 @@
     {
      "id": 1751128597475577885,
      "name": "Read The Beginning After The End Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://w22.thebeginningaftertheendmanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/thebeginningaftertheendmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.theexiledheavyknightmangaonline",
@@ -4378,9 +4896,11 @@
     {
      "id": 7393909338134202317,
      "name": "Read The Exiled Heavy Knight Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://w4.theexiledheavyknight.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/theexiledheavyknightmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readtokyoghoulretokyoghoulmangaonline",
@@ -4395,9 +4915,11 @@
     {
      "id": 6468833665354206027,
      "name": "Read Tokyo Ghoul Re & Tokyo Ghoul Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ww12.tokyoghoulre.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readtokyoghoulretokyoghoulmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readvagabondmanga",
@@ -4412,9 +4934,11 @@
     {
      "id": 5300358436613908601,
      "name": "Read Vagabond Manga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://readbagabondo.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readvagabondmanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.readcomicsonlinelol",
@@ -4429,9 +4953,11 @@
     {
      "id": 3920948196044407056,
      "name": "ReadComicsOnline.lol",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://readcomicsonline.lol"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/readcomicsonlinelol/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.reallifecomics",
@@ -4446,9 +4972,11 @@
     {
      "id": 4890735226828164084,
      "name": "Real Life Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://reallifecomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/reallifecomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.reuomanga",
@@ -4463,9 +4991,11 @@
     {
      "id": 1743225368606160379,
      "name": "REUO MANGA",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://mgadoji.blogspot.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/reuomanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.rinkocomics",
@@ -4480,9 +5010,11 @@
     {
      "id": 4915548839286527736,
      "name": "Rinko Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://rinkocomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/rinkocomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.ritharscans",
@@ -4497,9 +5029,11 @@
     {
      "id": 8220771912098311271,
      "name": "RitharScans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ritharscans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/ritharscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.rocksmanga",
@@ -4514,9 +5048,11 @@
     {
      "id": 3301038340499911137,
      "name": "Rocks Manga",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://rocksmanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/rocksmanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.rokaricomics",
@@ -4531,9 +5067,11 @@
     {
      "id": 830150807344972132,
      "name": "RokariComics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://rokaricomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/rokaricomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.roliascan",
@@ -4548,9 +5086,11 @@
     {
      "id": 3390167717659783669,
      "name": "Rolia Scan",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://roliascan.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/roliascan/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.ruridragonmangaonline",
@@ -4565,9 +5105,11 @@
     {
      "id": 2796812439185810666,
      "name": "RuriDragon Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://w2.ruridragon.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/ruridragonmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.sabrinaonline",
@@ -4582,9 +5124,11 @@
     {
      "id": 346019099366213894,
      "name": "Sabrina Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.sabrina-online.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/sabrinaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.sacachispa",
@@ -4599,9 +5143,11 @@
     {
      "id": 388932303664463452,
      "name": "SACACHISPA",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://sacachispa.site"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/sacachispa/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.sanascans",
@@ -4616,9 +5162,11 @@
     {
      "id": 1931508394363321246,
      "name": "Sana Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://sanascans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/sanascans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.sandraandwoo",
@@ -4633,9 +5181,11 @@
     {
      "id": 8566345145646340492,
      "name": "Sandra and Woo",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.sandraandwoo.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/sandraandwoo/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.saturdaymorningbreakfastcomics",
@@ -4650,9 +5200,11 @@
     {
      "id": 3035799230093482569,
      "name": "Saturday Morning Breakfast Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://smbc-comics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/saturdaymorningbreakfastcomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.saymanhwa",
@@ -4667,24 +5219,29 @@
     {
      "id": 7915151531599641879,
      "name": "SayManhwa",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://saymanhwa.net"
     },
     {
      "id": 8656057657953253875,
      "name": "Say Comics",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://saycomic.com"
     },
     {
      "id": 160957764321519511,
      "name": "SayManhwa",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://saymanhwa.net"
     },
     {
      "id": 2550435243743833052,
      "name": "Say Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://saycomic.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/saymanhwa/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.schalescans",
@@ -4699,9 +5256,11 @@
     {
      "id": 135437514280789093,
      "name": "Schale Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.schalescans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/schalescans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.schlockmercenary",
@@ -4716,9 +5275,11 @@
     {
      "id": 4705692208637300585,
      "name": "Schlock Mercenary",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.schlockmercenary.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/schlockmercenary/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.erosscans",
@@ -4733,9 +5294,11 @@
     {
      "id": 1124131000360667434,
      "name": "Scythe Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://scythescans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/erosscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.seinagi",
@@ -4750,9 +5313,11 @@
     {
      "id": 89967806248598714,
      "name": "Seinagi",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://reader.seinagi.org.es"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/seinagi/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.armageddon",
@@ -4767,9 +5332,11 @@
     {
      "id": 3696994059835859589,
      "name": "SilentQuill",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://silentquill.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/silentquill/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.sirenscans",
@@ -4784,9 +5351,11 @@
     {
      "id": 5804710058654490234,
      "name": "Siren Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://sirenscans.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/sirenscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.snafucomic",
@@ -4801,9 +5370,11 @@
     {
      "id": 5425488988830744299,
      "name": "Snafu Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.snafu-comics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/snafucomic/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.solarandsundry",
@@ -4818,9 +5389,11 @@
     {
      "id": 7250486205199627024,
      "name": "Solar and Sundry",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://sas-api.fly.dev"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/solarandsundry/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.stonescape",
@@ -4835,9 +5408,11 @@
     {
      "id": 5914422711950728870,
      "name": "StoneScape",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://stonescape.xyz"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/stonescape/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.supermega",
@@ -4852,9 +5427,11 @@
     {
      "id": 7900982727014582653,
      "name": "SUPER MEGA",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.supermegacomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/supermega/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.swarm",
@@ -4869,9 +5446,11 @@
     {
      "id": 7695050792030357361,
      "name": "Swarm",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://swarm.ws"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/swarm/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.swordmangas",
@@ -4886,9 +5465,11 @@
     {
      "id": 6517303589557585080,
      "name": "SwordMangas",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://swordmangas.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/swordmangas/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.swordscomic",
@@ -4903,9 +5484,11 @@
     {
      "id": 4098334577101891258,
      "name": "Swords Comic",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://swordscomic.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/swordscomic/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.taddyink",
@@ -4920,9 +5503,11 @@
     {
      "id": 2332326521515456967,
      "name": "Taddy INK (Webtoons)",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://taddy.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/taddyink/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.tapastic",
@@ -4937,9 +5522,11 @@
     {
      "id": 5554748812413853237,
      "name": "Tapas",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://tapas.io"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/tapastic/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.tappytoon",
@@ -4954,9 +5541,11 @@
     {
      "id": 7049142072741547166,
      "name": "Tappytoon",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.tappytoon.com/en"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/tappytoon/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.teamx",
@@ -4971,9 +5560,11 @@
     {
      "id": 4110737012647435874,
      "name": "Team X",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://fareeqx.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/teamx/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.thedrawplay",
@@ -4988,9 +5579,11 @@
     {
      "id": 4143405086510283343,
      "name": "The Draw Play",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.thedrawplay.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/thedrawplay/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.theduckwebcomics",
@@ -5005,9 +5598,11 @@
     {
      "id": 5361143498571709507,
      "name": "The Duck Webcomics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.theduckwebcomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/theduckwebcomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.thefarside",
@@ -5022,9 +5617,11 @@
     {
      "id": 6675391126259818336,
      "name": "The Far Side",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.thefarside.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/thefarside/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.thegirlfromrandomchattingmangaonline",
@@ -5039,9 +5636,11 @@
     {
      "id": 7628399752617522749,
      "name": "The Girl from Random Chatting Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://thegirlfromrandomchatting.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/thegirlfromrandomchattingmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.theinterpretationofshadows",
@@ -5056,9 +5655,11 @@
     {
      "id": 1468131582266740666,
      "name": "The Interpretation of Shadows",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://tioscomic.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/theinterpretationofshadows/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.thepropertyofhate",
@@ -5073,9 +5674,11 @@
     {
      "id": 7307224992915342074,
      "name": "The Property of Hate",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://jolleycomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/thepropertyofhate/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.thewanderinginn",
@@ -5090,9 +5693,11 @@
     {
      "id": 6852255829650555639,
      "name": "The Wandering Inn",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://webcomic.wanderinginn.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/thewanderinginn/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.thunderscans",
@@ -5107,9 +5712,11 @@
     {
      "id": 2848420679472350044,
      "name": "Thunder Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://en-thunderscans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/thunderscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.timelesstoons",
@@ -5124,9 +5731,11 @@
     {
      "id": 9063123408669132087,
      "name": "TimelessToons",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://timelesstoons.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/timelesstoons/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.tinyview",
@@ -5141,9 +5750,11 @@
     {
      "id": 2631104441524479327,
      "name": "Tinyview",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://tinyview.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/tinyview/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.toonhub",
@@ -5158,9 +5769,11 @@
     {
      "id": 7889116924213609541,
      "name": "Toon Hub",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://toon-hub.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/toonhub/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.toongodcc",
@@ -5175,9 +5788,11 @@
     {
      "id": 339438238793535753,
      "name": "ToonGod (Unoriginal)",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://toongod.cc"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/toongodcc/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.toongrab",
@@ -5192,9 +5807,11 @@
     {
      "id": 2047317004215433863,
      "name": "ToonGrab",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://toongrab.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/toongrab/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.topmanga",
@@ -5209,9 +5826,11 @@
     {
      "id": 2632967212034111831,
      "name": "TopManga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://topmanga.world"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/topmanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.topmanhuafan",
@@ -5226,9 +5845,11 @@
     {
      "id": 6293890187960663957,
      "name": "TopManhua.fan",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.topmanhua.fan"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/topmanhuafan/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.towerofgodmangaonline",
@@ -5243,9 +5864,11 @@
     {
      "id": 7174981474350393136,
      "name": "Tower Of God Manga Online",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://w85.thetowerofgod.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/towerofgodmangaonline/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.tsukicomics",
@@ -5260,9 +5883,11 @@
     {
      "id": 7653942077427390828,
      "name": "Tsuki Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://tsukicomics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/tsukicomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.twicomi",
@@ -5277,9 +5902,11 @@
     {
      "id": 4589056979500242728,
      "name": "Twicomi",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://twicomi.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/twicomi/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.underdogsscans",
@@ -5294,9 +5921,11 @@
     {
      "id": 2129925598322600624,
      "name": "UnderDogs Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://underdogsscan.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/underdogsscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.valirscans",
@@ -5311,9 +5940,11 @@
     {
      "id": 9114028255622294379,
      "name": "Valir Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://valirscans.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/valirscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.vgperson",
@@ -5328,9 +5959,11 @@
     {
      "id": 8735588151075137817,
      "name": "vgperson",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://vgperson.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/vgperson/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.vinnieVeritas",
@@ -5345,9 +5978,11 @@
     {
      "id": 9005452006043030878,
      "name": "Vinnie Veritas - CCC",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://ccc.vinnieveritas.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/vinnieVeritas/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.shojoscans",
@@ -5362,9 +5997,11 @@
     {
      "id": 9079184529211162476,
      "name": "Violet Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://violetmanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/violetscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.visionhaze",
@@ -5379,9 +6016,11 @@
     {
      "id": 3416472212573239071,
      "name": "Vision Haze",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.visionhaze.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/visionhaze/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.arvenscans",
@@ -5396,9 +6035,11 @@
     {
      "id": 2559570015828016575,
      "name": "Vortex Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://vortexscans.org"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/vortexscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.vyvymanga",
@@ -5413,9 +6054,11 @@
     {
      "id": 6958928548959982041,
      "name": "VyvyManga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://mangavyvy.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/vyvymanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.warforrayuba",
@@ -5430,9 +6073,11 @@
     {
      "id": 9161629559428486377,
      "name": "War For Rayuba",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://xrabohrok.github.io/WarMap/#/"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/warforrayuba/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.webcomics",
@@ -5447,9 +6092,11 @@
     {
      "id": 5830834696627804450,
      "name": "Webcomics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://webcomicsapp.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/webcomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.webtoons",
@@ -5464,9 +6111,11 @@
     {
      "id": 2522335540328470744,
      "name": "Webtoons.com",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.webtoons.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/webtoons/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.weebcentral",
@@ -5481,9 +6130,11 @@
     {
      "id": 2131019126180322627,
      "name": "Weeb Central",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://weebcentral.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/weebcentral/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.writerscans",
@@ -5498,9 +6149,11 @@
     {
      "id": 561830040001881975,
      "name": "Writer Scans",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://writerscans.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/writerscans/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.xcomic",
@@ -5515,19 +6168,23 @@
     {
      "id": 7503768123990313103,
      "name": "XCOMIC",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://xcomic.me"
     },
     {
      "id": 1951931397842101209,
      "name": "XCOMIC",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://xcomic.me"
     },
     {
      "id": 1056878809650357054,
      "name": "XCOMIC",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://xcomic.me"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/xcomic/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.xkcd",
@@ -5542,9 +6199,11 @@
     {
      "id": 1538249443376436084,
      "name": "xkcd",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://xkcd.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/xkcd/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.xoxocomics",
@@ -5559,9 +6218,11 @@
     {
      "id": 2385956107618754468,
      "name": "XOXO Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://xoxocomic.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/xoxocomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.xsanomanga",
@@ -5576,9 +6237,11 @@
     {
      "id": 6170348197605244575,
      "name": "XSano Manga",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://www.xsano-manga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/xsanomanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.ar.yokai",
@@ -5593,9 +6256,11 @@
     {
      "id": 4337506350787725909,
      "name": "Yokai",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://yokai-team.blogspot.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/ar/yokai/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.yskcomics",
@@ -5610,14 +6275,17 @@
     {
      "id": 9170389107417152397,
      "name": "YSK Comics",
-     "lang": "ar"
+     "lang": "ar",
+     "homeUrl": "https://www.ysk-comics.com"
     },
     {
      "id": 177448809266948921,
      "name": "YSK Comics",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.ysk-comics.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/yskcomics/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.zazamanga",
@@ -5632,9 +6300,11 @@
     {
      "id": 1264036757248780997,
      "name": "Zazamanga",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.zazamanga.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/en/zazamanga/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.zh.zazhimi",
@@ -5649,9 +6319,11 @@
     {
      "id": 6466445276541048432,
      "name": "杂志迷",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://www.zazhimi.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/zazhimi/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.all.zealplane",
@@ -5666,9 +6338,11 @@
     {
      "id": 1110833543886426521,
      "name": "ZealPlane",
-     "lang": "all"
+     "lang": "all",
+     "homeUrl": "https://www.zealplane.com"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/all/zealplane/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.zinmangaart",
@@ -5683,9 +6357,11 @@
     {
      "id": 6258158339369741215,
      "name": "ZinManga.art",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.zinmanga.art"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/lib-multisrc/zinmangaart/res/mipmap-xxxhdpi/ic_launcher.png"
   },
   {
    "pkg": "eu.kanade.tachiyomi.extension.en.zinmanganet",
@@ -5700,9 +6376,11 @@
     {
      "id": 1987105317893699901,
      "name": "Zinmanga.net",
-     "lang": "en"
+     "lang": "en",
+     "homeUrl": "https://www.zinmanga.net"
     }
-   ]
+   ],
+   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/lib-multisrc/zinmangaart/res/mipmap-xxxhdpi/ic_launcher.png"
   }
  ]
 }

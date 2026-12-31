@@ -8,6 +8,7 @@ import '../core/models.dart';
 import '../core/store.dart';
 import '../core/theme.dart';
 import '../core/strings.dart';
+import '../services/image_cache.dart';
 import 'common.dart';
 
 /// Full-screen reader: pager (LTR/RTL/vertical) and webtoon modes,
@@ -315,7 +316,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
           : Axis.horizontal,
       itemCount: _pages.length,
       onPageChanged: _onPageChanged,
-      itemBuilder: (context, index) => _ZoomablePage(page: _pages[index]),
+      itemBuilder: (context, index) =>
+          _ZoomablePage(page: _pages[index], priority: (index - _page).abs()),
     );
   }
 
@@ -332,8 +334,11 @@ class _ReaderScreenState extends State<ReaderScreen> {
       child: ListView.builder(
         controller: _scrollController,
         itemCount: _pages.length,
-        itemBuilder: (context, index) =>
-            _PageImage(page: _pages[index], fit: BoxFit.fitWidth),
+        itemBuilder: (context, index) => _PageImage(
+          page: _pages[index],
+          fit: BoxFit.fitWidth,
+          priority: (index - _page).abs(),
+        ),
       ),
     );
   }
@@ -595,11 +600,42 @@ class _ReaderScreenState extends State<ReaderScreen> {
   }
 }
 
-class _PageImage extends StatelessWidget {
-  const _PageImage({required this.page, this.fit = BoxFit.contain});
-
+class _PageImage extends StatefulWidget {
+  const _PageImage({
+    required this.page,
+    this.fit = BoxFit.contain,
+    this.priority = 0,
+  });
   final PageItem page;
   final BoxFit fit;
+
+  /// Distance from current page: nearer pages load first, max 3 parallel
+  /// (Ahmed's order — never the whole chapter at once).
+  final int priority;
+  @override
+  State<_PageImage> createState() => _PageImageState();
+}
+
+class _PageImageState extends State<_PageImage> {
+  Future<File>? _future;
+  bool _cancelled = false;
+  @override
+  void initState() {
+    super.initState();
+    final page = widget.page;
+    if (!page.isLocal && page.imageUrl.isNotEmpty) {
+      _future = readerPageQueue.add(() async {
+        if (_cancelled) throw StateError('page disposed before load');
+        return appImageCache.fileFor(page.imageUrl, headers: page.headers);
+      }, priority: widget.priority);
+    }
+  }
+
+  @override
+  void dispose() {
+    _cancelled = true;
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -616,30 +652,30 @@ class _PageImage extends StatelessWidget {
         ],
       ),
     );
-    if (page.isLocal) {
+    if (widget.page.isLocal) {
       return Image.file(
-        File(page.filePath),
-        fit: fit,
+        File(widget.page.filePath),
+        fit: widget.fit,
         errorBuilder: (_, _, _) => error(),
       );
     }
-    return Image.network(
-      page.imageUrl,
-      fit: fit,
-      headers: {'User-Agent': 'PacManManga/1.0', ...page.headers},
-      errorBuilder: (_, _, _) => error(),
-      loadingBuilder: (context, child, progress) => progress == null
-          ? child
-          : Container(
-              color: Colors.black,
-              alignment: Alignment.center,
-              child: CircularProgressIndicator(
-                value: progress.expectedTotalBytes == null
-                    ? null
-                    : progress.cumulativeBytesLoaded /
-                          progress.expectedTotalBytes!,
-              ),
-            ),
+    return FutureBuilder<File>(
+      future: _future,
+      builder: (context, snap) {
+        if (snap.hasError) return error();
+        if (!snap.hasData) {
+          return Container(
+            color: Colors.black,
+            alignment: Alignment.center,
+            child: const CircularProgressIndicator(),
+          );
+        }
+        return Image.file(
+          snap.data!,
+          fit: widget.fit,
+          errorBuilder: (_, _, _) => error(),
+        );
+      },
     );
   }
 }
@@ -647,9 +683,10 @@ class _PageImage extends StatelessWidget {
 /// Pinch zoom + double-tap zoom for pager pages. Tap zones live in the
 /// parent overlay, so this only handles scale gestures.
 class _ZoomablePage extends StatefulWidget {
-  const _ZoomablePage({required this.page});
+  const _ZoomablePage({required this.page, this.priority = 0});
 
   final PageItem page;
+  final int priority;
 
   @override
   State<_ZoomablePage> createState() => _ZoomablePageState();
@@ -684,7 +721,9 @@ class _ZoomablePageState extends State<_ZoomablePage> {
         transformationController: _transform,
         minScale: 1,
         maxScale: 5,
-        child: Center(child: _PageImage(page: widget.page)),
+        child: Center(
+          child: _PageImage(page: widget.page, priority: widget.priority),
+        ),
       ),
     );
   }

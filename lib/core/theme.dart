@@ -10,6 +10,7 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
         LiquidRoundedSuperellipse;
 import 'package:material_ui/material_ui.dart';
 
+import '../services/image_cache.dart';
 import 'models.dart';
 import 'strings.dart';
 
@@ -1006,17 +1007,48 @@ class ErrorState extends StatelessWidget {
   }
 }
 
-/// Manga cover with graceful placeholder (never a broken-image glyph).
-class CoverImage extends StatelessWidget {
-  const CoverImage({super.key, required this.manga, this.radius = 16});
-
+/// Manga cover: disk-cached (survives scroll/restart), source headers,
+/// bounded concurrency; placeholder only while loading, distinct error.
+class CoverImage extends StatefulWidget {
+  const CoverImage({
+    super.key,
+    required this.manga,
+    this.radius = 16,
+    this.headers = const {},
+  });
   final MangaItem manga;
   final double radius;
+  final Map<String, String> headers;
+  @override
+  State<CoverImage> createState() => _CoverImageState();
+}
+
+class _CoverImageState extends State<CoverImage> {
+  Future<File>? _future;
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(CoverImage old) {
+    super.didUpdateWidget(old);
+    if (old.manga.coverUrl != widget.manga.coverUrl) _load();
+  }
+
+  void _load() {
+    final url = widget.manga.coverUrl;
+    _future = url.isEmpty
+        ? null
+        : appImageCache.fileFor(url, headers: widget.headers);
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = context.soft;
-    Widget placeholder() => Container(
+    final manga = widget.manga;
+    Widget placeholder({bool error = false}) => Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -1029,7 +1061,11 @@ class CoverImage extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(8),
             child: constraints.maxWidth < 76
-                ? const PacMark(size: 22)
+                ? Icon(
+                    error ? Icons.broken_image_outlined : Icons.image_outlined,
+                    color: Colors.white54,
+                    size: 22,
+                  )
                 : Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -1060,23 +1096,30 @@ class CoverImage extends StatelessWidget {
       image = Image.file(
         File(manga.coverPath),
         fit: BoxFit.cover,
-        cacheWidth: 480,
-        errorBuilder: (_, _, _) => placeholder(),
+        cacheWidth: 360,
+        errorBuilder: (_, _, _) => placeholder(error: true),
       );
-    } else if (manga.coverUrl.isNotEmpty) {
-      image = Image.network(
-        manga.coverUrl,
-        fit: BoxFit.cover,
-        cacheWidth: 480,
-        headers: const {'User-Agent': 'PacManManga/1.0'},
-        errorBuilder: (_, _, _) => placeholder(),
-        loadingBuilder: (context, child, progress) =>
-            progress == null ? child : placeholder(),
+    } else if (_future != null) {
+      image = FutureBuilder<File>(
+        future: _future,
+        builder: (context, snap) {
+          if (snap.hasError) return placeholder(error: true);
+          if (!snap.hasData) return placeholder();
+          return Image.file(
+            snap.data!,
+            fit: BoxFit.cover,
+            cacheWidth: 360,
+            errorBuilder: (_, _, _) => placeholder(error: true),
+          );
+        },
       );
     } else {
       image = placeholder();
     }
-    return ClipRRect(borderRadius: BorderRadius.circular(radius), child: image);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(widget.radius),
+      child: image,
+    );
   }
 }
 

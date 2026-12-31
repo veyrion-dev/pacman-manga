@@ -290,6 +290,7 @@ class InstalledExtension {
     this.sources = const [],
     this.versionCode = 0,
     this.bundled = false,
+    this.iconUrl = '',
   });
 
   final String pkgName;
@@ -305,6 +306,7 @@ class InstalledExtension {
 
   /// Ships inside the app (assets/bundled) and seeds on first launch.
   bool bundled;
+  String iconUrl;
 
   Map<String, dynamic> toJson() => {
     'pkgName': pkgName,
@@ -316,6 +318,7 @@ class InstalledExtension {
     'sources': sources,
     'versionCode': versionCode,
     'bundled': bundled,
+    'iconUrl': iconUrl,
   };
 
   factory InstalledExtension.fromJson(Map<String, dynamic> j) =>
@@ -332,6 +335,7 @@ class InstalledExtension {
             .toList(),
         versionCode: (j['versionCode'] as num?)?.toInt() ?? 0,
         bundled: j['bundled'] as bool? ?? false,
+        iconUrl: j['iconUrl'] as String? ?? '',
       );
 }
 
@@ -348,6 +352,7 @@ class BundledExtension {
     required this.file,
     required this.sha256,
     required this.sources,
+    this.iconUrl = '',
   });
 
   final String pkg;
@@ -362,7 +367,9 @@ class BundledExtension {
   /// Arabic/English sub-sources only: {id, name, lang}.
   final List<Map<String, dynamic>> sources;
 
+  final String iconUrl;
   String get assetPath => 'assets/bundled/$file';
+  String get iconAssetPath => 'assets/bundled-icons/$pkg.png';
 
   factory BundledExtension.fromJson(Map<String, dynamic> j) => BundledExtension(
     pkg: j['pkg'] as String? ?? '',
@@ -371,6 +378,7 @@ class BundledExtension {
     versionCode: (j['versionCode'] as num?)?.toInt() ?? 0,
     file: j['file'] as String? ?? '',
     sha256: j['sha256'] as String? ?? '',
+    iconUrl: j['iconUrl'] as String? ?? '',
     sources: ((j['sources'] as List?) ?? const [])
         .whereType<Map<dynamic, dynamic>>()
         .map((e) => Map<String, dynamic>.from(e))

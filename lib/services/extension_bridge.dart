@@ -359,6 +359,9 @@ class ExtensionSource implements MangaSource {
     required this.lang,
     this.supportsLatest = true,
     this.pkgName = '',
+    this.homeUrl = '',
+    this.iconUrl = '',
+    this.iconAssetPath = '',
   });
 
   final ExtensionBridge bridge;
@@ -371,6 +374,11 @@ class ExtensionSource implements MangaSource {
   final bool supportsLatest;
   @override
   final String pkgName;
+  final String homeUrl;
+  final String iconUrl;
+  final String iconAssetPath;
+  Map<String, String> get imageHeaders =>
+      homeUrl.isEmpty ? const {} : {'Referer': homeUrl};
 
   @override
   String get id => 'ext:$numericId';
@@ -461,6 +469,11 @@ List<ExtensionSource> sourcesOfExtension(
           lang: s['lang'] as String? ?? 'all',
           supportsLatest: s['supportsLatest'] as bool? ?? true,
           pkgName: ext.pkgName,
+          homeUrl: s['homeUrl'] as String? ?? '',
+          iconUrl: s['iconUrl'] as String? ?? ext.iconUrl,
+          iconAssetPath: ext.bundled
+              ? 'assets/bundled-icons/${ext.pkgName}.png'
+              : '',
         ),
   ];
 }

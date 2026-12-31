@@ -10,6 +10,7 @@ import 'package:pacman_manga/core/source.dart';
 import 'package:pacman_manga/core/source_filter.dart';
 import 'package:pacman_manga/core/store.dart';
 import 'package:pacman_manga/main.dart';
+import 'package:pacman_manga/screens/browse.dart';
 import 'package:pacman_manga/screens/common.dart';
 import 'package:pacman_manga/screens/manga_details.dart';
 import 'package:pacman_manga/screens/more_settings.dart';
@@ -338,6 +339,12 @@ void main() {
       expect(find.text('Fake Source'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await capture(tester, key, 'browse-$language');
+      // Whole source row opens the source (not only an arrow).
+      await tester.tap(find.byKey(const ValueKey('source-row-fake')));
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(SourceBrowseScreen), findsOneWidget);
     });
 
     testWidgets('manga details render in $language', (tester) async {
