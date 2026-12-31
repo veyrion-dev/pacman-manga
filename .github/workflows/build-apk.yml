@@ -96,6 +96,9 @@ jobs:
              android/app/src/main/java/com/github/sisong/
           ls -lh android/app/src/main/jniLibs/*/libapkpatch.so
 
+      - name: Fetch bundled extensions (hash-verified)
+              run: python3 tools/fetch_bundled_extensions.py
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -165,6 +168,13 @@ jobs:
             fi
             unzip -l "$apk" | grep -q "lib/$abi/libapkpatch.so" || {
               echo "libapkpatch.so missing in $apk" >&2; exit 1; }
+            # Extension host classes must keep exact FQCNs (R8 renaming
+            # broke every install in v1.0.0); minify is off, prove it.
+            unzip -p "$apk" classes.dex | strings | grep -q "eu/kanade/tachiyomi/source/online/HttpSource" || {
+              echo "host classes renamed/missing in $apk" >&2; exit 1; }
+            bundled=$(unzip -l "$apk" | grep -c "assets/flutter_assets/assets/bundled/.*\.apk" || true)
+            echo "$apk bundled extensions: $bundled"
+            [ "$bundled" -ge 330 ] || { echo "bundled extensions missing" >&2; exit 1; }
             echo "$apk OK ($(stat -c%s "$apk") bytes)"
           done
           cd "$GITHUB_WORKSPACE"
