@@ -2,7 +2,10 @@
 """Regenerate Pac-Man Manga launcher icons.
 
 Original artwork drawn entirely in code: a glossy golden wedge-mouth
-character eating a trail of manga pages and glowing dots over a deep
+character eating three logo marks in a shrinking trail (blue Mihon
+disc, red ri disc, magenta cat tile; glyphs drawn from code paths,
+no external fonts) and glowing
+dots over a deep
 navy radial backdrop. Rendered at 4x supersampling with PIL gradients,
 blurred shadows/glows and glass highlights so CI reproduces exactly the
 same professional icon. Run from the project root; CI runs this because
@@ -203,113 +206,249 @@ def draw_character(mono=False):
     return layer
 
 
-# ------------------------------------------------------------------- pages
-def draw_page(w, h, variant=0, mono=False):
-    """One manga page on its own canvas (design units, 4x inside)."""
+# ------------------------------------------------------------ Mihon disc
+def _stroke(d, pts, width, fill):
+    """Thick polyline with round joints/caps (pts in canvas pixels)."""
+    d.line(pts, fill=fill, width=int(width), joint="curve")
+    r = width / 2
+    for x, y in (pts[0], pts[-1]):
+        d.ellipse([x - r, y - r, x + r, y + r], fill=fill)
+
+
+def draw_mi_glyph(size, color):
+    """The hiragana mi glyph as filled code paths (no font needed).
+
+    Drawn in a unit box, then scaled: top bar sweeping into a diagonal
+    and a bottom-left loop, a curved right stroke, and the crossing
+    band -- matching the Mihon mark Ahmed supplied.
+    """
+    glyph = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(glyph, "RGBA")
+
+    def u(x, y):
+        return (x * size, y * size)
+
+    w = 0.105 * size
+    # crossing band first (under the right stroke's top, over diagonal)
+    # main stroke: top bar -> diagonal down-left into the loop
+    _stroke(d, [u(0.315, 0.365), u(0.475, 0.345), u(0.545, 0.350),
+                u(0.520, 0.420), u(0.445, 0.515), u(0.405, 0.545)], w, color)
+    # bottom-left loop: tilted thick ring
+    loop = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(loop, "RGBA")
+    ld.ellipse([u(0.200, 0.460), u(0.510, 0.740)], outline=color,
+               width=int(w * 0.88))
+    loop = loop.rotate(16, center=u(0.355, 0.600), resample=Image.BICUBIC)
+    glyph.alpha_composite(loop)
+    d = ImageDraw.Draw(glyph, "RGBA")
+    # crossing band
+    _stroke(d, [u(0.455, 0.535), u(0.715, 0.620)], w * 0.96, color)
+    # right stroke: near-vertical, curving to a point at bottom-left
+    _stroke(d, [u(0.645, 0.420), u(0.640, 0.555), u(0.600, 0.665),
+                u(0.520, 0.725)], w, color)
+    # flat caps like the printed mark (top bar left, right stroke top)
+    d.rectangle([u(0.300, 0.310), u(0.360, 0.420)], fill=color)
+    d.rectangle([u(0.592, 0.405), u(0.698, 0.470)], fill=color)
+    # sharpen the top bar's right tip
+    d.polygon([u(0.500, 0.300), u(0.575, 0.345), u(0.505, 0.405)], fill=color)
+    return glyph
+
+
+def draw_logo_disc(radius, mono=False, ring_stops=None, glyph_fn=None,
+                   edge_color=(3, 44, 92, 255)):
+    """Logo disc on its own canvas: colored ring, pale disc, dark glyph."""
     pad = 90
-    cw, ch = int((w + pad * 2) * K), int((h + pad * 2) * K)
-    page = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    size = int((radius * 2 + pad * 2) * K)
+    disc = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    c = size / 2
+    r = radius * K
 
-    def q(x, y):
-        return ((x + pad) * K, (y + pad) * K)
-
-    radius = 20
-    # shadow
-    sh = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle(
-        [q(4, 16), q(w + 4, h + 16)], radius=radius * K, fill=(2, 4, 14, 150)
+    # independent soft shadow
+    sh = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse(
+        [c - r, c - r + 20 * K, c + r, c + r + 20 * K], fill=(2, 4, 14, 160)
     )
-    page.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16 * K)))
+    disc.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18 * K)))
 
     if mono:
-        d = ImageDraw.Draw(page, "RGBA")
-        d.rounded_rectangle(
-            [q(0, 0), q(w, h)], radius=radius * K,
-            fill=(255, 255, 255, 255),
-        )
-        return page
+        body = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+        mask = Image.new("L", (size, size), 0)
+        ImageDraw.Draw(mask).ellipse([c - r, c - r, c + r, c + r], fill=255)
+        body.putalpha(mask)
+        # punch the glyph out of the silhouette
+        glyph = (glyph_fn or draw_mi_glyph)(int(r * 1.80), (255, 255, 255, 255))
+        hole = Image.new("L", (size, size), 0)
+        hole.paste(glyph.split()[3],
+                   (int(c - glyph.width / 2), int(c - glyph.height / 2)))
+        body.putalpha(ImageChops.subtract(body.split()[3], hole))
+        disc.alpha_composite(body)
+        return disc
 
-    # paper with a gentle top-light gradient
-    paper = vertical_gradient(
-        (cw, ch),
-        [(0.0, (255, 255, 252, 255)), (0.6, (246, 247, 250, 255)), (1.0, (226, 231, 240, 255))],
+    # blue ring: vertical gradient, bright top -> deep bottom
+    ring = vertical_gradient(
+        (size, size),
+        ring_stops or [(0.0, (28, 128, 205, 255)), (0.45, (10, 98, 178, 255)),
+                       (1.0, (4, 66, 138, 255))],
     )
-    mask = Image.new("L", (cw, ch), 0)
+    light = radial_gradient(
+        (size, size), (512 - radius * 0.45, 512 - radius * 0.55), radius * 1.5,
+        [(0.0, (150, 210, 255, 110)), (0.6, (120, 190, 255, 30)),
+         (1.0, (120, 190, 255, 0))],
+    )
+    # radial_gradient works in the 1024 design space; rescale its output
+    ring.alpha_composite(light.resize((size, size), Image.BICUBIC))
+    ring_mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(ring_mask).ellipse([c - r, c - r, c + r, c + r], fill=255)
+    ring.putalpha(ring_mask)
+    disc.alpha_composite(ring)
+
+    # pale inner disc with a gentle top-light gradient
+    inner_r = r * 0.795
+    inner = vertical_gradient(
+        (size, size),
+        [(0.0, (252, 254, 255, 255)), (0.65, (238, 246, 253, 255)),
+         (1.0, (214, 230, 246, 255))],
+    )
+    inner_mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(inner_mask).ellipse(
+        [c - inner_r, c - inner_r, c + inner_r, c + inner_r], fill=255
+    )
+    inner.putalpha(inner_mask)
+    disc.alpha_composite(inner)
+
+    # inner shadow where the ring meets the pale disc
+    shade = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    ImageDraw.Draw(shade).arc(
+        [c - inner_r, c - inner_r, c + inner_r, c + inner_r],
+        start=95, end=265, fill=(20, 60, 110, 90), width=int(10 * K),
+    )
+    shade = shade.filter(ImageFilter.GaussianBlur(7 * K))
+    shade.putalpha(ImageChops.multiply(shade.split()[3], inner_mask))
+    disc.alpha_composite(shade)
+
+    # mi glyph, dark navy, centered in the pale disc
+    glyph = (glyph_fn or draw_mi_glyph)(int(inner_r * 2.25), (8, 18, 34, 255))
+    disc.alpha_composite(
+        glyph, (int(c - glyph.width / 2), int(c - glyph.height / 2))
+    )
+
+    # gloss sweep across the top of the blue ring
+    gloss = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(gloss)
+    gd.arc([c - r + 14 * K, c - r + 14 * K, c + r - 14 * K, c + r - 14 * K],
+           start=140, end=255, fill=(255, 255, 255, 130), width=int(13 * K))
+    gloss = gloss.filter(ImageFilter.GaussianBlur(9 * K))
+    ring_band = ImageChops.subtract(ring_mask, inner_mask)
+    gloss.putalpha(ImageChops.multiply(gloss.split()[3], ring_band))
+    disc.alpha_composite(gloss)
+
+    # crisp outer edge
+    d = ImageDraw.Draw(disc, "RGBA")
+    d.ellipse([c - r + 2 * K, c - r + 2 * K, c + r - 2 * K, c + r - 2 * K],
+              outline=edge_color, width=max(2, int(5 * K)))
+    return disc
+
+
+def draw_ri_glyph(size, color):
+    """The kanji ri as filled code paths (no font needed)."""
+    glyph = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(glyph, "RGBA")
+
+    def u(x, y):
+        return (x * size, y * size)
+
+    d.rectangle([u(0.455, 0.265), u(0.545, 0.365)], fill=color)   # top tick
+    d.rectangle([u(0.295, 0.345), u(0.705, 0.430)], fill=color)   # top bar
+    d.polygon([u(0.355, 0.475), u(0.450, 0.455), u(0.505, 0.665),
+               u(0.410, 0.685)], fill=color)                      # left stroke
+    d.polygon([u(0.605, 0.455), u(0.695, 0.475), u(0.600, 0.700),
+               u(0.505, 0.685)], fill=color)                      # right stroke
+    d.rectangle([u(0.275, 0.680), u(0.725, 0.765)], fill=color)   # bottom bar
+    return glyph
+
+
+def draw_cat_tile(radius, mono=False):
+    """Magenta cat mark: dark rounded tile, magenta border and cat."""
+    pad = 90
+    size = int((radius * 2 + pad * 2) * K)
+    tile = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    c = size / 2
+    r = radius * K
+    corner = r * 0.34
+
+    def cat_path(scale=1.0):
+        # cat silhouette in tile units: ears, wide cheeks, flat base
+        pts = []
+        raw = [(0.16, 1.00), (0.24, 0.66), (0.31, 0.52), (0.34, 0.34),
+               (0.385, 0.30), (0.44, 0.42), (0.56, 0.42), (0.615, 0.30),
+               (0.66, 0.34), (0.69, 0.52), (0.76, 0.66), (0.84, 1.00)]
+        for x, y in raw:
+            pts.append((c + (x - 0.5) * 2 * r * scale,
+                        c + (y - 0.5) * 2 * r * scale))
+        return pts
+
+    # independent soft shadow
+    sh = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle(
+        [c - r, c - r + 18 * K, c + r, c + r + 18 * K],
+        radius=corner, fill=(2, 4, 14, 160))
+    tile.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16 * K)))
+
+    mask = Image.new("L", (size, size), 0)
     ImageDraw.Draw(mask).rounded_rectangle(
-        [q(0, 0), q(w, h)], radius=radius * K, fill=255
-    )
-    paper.putalpha(mask)
-    page.alpha_composite(paper)
+        [c - r, c - r, c + r, c + r], radius=corner, fill=255)
 
-    d = ImageDraw.Draw(page, "RGBA")
-    ink = (35, 42, 72, 255)
-    soft_ink = (90, 100, 130, 255)
-    m = 20  # inner margin
-    # manga panels: one wide panel on top, two below
-    panels = [
-        (m, m, w - m, h * 0.46),
-        (m, h * 0.52, w * 0.56, h - m),
-        (w * 0.62, h * 0.52, w - m, h - m),
-    ]
-    for idx, (x0, y0, x1, y1) in enumerate(panels):
-        d.rounded_rectangle(
-            [q(x0, y0), q(x1, y1)], radius=9 * K,
-            outline=ink, width=max(2, int(7 * K)),
-        )
-        if idx == 0:
-            # speed lines + a golden burst in the hero panel
-            lines = 5 if w >= 140 else 3
-            for i in range(lines):
-                yy = y0 + 16 + i * ((y1 - y0 - 32) / max(lines - 1, 1))
-                d.line(
-                    [q(x0 + 14, yy), q(x1 - 52 - (i % 2) * 26, yy)],
-                    fill=soft_ink, width=max(2, int(6 * K)),
-                )
-            bx, by, br = x1 - 34, (y0 + y1) / 2, 21
-            pts = []
-            for i in range(16):
-                ang = i * math.pi / 8
-                rr = br if i % 2 == 0 else br * 0.48
-                pts.append(q(bx + rr * math.cos(ang), by + rr * math.sin(ang)))
-            d.polygon(pts, fill=(255, 176, 20, 255), outline=(214, 120, 0, 255))
-        elif idx == 1:
-            # halftone dots
-            grid = 4 if w >= 140 else 3
-            for row in range(grid):
-                for col in range(grid):
-                    cx = x0 + 18 + col * ((x1 - x0 - 36) / (grid - 1))
-                    cy = y0 + 18 + row * ((y1 - y0 - 36) / (grid - 1))
-                    r = 4.6 if w >= 140 else 5.6
-                    d.ellipse([q(cx - r, cy - r), q(cx + r, cy + r)], fill=soft_ink)
-        else:
-            # speech bubble lines
-            for i in range(3 if w >= 140 else 2):
-                yy = y0 + 20 + i * 20
-                d.line(
-                    [q(x0 + 13, yy), q(x1 - 13 - i * 12, yy)],
-                    fill=ink, width=max(2, int(6 * K)),
-                )
+    if mono:
+        body = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+        body.putalpha(mask)
+        hole = Image.new("L", (size, size), 0)
+        ImageDraw.Draw(hole).polygon(cat_path(0.94), fill=255)
+        body.putalpha(ImageChops.subtract(body.split()[3], hole))
+        tile.alpha_composite(body)
+        return tile
 
-    # page curl shading on the right edge + folded corner
-    curl = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    cd = ImageDraw.Draw(curl)
-    cd.rectangle([q(w - 26, 0), q(w, h)], fill=(120, 132, 165, 70))
-    curl = curl.filter(ImageFilter.GaussianBlur(10 * K))
-    curl.putalpha(ImageChops.multiply(curl.split()[3], mask))
-    page.alpha_composite(curl)
-    d = ImageDraw.Draw(page, "RGBA")
-    fold = 34
-    d.polygon(
-        [q(w - fold, h), q(w, h - fold), q(w - fold, h - fold)],
-        fill=(205, 213, 228, 255),
-    )
-    d.line([q(w - fold, h), q(w, h - fold)], fill=(150, 160, 185, 255), width=max(2, int(4 * K)))
-    # crisp border
-    d.rounded_rectangle(
-        [q(2, 2), q(w - 2, h - 2)], radius=radius * K,
-        outline=(28, 34, 60, 255), width=max(2, int(7 * K)),
-    )
-    return page
+    # dark tile body with top light
+    body = vertical_gradient(
+        (size, size),
+        [(0.0, (52, 52, 60, 255)), (0.55, (34, 34, 40, 255)),
+         (1.0, (20, 20, 26, 255))])
+    body.putalpha(mask)
+    tile.alpha_composite(body)
+
+    d = ImageDraw.Draw(tile, "RGBA")
+    magenta = (198, 0, 150, 255)
+    # cat silhouette, clipped to the tile
+    cat = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    cat_grad = vertical_gradient(
+        (size, size),
+        [(0.0, (224, 16, 172, 255)), (1.0, (168, 0, 128, 255))])
+    cat_mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(cat_mask).polygon(cat_path(), fill=255)
+    cat_grad.putalpha(ImageChops.multiply(cat_mask, mask))
+    tile.alpha_composite(cat_grad)
+    d = ImageDraw.Draw(tile, "RGBA")
+    # eyes (dark blobs) and nose
+    for ex in (0.405, 0.595):
+        cxp, cyp = c + (ex - 0.5) * 2 * r, c + 0.10 * r
+        er = r * 0.115
+        d.ellipse([cxp - er, cyp - er * 0.92, cxp + er, cyp + er * 0.92],
+                  fill=(24, 24, 30, 255))
+    nx, ny = c, c + 0.30 * r
+    d.polygon([(nx - r * 0.11, ny - r * 0.07), (nx + r * 0.11, ny - r * 0.07),
+               (nx, ny + r * 0.10)], fill=(24, 24, 30, 255))
+    # magenta frame + gloss on its top edge
+    d.rounded_rectangle([c - r + 3 * K, c - r + 3 * K, c + r - 3 * K,
+                         c + r - 3 * K], radius=corner,
+                        outline=magenta, width=max(2, int(9 * K)))
+    gloss = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    ImageDraw.Draw(gloss).line(
+        [(c - r + corner, c - r + 8 * K), (c + r - corner, c - r + 8 * K)],
+        fill=(255, 170, 230, 140), width=int(7 * K))
+    gloss = gloss.filter(ImageFilter.GaussianBlur(6 * K))
+    gloss.putalpha(ImageChops.multiply(gloss.split()[3], mask))
+    tile.alpha_composite(gloss)
+    return tile
+
 
 
 def paste_rotated(base, layer, center, angle):
@@ -321,19 +460,32 @@ def paste_rotated(base, layer, center, angle):
 
 def draw_trail(mono=False):
     layer = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    # pages shrink into the distance along the eating path
-    paste_rotated(layer, draw_page(118, 160, 1, mono), (884, 500), 5)
-    paste_rotated(layer, draw_page(158, 214, 0, mono), (724, 512), -4)
-    # glowing golden dots between mouth and pages
+    # Three logos in one eating trail, shrinking with distance.
+    # Order: blue Mihon disc nearest/largest (the hero), red ri disc in
+    # the middle, magenta cat tile farthest/smallest -- a blue -> red ->
+    # magenta color run that stays distinct even at 48px.
+    paste_rotated(layer, draw_cat_tile(46, mono), (940, 532), 5)
+    paste_rotated(
+        layer,
+        draw_logo_disc(
+            65, mono,
+            ring_stops=[(0.0, (238, 64, 64, 255)), (0.45, (214, 28, 38, 255)),
+                        (1.0, (164, 14, 28, 255))],
+            glyph_fn=draw_ri_glyph,
+            edge_color=(120, 8, 20, 255),
+        ),
+        (848, 472), 4,
+    )
+    paste_rotated(layer, draw_logo_disc(80, mono), (706, 512), -4)
+    # glowing golden dot between mouth and the nearest logo
     d = ImageDraw.Draw(layer, "RGBA")
-    for x, y, r in [(630, 512, 16), (814, 512, 8)]:
+    for x, y, r in [(618, 512, 10)]:
         if not mono:
             glow = blurred_ellipse(
                 (S, S), [p(x - r * 2.6, y - r * 2.6), p(x + r * 2.6, y + r * 2.6)],
-                (255, 190, 40, 120), 18,
+                (255, 190, 40, 120), 16,
             )
             layer.alpha_composite(glow)
-            d = ImageDraw.Draw(layer, "RGBA")
             dot = vertical_gradient(
                 (S, S),
                 [(0.0, (255, 232, 130, 255)), (1.0, (245, 150, 6, 255))],
