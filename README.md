@@ -74,6 +74,13 @@
   تباعد أسطر وهوامش، ثيمات أبيض وأسود وسيبيا ورمادي، دعم RTL للعربي،
   حفظ موضع القراءة والعلامات، وحفظ في المكتبة وتنزيل للقراءة دون
   اتصال. إثبات المصادر في `docs/novel-sources-proof.md`.
+  و**مصادر LNReader جاهزة مدمجة**: 35 مصدر روايات (10 عربي + 25
+  إنجليزي) ثبت بالاختبار الحي أنها تعمل، تعمل بمحرك JavaScript معزول
+  داخل قسم الروايات فقط، مع إخفاء واستعادة وحفظ في المكتبة وتنزيل
+  فصول. إثباتها في `docs/lnreader-proof.md`. شاشات التفاصيل تبدأ
+  بتبويب **الوصف** ثم الفصول، والضغط على الغلاف يكبّره بملء
+  الشاشة مع حفظ الصورة في التنزيلات. الزجاج السائل على الشريط
+  العلوي (تبويبات الأقسام وكبسولات البحث) كما في الشريط السفلي.
 - **نواة راست**: تطبيق باتشات التحديث وحساب SHA-256 يعملان بنواة
   راست أصلية (`rust/pacman_core`) أسرع من دارت، مع رجوع تلقائي
   لدارت عند غيابها. المصادر والأغلفة لا تتأثر بها (شبكة وإضافات).
@@ -217,6 +224,14 @@ stay on your device.
   black/white, sepia and gray themes, Arabic RTL, saved position and
   bookmarks, save-to-library and offline download. Source proof:
   `docs/novel-sources-proof.md`.
+  Plus **ready bundled LNReader sources**: 35 novel sources
+  (10 Arabic + 25 English) health-tested live, running in an
+  isolated JavaScript engine inside the Novels section only, with
+  hide/restore, save-to-library and chapter downloads. Proof:
+  `docs/lnreader-proof.md`. Details screens open on the
+  **Description** tab before Chapters, tapping a cover zooms it
+  fullscreen with save-to-Downloads, and liquid glass covers the
+  top bar (partition tabs and search capsules) like the bottom bar.
 - **Rust core**: update-patch application and SHA-256 run in a native
   Rust core (`rust/pacman_core`), faster than Dart, with automatic
   Dart fallback if it is missing. Sources and covers are unaffected

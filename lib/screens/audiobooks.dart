@@ -15,6 +15,7 @@ import '../services/audio_metadata.dart';
 import '../services/audio_player.dart';
 import '../services/cover_palette.dart';
 import 'common.dart';
+import 'cover_zoom.dart';
 
 /// Audiobooks (v1.6.0): Archive.org catalogue (Arabic/English),
 /// LibriVox title search, RSS podcasts, local files and account
@@ -549,10 +550,16 @@ class _AudiobooksScreenState extends State<AudiobooksScreen> {
 
 /// Square audio cover with a generated B/W fallback (own artwork).
 class AudioCover extends StatelessWidget {
-  const AudioCover({super.key, required this.book, this.radius = 20});
+  const AudioCover({
+    super.key,
+    required this.book,
+    this.radius = 20,
+    this.zoomable = false,
+  });
 
   final AudioBook book;
   final double radius;
+  final bool zoomable;
 
   @override
   Widget build(BuildContext context) {
@@ -599,7 +606,7 @@ class AudioCover extends StatelessWidget {
         ),
       ),
     );
-    return ClipRRect(
+    final cover = ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: book.coverUrl.isEmpty
           ? fallback()
@@ -618,6 +625,12 @@ class AudioCover extends StatelessWidget {
               loadingBuilder: (context, child, progress) =>
                   progress == null ? child : fallback(),
             ),
+    );
+    if (!zoomable) return cover;
+    return GestureDetector(
+      onTap: () =>
+          openCoverZoom(context, title: book.title, coverUrl: book.coverUrl),
+      child: cover,
     );
   }
 }
@@ -945,7 +958,7 @@ class _AudioBookDetailsScreenState extends State<AudioBookDetailsScreen> {
                     SizedBox(
                       width: 128,
                       height: 128,
-                      child: AudioCover(book: book, radius: 24),
+                      child: AudioCover(book: book, radius: 24, zoomable: true),
                     ),
                     const SizedBox(width: 16),
                     Expanded(
@@ -1228,7 +1241,7 @@ class AudioPlayerScreen extends StatelessWidget {
                     child: SizedBox(
                       width: 264,
                       height: 264,
-                      child: AudioCover(book: book, radius: 32),
+                      child: AudioCover(book: book, radius: 32, zoomable: true),
                     ),
                   ),
                   const SizedBox(height: 22),

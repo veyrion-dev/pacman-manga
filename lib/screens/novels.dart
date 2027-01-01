@@ -13,6 +13,9 @@ import '../core/theme.dart';
 import '../services/epub_parser.dart';
 import '../services/novel_catalog.dart';
 import 'common.dart';
+import 'cover_zoom.dart';
+import 'lnreader_screens.dart';
+import '../services/lnreader_host.dart';
 
 /// Novels (v1.7.0): Gutenberg (en), Safahat/Hindawi (ar), Archive.org
 /// texts (ar/en) and local EPUB/TXT, in their own partitioned
@@ -260,6 +263,7 @@ class _NovelsScreenState extends State<NovelsScreen> {
             );
           },
         ),
+        LnPluginsSection(filter: _filter),
       ],
     );
   }
@@ -330,8 +334,9 @@ class NovelCover extends StatelessWidget {
 }
 
 class NovelBookTile extends StatelessWidget {
-  const NovelBookTile({super.key, required this.book});
+  const NovelBookTile({super.key, required this.book, this.lnMeta});
   final NovelBook book;
+  final LnPluginMeta? lnMeta;
 
   @override
   Widget build(BuildContext context) {
@@ -345,7 +350,9 @@ class NovelBookTile extends StatelessWidget {
       child: PressScale(
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
-            builder: (_) => NovelDetailsScreen(book: book),
+            builder: (_) => lnMeta != null
+                ? LnNovelDetailsScreen(meta: lnMeta!, book: book)
+                : NovelDetailsScreen(book: book),
           ),
         ),
         child: SoftSurface(
@@ -445,6 +452,7 @@ class NovelDetailsScreen extends StatefulWidget {
 }
 
 class _NovelDetailsScreenState extends State<NovelDetailsScreen> {
+  int _tab = 0; // 0 description first on entry, 1 chapters
   bool _busy = false;
   String? _error;
 
@@ -540,7 +548,16 @@ class _NovelDetailsScreenState extends State<NovelDetailsScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
         children: [
-          Center(child: NovelCover(book: book, width: 150)),
+          Center(
+            child: GestureDetector(
+              onTap: () => openCoverZoom(
+                context,
+                title: book.title,
+                coverUrl: book.coverUrl,
+              ),
+              child: NovelCover(book: book, width: 150),
+            ),
+          ),
           const SizedBox(height: 16),
           Text(
             book.title,
@@ -625,16 +642,96 @@ class _NovelDetailsScreenState extends State<NovelDetailsScreen> {
                 style: TextStyle(color: t.textSecondary),
               ),
             ),
-          if (book.description.isNotEmpty) ...[
-            const SizedBox(height: 20),
+          const SizedBox(height: 20),
+          Row(
+            children: [
+              _detailsTab(s.t('الوصف', 'Description'), 0),
+              const SizedBox(width: 10),
+              _detailsTab(
+                '${s.t('الفصول', 'Chapters')}${book.chapterCount > 0 ? ' (${book.chapterCount})' : ''}',
+                1,
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          if (_tab == 0)
+            book.description.isEmpty
+                ? Text(
+                    s.t('لا وصف متاح.', 'No description available.'),
+                    style: TextStyle(color: t.textSecondary),
+                  )
+                : BidiParagraphs(text: book.description)
+          else if (widget.previewParsed != null)
+            Column(
+              children: [
+                for (var i = 0; i < widget.previewParsed!.chapters.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: SoftSurface(
+                      radius: 20,
+                      depth: 3,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              widget.previewParsed!.chapters[i].title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            )
+          else
             Text(
-              s.t('الوصف', 'Description'),
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+              book.chapterCount > 0
+                  ? s.t(
+                      '${book.chapterCount} فصلًا. اضغط ابدأ القراءة.',
+                      '${book.chapterCount} chapters. Tap start reading.',
+                    )
+                  : s.t(
+                      'تظهر الفصول بعد التنزيل أو بدء القراءة.',
+                      'Chapters appear after download or starting to read.',
+                    ),
+              style: TextStyle(color: t.textSecondary),
             ),
-            const SizedBox(height: 8),
-            BidiParagraphs(text: book.description),
-          ],
         ],
+      ),
+    );
+  }
+
+  Widget _detailsTab(String label, int index) {
+    final t = context.soft;
+    final selected = _tab == index;
+    return Expanded(
+      child: PressScale(
+        onTap: () => setState(() => _tab = index),
+        child: AnimatedContainer(
+          duration: Duration(milliseconds: t.reduceMotion ? 0 : 220),
+          padding: const EdgeInsets.symmetric(vertical: 13),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: selected ? t.accent : t.inset,
+            borderRadius: BorderRadius.circular(999),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              color: selected ? t.onAccent : t.textSecondary,
+            ),
+          ),
+        ),
       ),
     );
   }

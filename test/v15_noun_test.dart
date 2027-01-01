@@ -273,12 +273,24 @@ void main() {
     expect(find.text('المكتبة'), findsWidgets);
     await capture('noun-library-dark-ar');
 
-    // Details: chapters tab first, then description + recommendations.
+    // Details: description first on entry (v1.8.0), then chapters.
     await tester.tap(find.text('العمل الأساسي').first);
     await tester.pumpAndSettle();
     expect(find.byType(MangaDetailsScreen), findsOneWidget);
     expect(find.text('الفصول'), findsWidgets);
     expect(find.text('الوصف'), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.text('الفصول').first,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byType(MangaDetailsScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.tap(find.text('الفصول').first);
+    await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('الفصل 1'),
       300,

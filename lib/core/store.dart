@@ -103,6 +103,11 @@ class AppController extends ChangeNotifier {
   final Map<String, NovelProgress> novelProgress = {};
   NovelReaderSettings novelReaderSettings = NovelReaderSettings();
 
+  /// LNReader (v1.8.0): hidden bundled plugin ids (restorable) and
+  /// downloaded chapter text files keyed `<bookId>|<chapterPath>`.
+  final Set<String> lnHiddenPlugins = {};
+  final Map<String, String> lnChapterDownloads = {};
+
   /// Bundled dated source-health verdicts (broken / blocked-here).
   SourceHealth sourceHealth = SourceHealth.empty;
 
@@ -148,6 +153,8 @@ class AppController extends ChangeNotifier {
     novels.clear();
     novelProgress.clear();
     novelReaderSettings = NovelReaderSettings();
+    lnHiddenPlugins.clear();
+    lnChapterDownloads.clear();
     profile = UserProfile(joinedAt: DateTime.now().millisecondsSinceEpoch);
     settings = AppSettings();
     loadError = null;
@@ -174,6 +181,8 @@ class AppController extends ChangeNotifier {
     'novels': novels.values.map((b) => b.toJson()).toList(),
     'novelProgress': novelProgress.values.map((p) => p.toJson()).toList(),
     'novelReaderSettings': novelReaderSettings.toJson(),
+    'lnHiddenPlugins': lnHiddenPlugins.toList(),
+    'lnChapterDownloads': lnChapterDownloads,
   };
 
   /// Throws [StoreCorruptException] on invalid data without mutating state
@@ -290,6 +299,18 @@ class AppController extends ChangeNotifier {
       ..clear()
       ..addEntries(parsedNovelProgress.map((p) => MapEntry(p.bookId, p)));
     novelReaderSettings = parsedNovelSettings;
+    lnHiddenPlugins
+      ..clear()
+      ..addAll([
+        for (final v in (data['lnHiddenPlugins'] as List? ?? const [])) '$v',
+      ]);
+    lnChapterDownloads
+      ..clear()
+      ..addAll({
+        for (final e
+            in (data['lnChapterDownloads'] as Map? ?? const {}).entries)
+          '${e.key}': '${e.value}',
+      });
     // Re-attach downloaded chapter paths to their chapters.
     for (final book in audioBooks.values) {
       for (final chapter in book.chapters) {
@@ -796,6 +817,10 @@ class AppController extends ChangeNotifier {
       ..localPath = book.localPath.isNotEmpty
           ? book.localPath
           : existing.localPath
+      ..pluginId = book.pluginId.isNotEmpty ? book.pluginId : existing.pluginId
+      ..pluginPath = book.pluginPath.isNotEmpty
+          ? book.pluginPath
+          : existing.pluginPath
       ..chapterCount = book.chapterCount > 0
           ? book.chapterCount
           : existing.chapterCount;
@@ -858,6 +883,20 @@ class AppController extends ChangeNotifier {
 
   void setNovelReaderSettings(NovelReaderSettings value) {
     novelReaderSettings = value;
+    _changed();
+  }
+
+  void setLnPluginHidden(String pluginId, bool hidden) {
+    if (hidden) {
+      lnHiddenPlugins.add(pluginId);
+    } else {
+      lnHiddenPlugins.remove(pluginId);
+    }
+    _changed();
+  }
+
+  void recordLnChapterDownload(String bookId, String chapterPath, String file) {
+    lnChapterDownloads['$bookId|$chapterPath'] = file;
     _changed();
   }
 }

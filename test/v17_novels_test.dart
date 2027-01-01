@@ -321,7 +321,11 @@ Footer junk''');
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('كليلة ودمنة'), findsWidgets);
     await capture('noun-novels-home-dark-ar');
-    await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+    await tester.scrollUntilVisible(
+      find.text('أكمل القراءة').first,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('أكمل القراءة'), findsWidgets);
 

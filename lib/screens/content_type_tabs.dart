@@ -34,9 +34,11 @@ class ContentTypeTabs extends StatelessWidget {
     ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
-      child: SoftSurface(
-        style: SoftStyle.inset,
+      // Liquid glass top bar (Ahmed v1.8.0), standard quality tier
+      // as a Helio G100 performance guard; bottom bar stays premium.
+      child: GlassSurface(
         radius: 999,
+        qualityCap: 'standard',
         padding: const EdgeInsets.all(5),
         child: Row(
           children: [
@@ -45,7 +47,7 @@ class ContentTypeTabs extends StatelessWidget {
                 child: PressScale(
                   onTap: () => onChanged(type),
                   child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 240),
+                    duration: Duration(milliseconds: t.reduceMotion ? 0 : 240),
                     curve: const Cubic(0.34, 1.4, 0.64, 1),
                     constraints: const BoxConstraints(minHeight: 48),
                     alignment: Alignment.center,

@@ -3,7 +3,7 @@
 /// any platform channel.
 library;
 
-enum NovelSourceKind { gutenberg, safahat, archive, local }
+enum NovelSourceKind { gutenberg, safahat, archive, local, lnreader }
 
 extension NovelSourceKindX on NovelSourceKind {
   String get id => name;
@@ -35,6 +35,8 @@ class NovelBook {
     this.saved = false,
     this.dateAdded = 0,
     this.chapterCount = 0,
+    this.pluginId = '',
+    this.pluginPath = '',
   });
 
   /// Globally unique: `gutenberg:<id>`, `safahat:<id>`,
@@ -60,6 +62,10 @@ class NovelBook {
   /// Known chapter count after parsing; 0 = unknown yet.
   int chapterCount;
 
+  /// LNReader plugin identity (kind == lnreader).
+  String pluginId;
+  String pluginPath;
+
   bool get isDownloaded => localPath.isNotEmpty;
   bool get isRtl => language == 'ar';
 
@@ -78,6 +84,8 @@ class NovelBook {
     'saved': saved,
     'dateAdded': dateAdded,
     'chapterCount': chapterCount,
+    'pluginId': pluginId,
+    'pluginPath': pluginPath,
   };
 
   factory NovelBook.fromJson(Map<String, dynamic> json) => NovelBook(
@@ -95,6 +103,8 @@ class NovelBook {
     saved: json['saved'] == true,
     dateAdded: (json['dateAdded'] as num?)?.toInt() ?? 0,
     chapterCount: (json['chapterCount'] as num?)?.toInt() ?? 0,
+    pluginId: '${json['pluginId'] ?? ''}',
+    pluginPath: '${json['pluginPath'] ?? ''}',
   );
 }
 

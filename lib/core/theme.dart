@@ -824,6 +824,7 @@ class GlassSurface extends StatelessWidget {
     this.padding,
     this.sigma = 18,
     this.tint,
+    this.qualityCap,
   });
 
   final Widget child;
@@ -831,6 +832,10 @@ class GlassSurface extends StatelessWidget {
   final EdgeInsets? padding;
   final double sigma;
   final Color? tint;
+
+  /// Cap shader quality (top bars use 'standard' to guard Helio
+  /// G100-class GPUs; bottom bar keeps premium).
+  final String? qualityCap;
 
   @override
   Widget build(BuildContext context) {
@@ -845,7 +850,7 @@ class GlassSurface extends StatelessWidget {
       // floating surfaces only. Premium by default here; the user's
       // quality setting can cap it, and adaptiveQuality in wrap()
       // benchmarks the device and degrades gracefully.
-      final quality = switch (t.glassQuality) {
+      final quality = switch (qualityCap ?? t.glassQuality) {
         'standard' => GlassQuality.standard,
         'minimal' => GlassQuality.minimal,
         _ => GlassQuality.premium,

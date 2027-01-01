@@ -12,6 +12,7 @@ import '../services/cover_palette.dart';
 import '../services/extension_bridge.dart';
 import '../services/recommendations.dart';
 import 'common.dart';
+import 'cover_zoom.dart';
 import 'reader.dart';
 
 class MangaDetailsScreen extends StatefulWidget {
@@ -26,7 +27,7 @@ class MangaDetailsScreen extends StatefulWidget {
 class _MangaDetailsScreenState extends State<MangaDetailsScreen> {
   bool _loading = true;
   Object? _error;
-  int _tab = 0; // 0 chapters, 1 description + recommendations
+  int _tab = 1; // description first on entry (Ahmed v1.8.0); 0 chapters
   Future<List<Recommendation>>? _recommendations;
   bool _unreadOnly = false;
   bool _downloadedOnly = false;
@@ -232,7 +233,14 @@ class _MangaDetailsScreenState extends State<MangaDetailsScreen> {
                                 child: SizedBox(
                                   width: 148,
                                   height: 212,
-                                  child: CoverImage(manga: manga, radius: 22),
+                                  child: GestureDetector(
+                                    onTap: () => openCoverZoom(
+                                      context,
+                                      title: manga.title,
+                                      coverUrl: manga.coverUrl,
+                                    ),
+                                    child: CoverImage(manga: manga, radius: 22),
+                                  ),
                                 ),
                               ),
                             ),
@@ -479,9 +487,9 @@ class _MangaDetailsScreenState extends State<MangaDetailsScreen> {
                       padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
                       child: Row(
                         children: [
-                          _tabButton(s.chapters, 0, PacIconName.list),
-                          const SizedBox(width: 10),
                           _tabButton(s.description, 1, PacIconName.book),
+                          const SizedBox(width: 10),
+                          _tabButton(s.chapters, 0, PacIconName.list),
                         ],
                       ),
                     ),

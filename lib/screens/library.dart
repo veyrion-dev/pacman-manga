@@ -513,35 +513,39 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 else ...[
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
-                    child: TextField(
-                      onChanged: (v) => setState(() => _query = v),
-                      decoration: InputDecoration(
-                        hintText: s.searchHint,
-                        prefixIcon: Padding(
-                          padding: const EdgeInsetsDirectional.only(
-                            start: 16,
-                            end: 8,
+                    child: GlassSurface(
+                      radius: 999,
+                      qualityCap: 'standard',
+                      child: TextField(
+                        onChanged: (v) => setState(() => _query = v),
+                        decoration: InputDecoration(
+                          hintText: s.searchHint,
+                          prefixIcon: Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                              start: 16,
+                              end: 8,
+                            ),
+                            child: PacIcon(
+                              PacIconName.search,
+                              size: 20,
+                              color: context.soft.accentInk,
+                            ),
                           ),
-                          child: PacIcon(
-                            PacIconName.search,
-                            size: 20,
-                            color: context.soft.accentInk,
+                          prefixIconConstraints: const BoxConstraints(),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(999),
+                            borderSide: BorderSide.none,
                           ),
-                        ),
-                        prefixIconConstraints: const BoxConstraints(),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(999),
-                          borderSide: BorderSide.none,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(999),
-                          borderSide: BorderSide.none,
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(999),
-                          borderSide: BorderSide(
-                            color: context.soft.accentInk,
-                            width: 1.6,
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(999),
+                            borderSide: BorderSide.none,
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(999),
+                            borderSide: BorderSide(
+                              color: context.soft.accentInk,
+                              width: 1.6,
+                            ),
                           ),
                         ),
                       ),

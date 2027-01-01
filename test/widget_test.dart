@@ -376,6 +376,26 @@ void main() {
       await tester.tap(find.byType(MangaCard).first);
       await tester.pumpAndSettle();
       expect(find.byType(MangaDetailsScreen), findsOneWidget);
+      // Description is first on entry (v1.8.0); open chapters tab.
+      await tester.scrollUntilVisible(
+        find.text(language == 'ar' ? 'الفصول' : 'Chapters').first,
+        300,
+        scrollable: find
+            .descendant(
+              of: find.byType(MangaDetailsScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.ensureVisible(
+        find.text(language == 'ar' ? 'الفصول' : 'Chapters').first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.text(language == 'ar' ? 'الفصول' : 'Chapters').first,
+        warnIfMissed: false,
+      );
+      await tester.pumpAndSettle();
       // Chapter list sits below the fold; scroll it into the viewport.
       await tester.scrollUntilVisible(
         find.text('Chapter 3'),

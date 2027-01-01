@@ -923,11 +923,15 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
         final items = <Widget>[
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-            child: TextField(
-              onChanged: (v) => setState(() => _query = v),
-              decoration: _capsuleSearch(
-                context,
-                s.t('ابحث في الإضافات...', 'Search extensions...'),
+            child: GlassSurface(
+              radius: 999,
+              qualityCap: 'standard',
+              child: TextField(
+                onChanged: (v) => setState(() => _query = v),
+                decoration: _capsuleSearch(
+                  context,
+                  s.t('ابحث في الإضافات...', 'Search extensions...'),
+                ),
               ),
             ),
           ),
