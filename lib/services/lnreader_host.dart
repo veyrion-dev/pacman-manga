@@ -216,7 +216,12 @@ class LnReaderHost {
     final runtime = getJavascriptRuntime(xhr: false);
     try {
       runtime.onMessage('lnfetch', (dynamic args) {
-        final req = jsonDecode('$args') as Map<String, dynamic>;
+        // flutter_js QuickJsRuntime2 already jsonDecodes the message:
+        // args arrives as a Map, not a JSON string (v1.9.1 fix; the
+        // old jsonDecode('$args') threw on every fetch).
+        final req = args is Map
+            ? Map<String, dynamic>.from(args)
+            : jsonDecode('$args') as Map<String, dynamic>;
         _bridgeFetch(runtime, req);
         return null;
       });
@@ -239,8 +244,13 @@ class LnReaderHost {
       if (result.isError) {
         throw StateError('plugin load: ${result.stringResult}');
       }
+      // flutter_js evaluateAsync is synchronous evaluate() in disguise:
+      // it returns '[object Promise]' unresolved (v1.9.1 root cause:
+      // every plugin call failed). handlePromise pumps pending jobs
+      // until the promise settles.
       final evalResult = await runtime
-          .evaluateAsync('''
+          .handlePromise(
+            runtime.evaluate('''
             (async function() {
               try {
                 var value = await ($expression);
@@ -250,7 +260,8 @@ class LnReaderHost {
                   error: String(e && e.message || e) });
               }
             })();
-          ''')
+          '''),
+          )
           .timeout(timeout);
       if (evalResult.isError) {
         throw StateError(evalResult.stringResult);

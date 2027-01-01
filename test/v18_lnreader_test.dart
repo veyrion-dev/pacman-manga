@@ -6,6 +6,7 @@ import 'package:pacman_manga/screens/cover_zoom.dart';
 import 'package:pacman_manga/services/lnreader_host.dart';
 
 void main() {
+  lnContractTests();
   group('LNReader index', () {
     test('parses ar/en plugins', () {
       final plugins = parseLnIndex('''
@@ -117,6 +118,21 @@ void main() {
       expect(tabs, contains('GlassSurface'));
       expect(tabs, contains("qualityCap: 'standard'"));
       expect(tabs, contains('t.reduceMotion ? 0 : 240'));
+    });
+  });
+}
+
+void lnContractTests() {
+  group('v1.9.1 host contract', () {
+    test('uses handlePromise not evaluateAsync', () {
+      final src = File('lib/services/lnreader_host.dart').readAsStringSync();
+      expect(src, contains('.handlePromise('));
+      expect(src, isNot(contains('.evaluateAsync(')));
+      expect(src, contains('args is Map'));
+    });
+    test('prelude fetch bridge resolves', () {
+      expect(lnPrelude, contains('__lnResolve'));
+      expect(lnPrelude, contains("sendMessage('lnfetch'"));
     });
   });
 }

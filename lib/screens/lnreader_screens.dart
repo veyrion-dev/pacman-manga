@@ -218,6 +218,18 @@ class _LnPluginScreenState extends State<LnPluginScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(color: t.textSecondary),
                       ),
+                      ExpansionTile(
+                        title: Text(
+                          s.t('تفاصيل الخطأ', 'Error details'),
+                          style: TextStyle(color: t.textSecondary),
+                        ),
+                        children: [
+                          SelectableText(
+                            '${snap.error}',
+                            style: TextStyle(color: t.textSecondary),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 12),
                       TextButton(
                         onPressed: _search,
