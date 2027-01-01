@@ -8,7 +8,7 @@ class S {
 
   String t(String arabic, String english) => ar ? arabic : english;
 
-  String get appName => 'Pac-Man Manga';
+  String get appName => t('ناون مانجا', 'noun Manga');
   String get library => t('المكتبة', 'Library');
   String get updates => t('التحديثات', 'Updates');
   String get history => t('السجل', 'History');
@@ -85,7 +85,6 @@ class S {
   String get accent => t('لون التمييز', 'Accent colour');
   String get reader => t('القارئ', 'Reader');
   String get appearance => t('المظهر', 'Appearance');
-  String get tracking => t('التتبع', 'Tracking');
   String get notConnected => t('غير متصل', 'Not connected');
   String get localSource => t('المصدر المحلي', 'Local source');
   String get importLocal => t('استيراد من الجهاز', 'Import from device');

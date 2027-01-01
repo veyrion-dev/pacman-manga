@@ -170,8 +170,8 @@ void main() {
   });
 
   group('themes', () {
-    test('six themes, contrast >= 4.5 for text and accent pairs', () {
-      expect(appThemes.length, 6);
+    test('seven themes, contrast >= 4.5 for text and accent pairs', () {
+      expect(appThemes.length, 7);
       for (final def in appThemes) {
         for (final t in [def.light, def.dark]) {
           expect(
@@ -208,7 +208,7 @@ void main() {
       );
       expect(restored.themeId, 'sakura');
       expect(restored.shapeStyle, 'pill');
-      expect(themeById('nope').id, 'pacman');
+      expect(themeById('nope').id, 'noun');
       expect(AppSettings().liquidGlass, isTrue);
       final glassOff = AppSettings.fromJson(
         jsonDecode(jsonEncode(AppSettings(liquidGlass: false).toJson()))

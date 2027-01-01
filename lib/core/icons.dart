@@ -6,10 +6,10 @@ import 'theme.dart';
 
 /// Our own drawn rounded line icons (24-unit grid, round caps/joins),
 /// so the app's icon language is original instead of stock glyphs.
-/// Use like [Icon]: `PacIcon(PacIconName.search, size: 22, color: …)`.
-/// [PacIcon.filled] fills closed shapes where that reads well and
+/// Use like [Icon]: `NounIcon(NounIconName.search, size: 22, color: …)`.
+/// [NounIcon.filled] fills closed shapes where that reads well and
 /// thickens the stroke elsewhere (selected states).
-enum PacIconName {
+enum NounIconName {
   search,
   sort,
   filter,
@@ -44,10 +44,12 @@ enum PacIconName {
   maximize,
   volume,
   sun,
+  sparkles,
+  compass,
 }
 
-class PacIcon extends StatelessWidget {
-  const PacIcon(
+class NounIcon extends StatelessWidget {
+  const NounIcon(
     this.name, {
     super.key,
     this.size = 24,
@@ -55,7 +57,7 @@ class PacIcon extends StatelessWidget {
     this.filled = false,
   });
 
-  final PacIconName name;
+  final NounIconName name;
   final double size;
   final Color? color;
   final bool filled;
@@ -67,15 +69,15 @@ class PacIcon extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size,
-      child: CustomPaint(painter: _PacIconPainter(name, resolved, filled)),
+      child: CustomPaint(painter: _NounIconPainter(name, resolved, filled)),
     );
   }
 }
 
-class _PacIconPainter extends CustomPainter {
-  const _PacIconPainter(this.name, this.color, this.filled);
+class _NounIconPainter extends CustomPainter {
+  const _NounIconPainter(this.name, this.color, this.filled);
 
-  final PacIconName name;
+  final NounIconName name;
   final Color color;
   final bool filled;
 
@@ -86,7 +88,7 @@ class _PacIconPainter extends CustomPainter {
     final stroke = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = filled ? 2.3 : 1.9
+      ..strokeWidth = filled ? 2.4 : 2.0
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     final fill = Paint()..color = color;
@@ -116,14 +118,14 @@ class _PacIconPainter extends CustomPainter {
     }
 
     switch (name) {
-      case PacIconName.search:
+      case NounIconName.search:
         circle(10.5, 10.5, 6.5);
         line(15.5, 15.5, 20.5, 20.5);
-      case PacIconName.sort:
+      case NounIconName.sort:
         line(4, 6, 20, 6);
         line(7, 12, 17, 12);
         line(10, 18, 14, 18);
-      case PacIconName.filter:
+      case NounIconName.filter:
         path(
           poly([
             (4, 5),
@@ -135,22 +137,22 @@ class _PacIconPainter extends CustomPainter {
           ], close: true),
           fillable: true,
         );
-      case PacIconName.bookmark:
+      case NounIconName.bookmark:
         path(
           poly([(7, 4), (17, 4), (17, 20), (12, 16), (7, 20)], close: true),
           fillable: true,
         );
-      case PacIconName.download:
+      case NounIconName.download:
         line(12, 4, 12, 15);
         path(poly([(7, 10.5), (12, 15.5), (17, 10.5)]));
         path(poly([(5, 16.5), (5, 20), (19, 20), (19, 16.5)]));
-      case PacIconName.trash:
+      case NounIconName.trash:
         line(4, 7, 20, 7);
         path(poly([(9.5, 7), (9.5, 4.5), (14.5, 4.5), (14.5, 7)]));
         path(poly([(6, 7), (7, 20), (17, 20), (18, 7)]), fillable: true);
         line(10, 11, 10.3, 16);
         line(14, 11, 13.7, 16);
-      case PacIconName.settings:
+      case NounIconName.settings:
         circle(12, 12, 3.2, fillable: true);
         for (var i = 0; i < 8; i++) {
           final a = i * math.pi / 4;
@@ -162,13 +164,13 @@ class _PacIconPainter extends CustomPainter {
           );
         }
         circle(12, 12, 5.6);
-      case PacIconName.chevronRight:
+      case NounIconName.chevronRight:
         path(poly([(9, 5), (16, 12), (9, 19)]));
-      case PacIconName.chevronLeft:
+      case NounIconName.chevronLeft:
         path(poly([(15, 5), (8, 12), (15, 19)]));
-      case PacIconName.play:
+      case NounIconName.play:
         path(poly([(8, 5), (19, 12), (8, 19)], close: true), fillable: true);
-      case PacIconName.book:
+      case NounIconName.book:
         final p = Path()
           ..moveTo(12, 6.5)
           ..cubicTo(10, 4.8, 7, 4.2, 4.5, 4.8)
@@ -180,7 +182,7 @@ class _PacIconPainter extends CustomPainter {
           ..close();
         path(p, fillable: true);
         line(12, 6.5, 12, 20.5);
-      case PacIconName.chart:
+      case NounIconName.chart:
         if (filled) {
           for (final (x, top) in [(5.0, 13.0), (10.5, 6.0), (16.0, 10.0)]) {
             canvas.drawRRect(
@@ -197,10 +199,10 @@ class _PacIconPainter extends CustomPainter {
           line(17.5, 20, 17.5, 10);
         }
         line(4, 20.5, 20, 20.5);
-      case PacIconName.clock:
+      case NounIconName.clock:
         circle(12, 12, 8.5);
         path(poly([(12, 7.5), (12, 12), (15.5, 14)]));
-      case PacIconName.flame:
+      case NounIconName.flame:
         final p = Path()
           ..moveTo(12, 3)
           ..cubicTo(12.8, 6.5, 17, 8.8, 17, 13.8)
@@ -214,29 +216,29 @@ class _PacIconPainter extends CustomPainter {
           ..cubicTo(12.1, 7.2, 12, 5, 12, 3)
           ..close();
         path(p, fillable: true);
-      case PacIconName.check:
+      case NounIconName.check:
         path(poly([(4.5, 12.5), (9.5, 17.5), (19.5, 6.5)]));
-      case PacIconName.close:
+      case NounIconName.close:
         line(6, 6, 18, 18);
         line(18, 6, 6, 18);
-      case PacIconName.plus:
+      case NounIconName.plus:
         line(12, 5, 12, 19);
         line(5, 12, 19, 12);
-      case PacIconName.globe:
+      case NounIconName.globe:
         circle(12, 12, 8.5);
         canvas.drawOval(
           Rect.fromCenter(center: const Offset(12, 12), width: 9, height: 17),
           stroke,
         );
         line(3.5, 12, 20.5, 12);
-      case PacIconName.layers:
+      case NounIconName.layers:
         path(
           poly([(12, 4), (20, 8.5), (12, 13), (4, 8.5)], close: true),
           fillable: true,
         );
         path(poly([(4, 13), (12, 17.5), (20, 13)]));
         path(poly([(4, 16.8), (12, 21.3), (20, 16.8)]));
-      case PacIconName.eye:
+      case NounIconName.eye:
         final p = Path()
           ..moveTo(3, 12)
           ..cubicTo(6, 6.5, 9, 5, 12, 5)
@@ -246,7 +248,7 @@ class _PacIconPainter extends CustomPainter {
           ..close();
         path(p);
         circle(12, 12, 3, fillable: true);
-      case PacIconName.eyeOff:
+      case NounIconName.eyeOff:
         final p = Path()
           ..moveTo(4.5, 6.5)
           ..cubicTo(7, 5.2, 9.5, 5, 12, 5)
@@ -256,7 +258,7 @@ class _PacIconPainter extends CustomPainter {
           ..cubicTo(4.2, 14.6, 6, 16.4, 8, 17.6);
         path(p);
         line(4, 4, 20, 20);
-      case PacIconName.wifi:
+      case NounIconName.wifi:
         for (final r in [4.5, 8.0, 11.5]) {
           canvas.drawArc(
             Rect.fromCircle(center: const Offset(12, 18), radius: r),
@@ -267,7 +269,7 @@ class _PacIconPainter extends CustomPainter {
           );
         }
         dot(12, 18.5, 1.7);
-      case PacIconName.database:
+      case NounIconName.database:
         canvas.drawOval(
           Rect.fromCenter(center: const Offset(12, 6), width: 14, height: 6),
           stroke,
@@ -288,7 +290,7 @@ class _PacIconPainter extends CustomPainter {
           false,
           stroke,
         );
-      case PacIconName.refresh:
+      case NounIconName.refresh:
         canvas.drawArc(
           Rect.fromCircle(center: const Offset(12, 12), radius: 7.5),
           -math.pi * 0.35,
@@ -297,13 +299,13 @@ class _PacIconPainter extends CustomPainter {
           stroke,
         );
         path(poly([(19.8, 4.2), (19.6, 9.2), (14.8, 8.2)]));
-      case PacIconName.palette:
+      case NounIconName.palette:
         circle(12, 12, 8.5);
         dot(8.5, 9.5, 1.5);
         dot(13.5, 7.8, 1.5);
         dot(16.5, 12, 1.5);
         circle(9, 15.5, 1.8);
-      case PacIconName.grid:
+      case NounIconName.grid:
         for (final (x, y) in [
           (4.5, 4.5),
           (13.5, 4.5),
@@ -317,12 +319,12 @@ class _PacIconPainter extends CustomPainter {
           if (filled) canvas.drawRRect(rrect, fill);
           canvas.drawRRect(rrect, stroke);
         }
-      case PacIconName.list:
+      case NounIconName.list:
         for (final y in [6.0, 12.0, 18.0]) {
           dot(5.5, y, 1.5);
           line(9.5, y, 20, y);
         }
-      case PacIconName.history:
+      case NounIconName.history:
         canvas.drawArc(
           Rect.fromCircle(center: const Offset(12, 13), radius: 7.5),
           math.pi * 0.75,
@@ -332,7 +334,7 @@ class _PacIconPainter extends CustomPainter {
         );
         path(poly([(4.2, 4.5), (4.6, 9.5), (9.4, 8.4)]));
         path(poly([(12, 9.5), (12, 13), (15, 14.8)]));
-      case PacIconName.bell:
+      case NounIconName.bell:
         final p = Path()
           ..moveTo(6, 17)
           ..lineTo(6, 11)
@@ -342,7 +344,7 @@ class _PacIconPainter extends CustomPainter {
         path(p, fillable: true);
         line(4, 17, 20, 17);
         dot(12, 20.2, 1.6);
-      case PacIconName.shield:
+      case NounIconName.shield:
         final p = Path()
           ..moveTo(12, 3.5)
           ..lineTo(19, 6)
@@ -355,7 +357,7 @@ class _PacIconPainter extends CustomPainter {
         if (!filled) {
           path(poly([(8.8, 12), (11.2, 14.4), (15.4, 9.6)]));
         }
-      case PacIconName.zap:
+      case NounIconName.zap:
         path(
           poly([
             (13, 3),
@@ -367,12 +369,12 @@ class _PacIconPainter extends CustomPainter {
           ], close: true),
           fillable: true,
         );
-      case PacIconName.maximize:
+      case NounIconName.maximize:
         path(poly([(9, 4.5), (4.5, 4.5), (4.5, 9)]));
         path(poly([(15, 4.5), (19.5, 4.5), (19.5, 9)]));
         path(poly([(19.5, 15), (19.5, 19.5), (15, 19.5)]));
         path(poly([(9, 19.5), (4.5, 19.5), (4.5, 15)]));
-      case PacIconName.volume:
+      case NounIconName.volume:
         path(
           poly([
             (4.5, 9.5),
@@ -398,7 +400,34 @@ class _PacIconPainter extends CustomPainter {
           false,
           stroke,
         );
-      case PacIconName.sun:
+      case NounIconName.sparkles:
+        path(
+          poly([
+            (12, 4),
+            (13.8, 10.2),
+            (20, 12),
+            (13.8, 13.8),
+            (12, 20),
+            (10.2, 13.8),
+            (4, 12),
+            (10.2, 10.2),
+          ], close: true),
+          fillable: true,
+        );
+        dot(19, 5, 1.3);
+        dot(5, 19, 1.3);
+      case NounIconName.compass:
+        circle(12, 12, 8.5);
+        path(
+          poly([
+            (15.5, 8.5),
+            (13.5, 13.5),
+            (8.5, 15.5),
+            (10.5, 10.5),
+          ], close: true),
+          fillable: true,
+        );
+      case NounIconName.sun:
         circle(12, 12, 4.2, fillable: true);
         for (var i = 0; i < 8; i++) {
           final a = i * math.pi / 4;
@@ -413,11 +442,11 @@ class _PacIconPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PacIconPainter old) =>
+  bool shouldRepaint(_NounIconPainter old) =>
       old.name != name || old.color != color || old.filled != filled;
 }
 
-/// Circular glass button: [icon] is a [PacIconName], an [IconData],
+/// Circular glass button: [icon] is a [NounIconName], an [IconData],
 /// or a ready widget. Selected fills with the accent (filled icon).
 class GlassCircleButton extends StatelessWidget {
   const GlassCircleButton({
@@ -445,7 +474,7 @@ class GlassCircleButton extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final fg = selected ? t.onAccent : t.textPrimary;
     final Widget glyph = switch (icon) {
-      PacIconName name => PacIcon(
+      NounIconName name => NounIcon(
         name,
         size: iconSize,
         color: fg,
@@ -486,7 +515,7 @@ class GlassCircleButton extends StatelessWidget {
   }
 }
 
-/// Small capsule label badge; [icon] is a [PacIconName], an
+/// Small capsule label badge; [icon] is a [NounIconName], an
 /// [IconData], or a ready widget. The label may be passed as
 /// [label] (the screens' contract) or [text].
 class CapsuleBadge extends StatelessWidget {
@@ -510,7 +539,7 @@ class CapsuleBadge extends StatelessWidget {
     final t = context.soft;
     final fg = foregroundColor ?? t.onAccent;
     final Widget? glyph = switch (icon) {
-      PacIconName name => PacIcon(name, size: 12, color: fg, filled: true),
+      NounIconName name => NounIcon(name, size: 12, color: fg, filled: true),
       IconData data => Icon(data, size: 12, color: fg),
       Widget w => w,
       _ => null,
@@ -539,3 +568,7 @@ class CapsuleBadge extends StatelessWidget {
     );
   }
 }
+
+/// Back-compat aliases (pre-noun names).
+typedef PacIcon = NounIcon;
+typedef PacIconName = NounIconName;

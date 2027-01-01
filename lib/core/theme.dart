@@ -17,7 +17,7 @@ import 'strings.dart';
 
 /// Clear Soft UI design system (flutter_soft_ui_design skill): same-color
 /// surfaces on the scaffold base, dual shadows from ONE physical light
-/// source (top-left, never mirrored in RTL), one accent — Pac-Man yellow
+/// source (top-left, never mirrored in RTL), one accent — noun black/white by default
 /// with dark on-accent text. [SoftTokens.accentInk] is the readable amber
 /// for accent text/icons on the base; yellow itself fills primary actions,
 /// selected chips/segments and the bottom-bar indicator.
@@ -238,9 +238,38 @@ SoftTokens _tokens({
 /// shapes are the separate soft/sharp/pill style in Settings).
 final List<AppThemeDef> appThemes = [
   const AppThemeDef(
+    id: 'noun',
+    nameAr: 'نون أبيض وأسود',
+    nameEn: 'noun Black & White',
+    light: SoftTokens(
+      base: Color(0xFFFFFFFF),
+      shadowDark: Color(0xFFD9D9D9),
+      shadowLight: Color(0xFFFFFFFF),
+      inset: Color(0xFFF2F2F2),
+      textPrimary: Color(0xFF0A0A0A),
+      textSecondary: Color(0xFF4D4D4D),
+      accent: Color(0xFF0A0A0A),
+      onAccent: Color(0xFFFFFFFF),
+      accentInk: Color(0xFF0A0A0A),
+      navy: Color(0xFF0A0A0A),
+    ),
+    dark: SoftTokens(
+      base: Color(0xFF0A0A0A),
+      shadowDark: Color(0xFF000000),
+      shadowLight: Color(0xFF262626),
+      inset: Color(0xFF161616),
+      textPrimary: Color(0xFFFFFFFF),
+      textSecondary: Color(0xFFBFBFBF),
+      accent: Color(0xFFFFFFFF),
+      onAccent: Color(0xFF0A0A0A),
+      accentInk: Color(0xFFFFFFFF),
+      navy: Color(0xFF000000),
+    ),
+  ),
+  const AppThemeDef(
     id: 'pacman',
-    nameAr: 'أصفر باك-مان',
-    nameEn: 'Pac-Man Yellow',
+    nameAr: 'أصفر',
+    nameEn: 'Yellow',
     light: SoftTokens.light,
     dark: SoftTokens.dark,
   ),
@@ -362,7 +391,7 @@ double shapeRadiusScale(String shapeStyle) => switch (shapeStyle) {
 
 ThemeData buildTheme({
   required bool dark,
-  String themeId = 'pacman',
+  String themeId = 'noun',
   String shapeStyle = 'soft',
   bool liquidGlass = true,
   String glassQuality = 'auto',
@@ -943,56 +972,84 @@ class SoftCard extends StatelessWidget {
   );
 }
 
-/// Original wedge-mouth mark drawn in code: yellow disc eating a trail of
-/// manga page panels. Not copied artwork.
-class PacMark extends StatelessWidget {
-  const PacMark({super.key, this.size = 54});
+/// noun mark: original faceless white silhouette head in profile on
+/// black (inspired by Ahmed's reference image, redrawn simplified).
+class NounMark extends StatelessWidget {
+  const NounMark({super.key, this.size = 54, this.onDark = true});
 
   final double size;
+  final bool onDark;
 
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(size: Size(size * 1.7, size), painter: _PacMarkPainter());
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size(size, size),
+    painter: _NounMarkPainter(onDark: onDark),
+  );
 }
 
-class _PacMarkPainter extends CustomPainter {
+typedef PacMark = NounMark;
+
+class _NounMarkPainter extends CustomPainter {
+  const _NounMarkPainter({required this.onDark});
+  final bool onDark;
+
   @override
   void paint(Canvas canvas, Size size) {
-    final r = size.height / 2;
-    final center = Offset(r, r);
-    final path = Path()
-      ..moveTo(center.dx, center.dy)
-      ..arcTo(
-        Rect.fromCircle(center: center, radius: r),
-        math.pi / 5,
-        math.pi * 2 - math.pi * 2 / 5,
-        false,
-      )
+    final s = size.width / 100;
+    canvas.scale(s, s);
+    // black rounded field
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(0, 0, 100, 100),
+        const Radius.circular(24),
+      ),
+      Paint()
+        ..color = onDark ? const Color(0xFF000000) : const Color(0xFF0A0A0A),
+    );
+    // stars
+    final star = Paint()..color = Colors.white.withValues(alpha: 0.75);
+    for (final (x, y, r) in [
+      (18.0, 16.0, 1.6),
+      (84.0, 12.0, 1.2),
+      (90.0, 34.0, 1.0),
+    ]) {
+      canvas.drawCircle(Offset(x, y), r, star);
+    }
+    // silhouette profile facing left: hood dome, brow, nose cut, jaw
+    final head = Path()
+      ..moveTo(38, 88)
+      ..lineTo(40, 66)
+      ..lineTo(30, 62)
+      ..lineTo(31, 50)
+      ..cubicTo(30, 44, 33, 40, 36, 36)
+      ..cubicTo(40, 20, 52, 12, 66, 13)
+      ..cubicTo(82, 14, 90, 26, 89, 44)
+      ..cubicTo(88, 60, 84, 72, 80, 88)
       ..close();
-    canvas.drawPath(path, Paint()..color = const Color(0xFFFFC21C));
-    final page = Paint()..color = Colors.white;
-    final line = Paint()
-      ..color = const Color(0xFF1D2440)
-      ..strokeWidth = size.height * 0.045
-      ..style = PaintingStyle.stroke;
-    for (var i = 0; i < 3; i++) {
-      final w = size.height * (0.42 - i * 0.07);
-      final h = w * 1.35;
-      final left = size.height * 1.12 + i * size.height * 0.34;
-      final rect = Rect.fromLTWH(left, center.dy - h / 2, w, h);
-      final rr = RRect.fromRectAndRadius(rect, Radius.circular(w * 0.18));
-      canvas.drawRRect(rr, page);
-      canvas.drawRRect(rr, line);
+    canvas.drawPath(head, Paint()..color = Colors.white);
+    // jaw shadow hatching cut
+    final shade = Paint()
+      ..color = const Color(0xFF9A9A9A)
+      ..strokeWidth = 1.4
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < 4; i++) {
       canvas.drawLine(
-        Offset(rect.left + w * 0.18, rect.top + h * 0.38),
-        Offset(rect.right - w * 0.18, rect.top + h * 0.38),
-        line,
+        Offset(44 + i * 4.0, 64 + i * 2.0),
+        Offset(56 + i * 4.0, 58 + i * 2.0),
+        shade,
       );
     }
+    // neck shadow wedge
+    final wedge = Path()
+      ..moveTo(52, 88)
+      ..lineTo(62, 62)
+      ..lineTo(70, 88)
+      ..close();
+    canvas.drawPath(wedge, Paint()..color = const Color(0xFFD9D9D9));
   }
 
   @override
-  bool shouldRepaint(_PacMarkPainter old) => false;
+  bool shouldRepaint(_NounMarkPainter old) => old.onDark != onDark;
 }
 
 class SectionTitle extends StatelessWidget {
@@ -1189,19 +1246,15 @@ class _CoverImageState extends State<CoverImage> {
   }
 
   /// Generated title cover: deterministic gradient from the title hash,
-  /// big title text and the PacMark. Used for hide-covers, missing
+  /// big title text and the noun mark. Used for hide-covers, missing
   /// covers, data-saver cache misses and load errors alike.
   Widget _generatedCover() {
     final manga = widget.manga;
     const palettes = <(Color, Color)>[
-      (Color(0xFF1D2440), Color(0xFF2E3A6E)),
-      (Color(0xFF3A1030), Color(0xFF6E2E5A)),
-      (Color(0xFF0C2B1C), Color(0xFF1E5C3D)),
-      (Color(0xFF33140A), Color(0xFF7A3A14)),
-      (Color(0xFF101A33), Color(0xFF2456A6)),
-      (Color(0xFF2A0E12), Color(0xFF7A1E2B)),
-      (Color(0xFF1D1438), Color(0xFF4B2FBF)),
-      (Color(0xFF0A2A33), Color(0xFF146E7A)),
+      (Color(0xFF0A0A0A), Color(0xFF2B2B2B)),
+      (Color(0xFF1A1A1A), Color(0xFF3D3D3D)),
+      (Color(0xFF000000), Color(0xFF262626)),
+      (Color(0xFF242424), Color(0xFF4D4D4D)),
     ];
     var hash = 0;
     for (final unit in manga.title.codeUnits) {
@@ -1220,7 +1273,7 @@ class _CoverImageState extends State<CoverImage> {
         builder: (context, constraints) {
           final w = constraints.maxWidth;
           if (w < 64) {
-            return const Center(child: PacMark(size: 20));
+            return const Center(child: NounMark(size: 28));
           }
           return Center(
             child: Padding(
@@ -1228,7 +1281,7 @@ class _CoverImageState extends State<CoverImage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  PacMark(size: w > 150 ? 40 : 30),
+                  NounMark(size: w > 150 ? 52 : 40),
                   const SizedBox(height: 10),
                   Flexible(
                     child: Text(

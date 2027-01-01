@@ -1,4 +1,4 @@
-/// Domain models for Pac-Man Manga: original Dart models for manga,
+/// Domain models for noun Manga: original Dart models for manga,
 /// chapter, category, history, downloads and extension repositories.
 library;
 
@@ -409,7 +409,8 @@ class AppSettings {
     this.sourceLanguages = const ['en', 'ar'],
     this.hiddenSourceKeys = const [],
     this.restoredBlockedPkgs = const [],
-    this.themeId = 'pacman',
+    this.themeId = 'noun',
+    this.nounThemeMigrated = false,
     this.shapeStyle = 'soft',
     this.removedBundledPkgs = const [],
     this.liquidGlass = true,
@@ -486,6 +487,10 @@ class AppSettings {
 
   /// Colour theme id (see appThemes in theme.dart).
   String themeId;
+
+  /// True once the noun B/W default migration ran or the user picked
+  /// a theme explicitly; explicit choices are never overridden.
+  bool nounThemeMigrated;
 
   /// Shape style: soft | sharp | pill.
   String shapeStyle;
@@ -581,6 +586,7 @@ class AppSettings {
     'hiddenSourceKeys': hiddenSourceKeys,
     'restoredBlockedPkgs': restoredBlockedPkgs,
     'themeId': themeId,
+    'nounThemeMigrated': nounThemeMigrated,
     'shapeStyle': shapeStyle,
     'removedBundledPkgs': removedBundledPkgs,
     'liquidGlass': liquidGlass,
@@ -649,7 +655,16 @@ class AppSettings {
     restoredBlockedPkgs: ((j['restoredBlockedPkgs'] as List?) ?? const [])
         .map((e) => '$e')
         .toList(),
-    themeId: j['themeId'] as String? ?? 'pacman',
+    // noun migration: old default 'pacman' (or missing) becomes the
+    // white/black noun theme once; any other stored theme was an
+    // explicit user choice and is respected.
+    themeId: (j['nounThemeMigrated'] as bool? ?? false)
+        ? (j['themeId'] as String? ?? 'noun')
+        : ((j['themeId'] as String?) == null ||
+                  (j['themeId'] as String?) == 'pacman'
+              ? 'noun'
+              : j['themeId'] as String),
+    nounThemeMigrated: true,
     shapeStyle: j['shapeStyle'] as String? ?? 'soft',
     removedBundledPkgs: ((j['removedBundledPkgs'] as List?) ?? const [])
         .map((e) => '$e')

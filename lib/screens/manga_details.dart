@@ -10,6 +10,7 @@ import '../core/strings.dart';
 import '../core/theme.dart';
 import '../services/cover_palette.dart';
 import '../services/extension_bridge.dart';
+import '../services/recommendations.dart';
 import 'common.dart';
 import 'reader.dart';
 
@@ -25,7 +26,8 @@ class MangaDetailsScreen extends StatefulWidget {
 class _MangaDetailsScreenState extends State<MangaDetailsScreen> {
   bool _loading = true;
   Object? _error;
-  bool _showDescription = false;
+  int _tab = 0; // 0 chapters, 1 description + recommendations
+  Future<List<Recommendation>>? _recommendations;
   bool _unreadOnly = false;
   bool _downloadedOnly = false;
   bool _bookmarkedOnly = false;
@@ -298,18 +300,6 @@ class _MangaDetailsScreenState extends State<MangaDetailsScreen> {
                               ),
                             ],
                           ),
-                          if (manga.genres.isNotEmpty) ...[
-                            const SizedBox(height: 10),
-                            Wrap(
-                              alignment: WrapAlignment.center,
-                              spacing: 7,
-                              runSpacing: 7,
-                              children: [
-                                for (final genre in manga.genres)
-                                  _capsule(genre, tinted: true),
-                              ],
-                            ),
-                          ],
                           const SizedBox(height: 18),
                           FilledButton.icon(
                             style: FilledButton.styleFrom(
@@ -480,208 +470,195 @@ class _MangaDetailsScreenState extends State<MangaDetailsScreen> {
                           ),
                           const SizedBox(height: 18),
                           _directionRow(scope, s, manga),
-                          if (manga.description.isNotEmpty) ...[
-                            const SizedBox(height: 16),
-                            Text(
-                              manga.description,
-                              maxLines: _showDescription ? null : 4,
-                              overflow: _showDescription
-                                  ? null
-                                  : TextOverflow.ellipsis,
-                              style: TextStyle(
-                                height: 1.65,
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .onSurfaceVariant,
-                              ),
-                            ),
-                            Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: TextButton(
-                                onPressed: () => setState(
-                                  () => _showDescription = !_showDescription,
-                                ),
-                                child: Text(
-                                  _showDescription
-                                      ? s.t('إخفاء', 'Show less')
-                                      : s.t('المزيد', 'Show more'),
-                                ),
-                              ),
-                            ),
-                          ],
                         ],
                       ),
                     ),
                   ),
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 22, 16, 6),
+                      padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
                       child: Row(
                         children: [
-                          Expanded(
-                            child: Text(
-                              selecting
-                                  ? s.t(
-                                      '${_selected.length} محدد',
-                                      '${_selected.length} selected',
-                                    )
-                                  : s.chapters,
-                              style: const TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                          if (!selecting) ...[
-                            _capsule('${allChapters.length}', accent: true),
-                            const SizedBox(width: 8),
-                          ],
-                          if (selecting) ...[
-                            _glassBtn(
-                              PacIconName.check,
-                              tooltip: s.markRead,
-                              filled: true,
-                              onTap: () => _bulk(scope, read: true),
-                            ),
-                            const SizedBox(width: 8),
-                            _glassBtn(
-                              PacIconName.eyeOff,
-                              tooltip: s.markUnread,
-                              onTap: () => _bulk(scope, read: false),
-                            ),
-                            const SizedBox(width: 8),
-                            _glassBtn(
-                              PacIconName.download,
-                              tooltip: s.download,
-                              onTap: () => _bulkDownload(scope, manga),
-                            ),
-                            const SizedBox(width: 8),
-                            _glassBtn(
-                              PacIconName.close,
-                              tooltip: s.cancel,
-                              onTap: () => setState(_selected.clear),
-                            ),
-                          ] else ...[
-                            _glassBtn(
-                              PacIconName.filter,
-                              tooltip: s.filter,
-                              filled:
-                                  _unreadOnly ||
-                                  _downloadedOnly ||
-                                  _bookmarkedOnly,
-                              onTap: () => _chapterFilters(s),
-                            ),
-                            const SizedBox(width: 8),
-                            PopupMenuButton<ChapterSort>(
-                              tooltip: s.sort,
-                              initialValue: controller.settings.chapterSort,
-                              onSelected: (v) => controller.updateSettings(
-                                (st) => st.chapterSort = v,
-                              ),
-                              child: SoftSurface(
-                                radius: 999,
-                                depth: 3,
-                                padding: const EdgeInsets.all(10),
-                                child: PacIcon(
-                                  PacIconName.sort,
-                                  size: 20,
-                                  color: context.soft.textPrimary,
-                                ),
-                              ),
-                              itemBuilder: (context) => [
-                                CheckedPopupMenuItem(
-                                  value: ChapterSort.numberDesc,
-                                  checked:
-                                      controller.settings.chapterSort ==
-                                      ChapterSort.numberDesc,
-                                  child: Text(
-                                    s.t(
-                                      'الرقم: الأحدث أولًا',
-                                      'Number: newest first',
-                                    ),
-                                  ),
-                                ),
-                                CheckedPopupMenuItem(
-                                  value: ChapterSort.numberAsc,
-                                  checked:
-                                      controller.settings.chapterSort ==
-                                      ChapterSort.numberAsc,
-                                  child: Text(
-                                    s.t(
-                                      'الرقم: الأقدم أولًا',
-                                      'Number: oldest first',
-                                    ),
-                                  ),
-                                ),
-                                CheckedPopupMenuItem(
-                                  value: ChapterSort.dateDesc,
-                                  checked:
-                                      controller.settings.chapterSort ==
-                                      ChapterSort.dateDesc,
-                                  child: Text(
-                                    s.t(
-                                      'التاريخ: الأحدث أولًا',
-                                      'Date: newest first',
-                                    ),
-                                  ),
-                                ),
-                                CheckedPopupMenuItem(
-                                  value: ChapterSort.dateAsc,
-                                  checked:
-                                      controller.settings.chapterSort ==
-                                      ChapterSort.dateAsc,
-                                  child: Text(
-                                    s.t(
-                                      'التاريخ: الأقدم أولًا',
-                                      'Date: oldest first',
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
+                          _tabButton(s.chapters, 0, PacIconName.list),
+                          const SizedBox(width: 10),
+                          _tabButton(s.description, 1, PacIconName.book),
                         ],
                       ),
                     ),
                   ),
-                  if (_loading && allChapters.isEmpty)
-                    const SliverToBoxAdapter(
-                      child: Padding(
-                        padding: EdgeInsets.all(40),
-                        child: Center(child: CircularProgressIndicator()),
-                      ),
-                    )
-                  else if (_error != null && allChapters.isEmpty)
+                  if (_tab == 1)
+                    SliverToBoxAdapter(child: _descriptionTab(scope, s, manga))
+                  else ...[
                     SliverToBoxAdapter(
                       child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: ErrorState(
-                          s: s,
-                          message: sourceErrorMessage(s, _error!),
-                          detail: sourceErrorDetail(_error!),
-                          onRetry: _refresh,
+                        padding: const EdgeInsets.fromLTRB(20, 22, 16, 6),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                selecting
+                                    ? s.t(
+                                        '${_selected.length} محدد',
+                                        '${_selected.length} selected',
+                                      )
+                                    : s.chapters,
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                            if (!selecting) ...[
+                              _capsule('${allChapters.length}', accent: true),
+                              const SizedBox(width: 8),
+                            ],
+                            if (selecting) ...[
+                              _glassBtn(
+                                PacIconName.check,
+                                tooltip: s.markRead,
+                                filled: true,
+                                onTap: () => _bulk(scope, read: true),
+                              ),
+                              const SizedBox(width: 8),
+                              _glassBtn(
+                                PacIconName.eyeOff,
+                                tooltip: s.markUnread,
+                                onTap: () => _bulk(scope, read: false),
+                              ),
+                              const SizedBox(width: 8),
+                              _glassBtn(
+                                PacIconName.download,
+                                tooltip: s.download,
+                                onTap: () => _bulkDownload(scope, manga),
+                              ),
+                              const SizedBox(width: 8),
+                              _glassBtn(
+                                PacIconName.close,
+                                tooltip: s.cancel,
+                                onTap: () => setState(_selected.clear),
+                              ),
+                            ] else ...[
+                              _glassBtn(
+                                PacIconName.filter,
+                                tooltip: s.filter,
+                                filled:
+                                    _unreadOnly ||
+                                    _downloadedOnly ||
+                                    _bookmarkedOnly,
+                                onTap: () => _chapterFilters(s),
+                              ),
+                              const SizedBox(width: 8),
+                              PopupMenuButton<ChapterSort>(
+                                tooltip: s.sort,
+                                initialValue: controller.settings.chapterSort,
+                                onSelected: (v) => controller.updateSettings(
+                                  (st) => st.chapterSort = v,
+                                ),
+                                child: SoftSurface(
+                                  radius: 999,
+                                  depth: 3,
+                                  padding: const EdgeInsets.all(10),
+                                  child: PacIcon(
+                                    PacIconName.sort,
+                                    size: 20,
+                                    color: context.soft.textPrimary,
+                                  ),
+                                ),
+                                itemBuilder: (context) => [
+                                  CheckedPopupMenuItem(
+                                    value: ChapterSort.numberDesc,
+                                    checked:
+                                        controller.settings.chapterSort ==
+                                        ChapterSort.numberDesc,
+                                    child: Text(
+                                      s.t(
+                                        'الرقم: الأحدث أولًا',
+                                        'Number: newest first',
+                                      ),
+                                    ),
+                                  ),
+                                  CheckedPopupMenuItem(
+                                    value: ChapterSort.numberAsc,
+                                    checked:
+                                        controller.settings.chapterSort ==
+                                        ChapterSort.numberAsc,
+                                    child: Text(
+                                      s.t(
+                                        'الرقم: الأقدم أولًا',
+                                        'Number: oldest first',
+                                      ),
+                                    ),
+                                  ),
+                                  CheckedPopupMenuItem(
+                                    value: ChapterSort.dateDesc,
+                                    checked:
+                                        controller.settings.chapterSort ==
+                                        ChapterSort.dateDesc,
+                                    child: Text(
+                                      s.t(
+                                        'التاريخ: الأحدث أولًا',
+                                        'Date: newest first',
+                                      ),
+                                    ),
+                                  ),
+                                  CheckedPopupMenuItem(
+                                    value: ChapterSort.dateAsc,
+                                    checked:
+                                        controller.settings.chapterSort ==
+                                        ChapterSort.dateAsc,
+                                    child: Text(
+                                      s.t(
+                                        'التاريخ: الأقدم أولًا',
+                                        'Date: oldest first',
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ],
                         ),
                       ),
-                    )
-                  else if (chapters.isEmpty)
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.all(32),
-                        child: EmptyState(
-                          icon: Icons.menu_book_outlined,
-                          message: s.t(
-                            'لا فصول مطابقة',
-                            'No matching chapters',
+                    ),
+                    if (_loading && allChapters.isEmpty)
+                      const SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.all(40),
+                          child: Center(child: CircularProgressIndicator()),
+                        ),
+                      )
+                    else if (_error != null && allChapters.isEmpty)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: ErrorState(
+                            s: s,
+                            message: sourceErrorMessage(s, _error!),
+                            detail: sourceErrorDetail(_error!),
+                            onRetry: _refresh,
                           ),
                         ),
+                      )
+                    else if (chapters.isEmpty)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.all(32),
+                          child: EmptyState(
+                            icon: Icons.menu_book_outlined,
+                            message: s.t(
+                              'لا فصول مطابقة',
+                              'No matching chapters',
+                            ),
+                          ),
+                        ),
+                      )
+                    else
+                      SliverList.builder(
+                        itemCount: chapters.length,
+                        itemBuilder: (context, index) =>
+                            _chapterTile(scope, s, manga, chapters[index]),
                       ),
-                    )
-                  else
-                    SliverList.builder(
-                      itemCount: chapters.length,
-                      itemBuilder: (context, index) =>
-                          _chapterTile(scope, s, manga, chapters[index]),
-                    ),
+                  ],
                   const SliverToBoxAdapter(child: SizedBox(height: 48)),
                 ],
               ),
@@ -689,6 +666,201 @@ class _MangaDetailsScreenState extends State<MangaDetailsScreen> {
           },
         );
       },
+    );
+  }
+
+  Widget _tabButton(String label, int index, PacIconName icon) {
+    final selected = _tab == index;
+    final t = context.soft;
+    return Expanded(
+      child: PressScale(
+        onTap: () => setState(() {
+          _tab = index;
+          if (index == 1) _recommendations ??= _loadRecommendations();
+        }),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 13),
+          decoration: BoxDecoration(
+            color: selected ? _accent(context) : t.base,
+            borderRadius: BorderRadius.circular(999),
+            boxShadow: selected ? const [] : t.raised(3),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              PacIcon(
+                icon,
+                size: 18,
+                color: selected ? _onAccent(context) : t.textPrimary,
+                filled: selected,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w800,
+                  color: selected ? _onAccent(context) : t.textPrimary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<List<Recommendation>> _loadRecommendations() async {
+    final scope = _scope;
+    final manga = _manga;
+    if (manga == null) return const [];
+    final controller = scope.controller;
+    final source = controller.sources[manga.sourceId];
+    final candidates = source == null
+        ? <MangaItem>[]
+        : await fetchSourceCandidates(source, manga);
+    // Local library titles also feed the taste ranking pool.
+    candidates.addAll(controller.libraryManga);
+    final taste = TasteProfile.learn(
+      library: controller.libraryManga,
+      chaptersByManga: {
+        for (final m in controller.libraryManga)
+          m.id: controller.chaptersFor(m.id),
+      },
+    );
+    return rankRecommendations(
+      seed: manga,
+      candidates: candidates,
+      taste: taste,
+      excludeIds: controller.libraryManga.map((m) => m.id).toSet(),
+    );
+  }
+
+  Widget _descriptionTab(AppScope scope, S s, MangaItem manga) {
+    final t = context.soft;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (manga.genres.isNotEmpty) ...[
+            Wrap(
+              spacing: 7,
+              runSpacing: 7,
+              children: [
+                for (final genre in manga.genres) _capsule(genre, tinted: true),
+              ],
+            ),
+            const SizedBox(height: 16),
+          ],
+          Text(
+            manga.description.isEmpty
+                ? s.t('لا وصف متاح لهذا العمل.', 'No description available.')
+                : manga.description,
+            style: TextStyle(height: 1.7, fontSize: 15, color: t.textPrimary),
+          ),
+          const SizedBox(height: 26),
+          Row(
+            children: [
+              PacIcon(
+                PacIconName.sparkles,
+                size: 20,
+                color: _ink(context),
+                filled: true,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  s.t('التوصيات', 'Recommendations'),
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            s.t(
+              'من نفس المصدر، ومرتبة حسب ذوقك المتعلم على جهازك فقط.',
+              'From the same source, ranked by taste learned on your device only.',
+            ),
+            style: TextStyle(fontSize: 12.5, color: t.textSecondary),
+          ),
+          const SizedBox(height: 14),
+          FutureBuilder<List<Recommendation>>(
+            future: _recommendations ??= _loadRecommendations(),
+            builder: (context, snap) {
+              if (snap.connectionState != ConnectionState.done) {
+                return const Padding(
+                  padding: EdgeInsets.all(32),
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+              final recs = snap.data ?? const <Recommendation>[];
+              if (recs.isEmpty) {
+                return EmptyState(
+                  icon: Icons.auto_awesome_outlined,
+                  message: s.t(
+                    'لا توصيات بعد. اقرأ أكثر وستتعلم الخوارزمية ذوقك.',
+                    'No recommendations yet. Read more and the algorithm will learn your taste.',
+                  ),
+                );
+              }
+              return GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  mainAxisSpacing: 14,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 0.52,
+                ),
+                itemCount: recs.length,
+                itemBuilder: (context, i) {
+                  final rec = recs[i];
+                  final reasons = s.ar ? rec.reasonsAr : rec.reasonsEn;
+                  return PressScale(
+                    onTap: () {
+                      scope.controller.upsertManga(rec.manga);
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              MangaDetailsScreen(mangaId: rec.manga.id),
+                        ),
+                      );
+                    },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: CoverImage(manga: rec.manga, radius: 18),
+                        ),
+                        const SizedBox(height: 7),
+                        Text(
+                          rec.manga.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            height: 1.3,
+                          ),
+                        ),
+                        if (reasons.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          _capsule(reasons.first, tinted: true),
+                        ],
+                      ],
+                    ),
+                  );
+                },
+              );
+            },
+          ),
+        ],
+      ),
     );
   }
 
@@ -752,12 +924,16 @@ class _MangaDetailsScreenState extends State<MangaDetailsScreen> {
             PacIcon(icon, size: 14, color: fg, filled: accent),
             const SizedBox(width: 5),
           ],
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
-              color: fg,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: fg,
+              ),
             ),
           ),
         ],

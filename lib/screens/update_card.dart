@@ -122,8 +122,8 @@ class _UpdateCardState extends State<UpdateCard> {
         if (!mounted) return;
         setState(
           () => _notice = s.t(
-            'اسمح بتثبيت التطبيقات من Pac-Man Manga في الإعدادات، ثم ارجع واضغط تثبيت.',
-            'Allow installing apps from Pac-Man Manga in Settings, then come back and tap Install.',
+            'اسمح بتثبيت التطبيقات من noun Manga في الإعدادات، ثم ارجع واضغط تثبيت.',
+            'Allow installing apps from noun Manga in Settings, then come back and tap Install.',
           ),
         );
         await _actions.openInstallSettings();

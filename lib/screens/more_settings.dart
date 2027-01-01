@@ -198,20 +198,12 @@ class MoreScreen extends StatelessWidget {
                         onTap: () => _push(context, const BackupScreen()),
                       ),
                       _divider(context),
-                      _groupRow(
-                        context,
-                        icon: PacIconName.refresh,
-                        title: s.tracking,
-                        subtitle: s.notConnected,
-                        badge: s.notConnected,
-                        onTap: () => _push(context, const TrackingScreen()),
-                      ),
                       _divider(context),
                       _groupRow(
                         context,
                         icon: PacIconName.shield,
                         title: s.about,
-                        subtitle: 'Pac-Man Manga $kCurrentVersionName',
+                        subtitle: 'noun Manga $kCurrentVersionName',
                         badge: kCurrentVersionName,
                         onTap: () => _push(context, const AboutScreen()),
                       ),
@@ -1322,7 +1314,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             for (final def in appThemes)
               PressScale(
                 onTap: () => scope.controller.updateSettings(
-                  (st) => st.themeId = def.id,
+                  (st) => st
+                    ..themeId = def.id
+                    ..nounThemeMigrated = true,
                 ),
                 child: SoftCard(
                   padding: const EdgeInsets.all(12),
@@ -1981,13 +1975,13 @@ class BackupScreen extends StatelessWidget {
         .replaceAll(':', '-')
         .split('.')
         .first;
-    final file = File('${docs.path}/pacman-manga-backup-$stamp.json');
+    final file = File('${docs.path}/noun-manga-backup-$stamp.json');
     await file.writeAsString(
       const JsonEncoder.withIndent('  ').convert(data),
       flush: true,
     );
     await SharePlus.instance.share(
-      ShareParams(files: [XFile(file.path)], subject: 'Pac-Man Manga backup'),
+      ShareParams(files: [XFile(file.path)], subject: 'noun Manga backup'),
     );
   }
 
@@ -2004,7 +1998,7 @@ class BackupScreen extends StatelessWidget {
         throw const StoreCorruptException('Backup root is not an object');
       }
       if (decoded['schema'] == null) {
-        throw const StoreCorruptException('Not a Pac-Man Manga backup');
+        throw const StoreCorruptException('Not a noun Manga backup');
       }
       scope.controller.applyData(decoded, validate: true);
       scope.controller.touch();
@@ -2099,7 +2093,7 @@ class BackupScreen extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Stats / Tracking / About
+// Stats / About
 // ---------------------------------------------------------------------------
 
 class StatsScreen extends StatelessWidget {
@@ -2257,70 +2251,6 @@ class StatsScreen extends StatelessWidget {
   }
 }
 
-class TrackingScreen extends StatelessWidget {
-  const TrackingScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final scope = AppScope.of(context);
-    final s = scope.strings(context);
-    final services = [
-      'AniList',
-      'MyAnimeList',
-      'MangaBaka',
-      'Kitsu',
-      'MangaUpdates',
-      'Shikimori',
-      'Bangumi',
-      'Hikka',
-    ];
-    return Scaffold(
-      appBar: AppBar(title: Text(s.tracking)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 48),
-        children: [
-          SoftCard(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _glassCircleIcon(context, PacIconName.shield),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    s.t(
-                      'خدمات التتبع تحتاج مفاتيح OAuth خاصة بالتطبيق غير متوفرة بعد، لذلك الاتصال غير مفعّل حاليًا ولن نمثّل أنه يعمل. تقدمك محفوظ محليًا بالكامل.',
-                      'Tracking services need app OAuth client keys that are not available yet, so connecting is not enabled and we will not pretend it works. Your progress is fully saved locally.',
-                    ),
-                    style: const TextStyle(height: 1.6),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          SoftCard(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-            child: Column(
-              children: [
-                for (final service in services)
-                  ListTile(
-                    leading: _glassCircleIcon(
-                      context,
-                      PacIconName.refresh,
-                      size: 40,
-                    ),
-                    title: Text(service),
-                    trailing: CapsuleBadge(label: s.notConnected),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
@@ -2431,7 +2361,7 @@ class ProfileHeader extends StatelessWidget {
     );
     final level = levelForXp(xp);
     final name = profile.displayName.trim().isEmpty
-        ? s.t('قارئ باك-مان', 'Pac-Man Reader')
+        ? s.t('قارئ ناون', 'noun Reader')
         : profile.displayName.trim();
     final reading =
         controller.readingSecondsByManga.entries
@@ -2475,7 +2405,7 @@ class ProfileHeader extends StatelessWidget {
                               alignment: Alignment.center,
                               child: Padding(
                                 padding: EdgeInsets.zero,
-                                child: PacMark(size: 44),
+                                child: NounMark(size: 72),
                               ),
                             ),
                           ),

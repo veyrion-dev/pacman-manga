@@ -153,7 +153,7 @@ class PacManMangaApp extends StatelessWidget {
           brightnessResolver: Theme.maybeBrightnessOf,
           adaptiveQuality: settings.glassQuality == 'auto',
           child: MaterialApp(
-            title: 'Pac-Man Manga',
+            title: 'noun Manga',
             debugShowCheckedModeBanner: false,
             locale: locale,
             supportedLocales: const [Locale('ar'), Locale('en')],

@@ -1,7 +1,7 @@
-# Pac-Man Manga
+# noun Manga | ناون مانجا
 
-قارئ مانجا للأندرويد بالعربي والإنجليزي، بواجهة Soft UI ناعمة بلون أصفر
-مميز. التطبيق لا يستضيف أي محتوى؛ المصادر تأتي من إضافات خارجية،
+قارئ مانجا للأندرويد بالعربي والإنجليزي، بهوية أبيض وأسود وشعار صورة
+ظلية بيضاء على أسود. التطبيق لا يستضيف أي محتوى؛ المصادر تأتي من إضافات خارجية،
 والمكتبة والتقدم والتنزيلات محفوظة على جهازك.
 
 ## المزايا
@@ -35,7 +35,7 @@
 - **إحصائيات** برسم دائري لوقت القراءة لكل عمل.
 - **واجهة زجاجية كبسولية** داكنة عميقة بأسطح شفافة وعناوين كبيرة
   وأيقونات خطية مرسومة خصيصًا، مع زجاج سائل على طريقة آيفون (قابل
-  للإيقاف)، **6 ثيمات ألوان** و**3 أشكال** (ناعم، حاد، كبسولة)،
+  للإيقاف)، **7 ثيمات ألوان** (الأبيض والأسود الأساسي مفعّل تلقائيًا) و**3 أشكال** (ناعم، حاد، كبسولة)،
   أسود AMOLED نقي اختياري، وضع فاتح وداكن بتباين نص واضح، عربي RTL
   وإنجليزي LTR، وشريط سفلي عائم يحترم منطقة تنقّل النظام، ورسائل
   خطأ مفهومة بالعربية والإنجليزية عند فشل الشبكة أو المصدر.
@@ -48,7 +48,9 @@
   الحركة والاهتزاز اللمسي، وفحص تحديث التطبيق عند الفتح (تنبيه
   فقط، التثبيت يدوي دائمًا)، و**ألوان غلاف ديناميكية** تلوّن شاشة
   التفاصيل وزر القراءة وبطاقة أكمل القراءة من ألوان غلاف العمل
-  نفسه مع حماية تباين النص (قابلة للإيقاف).
+  نفسه مع حماية تباين النص (قابلة للإيقاف). شاشة التفاصيل بتبويبي
+  **الفصول** و**الوصف**، وتحت الوصف **توصيات** من نفس المصدر مرتبة
+  بخوارزمية ذوق محلية تتعلم من مكتبتك وقراءتك على جهازك فقط.
 - **تحديثات داخل التطبيق**: فحص تلقائي لإصدارات جديدة، وتنزيل باتش
   صغير لكل معمارية (bsdiff) مع تحقق SHA-256 والتوقيع قبل
   التثبيت، ورجوع تلقائي للملف الكامل عند أي فشل. لا يُثبَّت أي تحديث
@@ -113,7 +115,7 @@ flutter build apk --release --split-per-abi
 
 ---
 
-# Pac-Man Manga (English)
+# noun Manga (English)
 
 An Arabic/English manga reader for Android with a soft Soft UI design
 and a signature yellow accent. The app hosts no content; sources come
@@ -154,7 +156,7 @@ stay on your device.
 - **Statistics** with a donut chart of reading time per title.
 - **Capsule glass interface**: deep near-black dark, translucent
   surfaces, large titles and custom-drawn line icons, with iPhone-style
-  Liquid Glass (can be turned off), **6 colour themes** and **3 shape
+  Liquid Glass (can be turned off), **7 colour themes (black & white default, auto-enabled)** and **3 shape
   styles** (soft, sharp, pill), optional pure-black AMOLED, light and
   dark with clear text contrast, Arabic RTL and English LTR, a floating
   bottom bar that respects the system navigation area, and friendly
