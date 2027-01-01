@@ -17,6 +17,7 @@ import '../core/store.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../services/app_update.dart';
+import '../services/rust_core.dart';
 import 'update_card.dart';
 import '../services/downloads.dart';
 import 'common.dart';
@@ -1077,6 +1078,21 @@ class AboutScreen extends StatelessWidget {
                 ),
                 Text(
                   '${s.version} $kCurrentVersionName',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                Text(
+                  rustCoreVersion() == null
+                      ? s.t(
+                          'نواة راست: غير متاحة (دارت)',
+                          'Rust core: unavailable (Dart)',
+                        )
+                      : s.t(
+                          'نواة راست ${rustCoreVersion()}',
+                          'Rust core ${rustCoreVersion()}',
+                        ),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,

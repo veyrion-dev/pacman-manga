@@ -23,18 +23,18 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'bsdiff_patch.dart';
+import 'rust_core.dart';
 
 const String kUpdateManifestUrl =
     'https://github.com/veyrion-dev/pacman-manga/releases/latest/download/update.json';
 
 /// Current release identity; keep in step with pubspec.yaml.
-const String kCurrentVersionName = '1.2.1';
-const int kCurrentVersionCode = 4;
+const String kCurrentVersionName = '1.3.0';
+const int kCurrentVersionCode = 5;
 
 class UpdateArtifact {
   const UpdateArtifact({
@@ -357,10 +357,7 @@ class UpdateFailure implements Exception {
   String toString() => 'UpdateFailure($code)';
 }
 
-Future<String> sha256OfFile(File file) async {
-  final digest = await sha256.bind(file.openRead()).first;
-  return digest.toString();
-}
+Future<String> sha256OfFile(File file) => sha256FileFast(file);
 
 /// Downloads [artifact] to [file], resuming a previous partial download
 /// (`<file>.part`) with an HTTP Range request when the server allows
@@ -532,14 +529,15 @@ Future<File> prepareUpdateApk(
       final patchFile = File('${dir.path}/pacman-manga-${entry.abi}.patch');
       await downloader(entry.patch!, patchFile, onProgress: onProgress);
       if (entry.patchFormat == 'bsdiff') {
-        // Whole-file diff: reconstruct exact signed bytes in Dart.
+        // Whole-file diff: reconstruct exact signed bytes (Rust core
+        // when present, pure Dart otherwise).
         // Hash/package/version/cert verification below still gates
         // install, so a bad patch can only trigger full fallback.
         final oldBytes = await File(installed.sourceDir).readAsBytes();
         final patchBytes = await patchFile.readAsBytes();
         final Uint8List rebuilt;
         try {
-          rebuilt = applyBsdiff(oldBytes, patchBytes);
+          rebuilt = applyBsdiffFast(oldBytes, patchBytes);
         } on BsdiffException {
           throw const UpdateFailure('patch-failed-bsdiff');
         }

@@ -72,3 +72,6 @@ android/app/upload-keystore.p12
 # Bundled extension APKs are fetched in CI from the committed
 # manifest (tools/fetch_bundled_extensions.py), never committed.
 assets/bundled/*.apk
+
+# Rust core build output; .so per ABI is built in CI (cargo-ndk).
+rust/**/target/
