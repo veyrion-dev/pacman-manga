@@ -100,6 +100,238 @@ const _ua =
     'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 '
     '(KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36';
 
+/// Node/web globals QuickJS lacks (v1.11.1 device fix): host bundle
+/// cheerio/dayjs code touches Buffer/atob unguarded (`typeof
+/// Buffer.from` throws when Buffer is undeclared), so every LNReader
+/// source failed on device with "'Buffer' is not defined" while Node
+/// tests passed. Evaluated BEFORE the host bundle. Only fills gaps:
+/// native setTimeout from flutter_js is kept.
+const lnPolyfillPrelude = r'''
+(function() {
+  var g = globalThis;
+  if (typeof g.global === 'undefined') g.global = g;
+  function utf8Encode(str) {
+    var bytes = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.codePointAt(i);
+      if (c > 0xffff) i++;
+      if (c < 0x80) bytes.push(c);
+      else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+      else if (c < 0x10000) bytes.push(0xe0 | (c >> 12),
+        0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+      else bytes.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 0x3f),
+        0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+    }
+    return new Uint8Array(bytes);
+  }
+  function utf8Decode(bytes) {
+    var out = '', i = 0;
+    while (i < bytes.length) {
+      var b = bytes[i], c, n;
+      if (b < 0x80) { c = b; n = 1; }
+      else if ((b & 0xe0) === 0xc0) { c = b & 0x1f; n = 2; }
+      else if ((b & 0xf0) === 0xe0) { c = b & 0x0f; n = 3; }
+      else if ((b & 0xf8) === 0xf0) { c = b & 0x07; n = 4; }
+      else { c = 0xfffd; n = 1; }
+      if (n > 1) {
+        if (i + n > bytes.length) { c = 0xfffd; n = bytes.length - i; }
+        else for (var j = 1; j < n; j++)
+          c = (c << 6) | (bytes[i + j] & 0x3f);
+      }
+      out += String.fromCodePoint(c);
+      i += n;
+    }
+    return out;
+  }
+  var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  function b64Decode(str) {
+    var clean = String(str).replace(/[^A-Za-z0-9+/=]/g, ''), bytes = [];
+    for (var i = 0; i < clean.length; i += 4) {
+      var a = B64.indexOf(clean[i]), b = B64.indexOf(clean[i + 1]);
+      var c = clean[i + 2] === '=' ? -1 : B64.indexOf(clean[i + 2]);
+      var d = clean[i + 3] === '=' ? -1 : B64.indexOf(clean[i + 3]);
+      bytes.push((a << 2) | (b >> 4));
+      if (c >= 0) bytes.push(((b & 15) << 4) | (c >> 2));
+      if (d >= 0) bytes.push(((c & 3) << 6) | d);
+    }
+    return new Uint8Array(bytes);
+  }
+  function b64Encode(bytes) {
+    var out = '';
+    for (var i = 0; i < bytes.length; i += 3) {
+      var a = bytes[i], b = i + 1 < bytes.length ? bytes[i + 1] : 0;
+      var c = i + 2 < bytes.length ? bytes[i + 2] : 0;
+      out += B64[a >> 2] + B64[((a & 3) << 4) | (b >> 4)] +
+        (i + 1 < bytes.length ? B64[((b & 15) << 2) | (c >> 6)] : '=') +
+        (i + 2 < bytes.length ? B64[c & 63] : '=');
+    }
+    return out;
+  }
+  if (typeof g.atob === 'undefined') g.atob = function(s) {
+    var bytes = b64Decode(s), out = '';
+    for (var i = 0; i < bytes.length; i++)
+      out += String.fromCharCode(bytes[i]);
+    return out;
+  };
+  if (typeof g.btoa === 'undefined') g.btoa = function(s) {
+    var bytes = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i) & 0xff;
+    return b64Encode(bytes);
+  };
+  if (typeof g.TextEncoder === 'undefined') g.TextEncoder = function() {};
+  if (!g.TextEncoder.prototype.encode)
+    g.TextEncoder.prototype.encode = function(s) {
+      return utf8Encode(String(s));
+    };
+  if (typeof g.TextDecoder === 'undefined') g.TextDecoder = function() {};
+  if (!g.TextDecoder.prototype.decode)
+    g.TextDecoder.prototype.decode = function(bytes) {
+      return utf8Decode(bytes instanceof Uint8Array
+        ? bytes : new Uint8Array(bytes || []));
+    };
+  if (typeof g.Buffer === 'undefined') {
+    var LnBuffer = class extends Uint8Array {
+      toString(enc) {
+        enc = String(enc || 'utf8').toLowerCase();
+        if (enc === 'base64') return b64Encode(this);
+        if (enc === 'hex') {
+          var out = '';
+          for (var i = 0; i < this.length; i++)
+            out += ('0' + this[i].toString(16)).slice(-2);
+          return out;
+        }
+        if (enc === 'binary' || enc === 'latin1') {
+          var s = '';
+          for (var j = 0; j < this.length; j++)
+            s += String.fromCharCode(this[j]);
+          return s;
+        }
+        return utf8Decode(this);
+      }
+      slice(a, b) { return LnBuffer.from(super.slice(a, b)); }
+      static from(input, enc) {
+        if (typeof input === 'string') {
+          enc = String(enc || 'utf8').toLowerCase();
+          if (enc === 'base64') return new LnBuffer(b64Decode(input));
+          if (enc === 'hex') {
+            var bytes = [];
+            for (var i = 0; i + 1 < input.length; i += 2)
+              bytes.push(parseInt(input.substr(i, 2), 16));
+            return new LnBuffer(bytes);
+          }
+          if (enc === 'binary' || enc === 'latin1') {
+            var raw = new Uint8Array(input.length);
+            for (var k = 0; k < input.length; k++)
+              raw[k] = input.charCodeAt(k) & 0xff;
+            return new LnBuffer(raw);
+          }
+          return new LnBuffer(utf8Encode(input));
+        }
+        if (input instanceof ArrayBuffer) return new LnBuffer(new Uint8Array(input));
+        return new LnBuffer(input || []);
+      }
+      static alloc(size, fill) {
+        var buf = new LnBuffer(size || 0);
+        if (fill) buf.fill(typeof fill === 'number' ? fill : 0);
+        return buf;
+      }
+      static concat(list, total) {
+        var len = total || list.reduce(function(n, b) {
+          return n + b.length;
+        }, 0);
+        var out = new LnBuffer(len), off = 0;
+        list.forEach(function(b) { out.set(b, off); off += b.length; });
+        return out;
+      }
+      static isBuffer(x) { return x instanceof LnBuffer; }
+      static byteLength(s, enc) { return LnBuffer.from(s, enc).length; }
+    };
+    g.Buffer = LnBuffer;
+  }
+  if (typeof g.process === 'undefined') g.process = {
+    env: {}, platform: 'android', version: 'v18.0.0',
+    versions: { node: '18.0.0' },
+    nextTick: function(fn) { Promise.resolve().then(fn); }
+  };
+  if (typeof g.setTimeout === 'undefined') {
+    var timers = {}, seq = 0;
+    g.setTimeout = function(fn, ms) {
+      var id = ++seq;
+      timers[id] = fn;
+      Promise.resolve().then(function() {
+        if (timers[id]) { delete timers[id]; fn(); }
+      });
+      return id;
+    };
+    g.clearTimeout = function(id) { delete timers[id]; };
+  } else if (typeof g.clearTimeout === 'undefined') {
+    g.clearTimeout = function(id) {
+      if (g.__NATIVE_FLUTTER_JS__setTimeoutCallbacks)
+        delete g.__NATIVE_FLUTTER_JS__setTimeoutCallbacks[String(id)];
+    };
+  }
+  if (typeof g.setInterval === 'undefined')
+    g.setInterval = function() { return 0; };
+  if (typeof g.clearInterval === 'undefined')
+    g.clearInterval = function() {};
+  if (typeof g.URL === 'undefined') {
+    g.URL = class {
+      constructor(url, base) {
+        var href = String(url);
+        if (base && !/^[a-z][a-z0-9+.-]*:/i.test(href)) {
+          var b = new g.URL(base);
+          href = href.startsWith('//') ? b.protocol + href
+            : href.startsWith('/') ? b.origin + href
+            : b.origin + b.pathname.replace(/[^/]*$/, '') + href;
+        }
+        var m = href.match(/^([a-z][a-z0-9+.-]*:)?\/\/([^/?#]*)(\/[^?#]*)?(\?[^#]*)?(#.*)?$/i);
+        if (!m) throw new TypeError('Invalid URL: ' + href);
+        this.protocol = m[1] || 'https:';
+        this.host = m[2] || '';
+        this.hostname = this.host.split(':')[0];
+        this.port = this.host.split(':')[1] || '';
+        this.pathname = m[3] || '/';
+        this.search = m[4] || '';
+        this.hash = m[5] || '';
+        this.origin = this.protocol + '//' + this.host;
+        this.href = this.origin + this.pathname + this.search + this.hash;
+        var params = {};
+        this.search.replace(/^\?/, '').split('&').forEach(function(p) {
+          if (!p) return;
+          var kv = p.split('=');
+          params[decodeURIComponent(kv[0])] =
+            decodeURIComponent(kv[1] || '');
+        });
+        this.searchParams = {
+          get: function(k) {
+            return Object.prototype.hasOwnProperty.call(params, k)
+              ? params[k] : null;
+          },
+          has: function(k) {
+            return Object.prototype.hasOwnProperty.call(params, k);
+          }
+        };
+      }
+      toString() { return this.href; }
+    };
+  }
+  if (typeof g.crypto === 'undefined') g.crypto = {
+    getRandomValues: function(arr) {
+      for (var i = 0; i < arr.length; i++)
+        arr[i] = Math.floor(Math.random() * 256);
+      return arr;
+    },
+    randomUUID: function() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,
+        function(c) {
+          var r = Math.floor(Math.random() * 16);
+          return (c === 'x' ? r : (r & 3) | 8).toString(16);
+        });
+    }
+  };
+})();
+''';
+
 /// JS prelude: require() shim over bundled host libs + fetch bridge.
 /// Fetch requests go to Dart via sendMessage('lnfetch', json) and
 /// resolve through __lnResolve(id, json).
@@ -225,7 +457,11 @@ class LnReaderHost {
         _bridgeFetch(runtime, req);
         return null;
       });
-      var result = runtime.evaluate(_hostBundle!);
+      var result = runtime.evaluate(lnPolyfillPrelude);
+      if (result.isError) {
+        throw StateError('polyfill prelude: ${result.stringResult}');
+      }
+      result = runtime.evaluate(_hostBundle!);
       if (result.isError) {
         throw StateError('host bundle: ${result.stringResult}');
       }
