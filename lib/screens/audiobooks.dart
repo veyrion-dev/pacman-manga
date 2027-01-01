@@ -11,6 +11,7 @@ import '../core/icons.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../services/audio_catalog.dart';
+import '../services/audio_metadata.dart';
 import '../services/audio_player.dart';
 import '../services/cover_palette.dart';
 import 'common.dart';
@@ -481,9 +482,39 @@ class _AudiobooksScreenState extends State<AudiobooksScreen> {
           sizeBytes: file.lengthSync() ?? 0,
         ),
     ];
+    // Embedded artwork/title/artist/duration from the files
+    // themselves (ID3 APIC etc.), cached on device.
+    var coverPath = '';
+    var embeddedTitle = '';
+    var embeddedArtist = '';
+    for (var i = 0; i < chapters.length; i++) {
+      try {
+        final extracted = await extractAudioMetadata(chapters[i].url);
+        if (extracted.meta.title.isNotEmpty) {
+          chapters[i] = AudioChapter(
+            id: chapters[i].id,
+            title: extracted.meta.title,
+            url: chapters[i].url,
+            localPath: chapters[i].localPath,
+            sizeBytes: chapters[i].sizeBytes,
+            durationSeconds: extracted.meta.durationSeconds,
+          );
+        }
+        if (coverPath.isEmpty) coverPath = extracted.coverPath;
+        if (embeddedTitle.isEmpty) embeddedTitle = extracted.meta.album;
+        if (embeddedArtist.isEmpty) embeddedArtist = extracted.meta.artist;
+      } catch (_) {
+        // Metadata is best-effort; filename titles remain.
+      }
+    }
+    if (!context.mounted) return;
     final book = AudioBook(
       id: 'local:${DateTime.now().millisecondsSinceEpoch}',
-      title: files.length == 1
+      author: embeddedArtist,
+      coverUrl: coverPath,
+      title: embeddedTitle.isNotEmpty
+          ? embeddedTitle
+          : files.length == 1
           ? chapters.first.title
           : s.t(
               'ملفات محلية (${files.length})',
@@ -493,8 +524,19 @@ class _AudiobooksScreenState extends State<AudiobooksScreen> {
       sourceLabel: s.t('محلي', 'Local'),
       chapters: chapters,
     );
-    final stored = scope.controller.upsertAudioBook(book);
-    scope.controller.setAudioBookSaved(stored, true);
+    // Reuse an identical earlier import instead of duplicating it,
+    // and never auto-save: a local import bucket is not a saved
+    // book until Ahmed saves it himself from details.
+    final chapterIds = chapters.map((c) => c.id).toSet();
+    final existing = scope.controller.audioBooks.values.where(
+      (b) =>
+          b.kind == AudioSourceKind.local &&
+          b.chapters.length == chapters.length &&
+          b.chapters.every((c) => chapterIds.contains(c.id)),
+    );
+    final stored = existing.isNotEmpty
+        ? existing.first
+        : scope.controller.upsertAudioBook(book);
     if (context.mounted) {
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
@@ -561,6 +603,13 @@ class AudioCover extends StatelessWidget {
       borderRadius: BorderRadius.circular(radius),
       child: book.coverUrl.isEmpty
           ? fallback()
+          : !book.coverUrl.startsWith('http')
+          ? Image.file(
+              File(book.coverUrl),
+              fit: BoxFit.cover,
+              cacheWidth: 420,
+              errorBuilder: (_, _, _) => fallback(),
+            )
           : Image.network(
               book.coverUrl,
               fit: BoxFit.cover,
@@ -737,6 +786,28 @@ class _AudioBookDetailsScreenState extends State<AudioBookDetailsScreen> {
   void initState() {
     super.initState();
     if (book.chapters.isEmpty) _loadChapters();
+    if (book.kind == AudioSourceKind.local &&
+        book.coverUrl.isEmpty &&
+        book.chapters.isNotEmpty) {
+      _backfillArtwork();
+    }
+  }
+
+  /// Existing local books imported before v1.7.0: extract embedded
+  /// artwork/title/artist once and persist.
+  Future<void> _backfillArtwork() async {
+    for (final chapter in book.chapters) {
+      try {
+        final extracted = await extractAudioMetadata(chapter.playablePath);
+        if (extracted.coverPath.isNotEmpty && mounted) {
+          book.coverUrl = extracted.coverPath;
+          if (book.author.isEmpty) book.author = extracted.meta.artist;
+          AppScope.of(context).controller.upsertAudioBook(book);
+          setState(() {});
+          return;
+        }
+      } catch (_) {}
+    }
   }
 
   Future<void> _loadChapters() async {
@@ -979,10 +1050,7 @@ class _AudioBookDetailsScreenState extends State<AudioBookDetailsScreen> {
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-                  child: Text(
-                    book.description,
-                    style: const TextStyle(height: 1.7),
-                  ),
+                  child: BidiParagraphs(text: book.description),
                 ),
               ],
               Padding(

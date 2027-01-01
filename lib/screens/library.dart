@@ -10,6 +10,7 @@ import '../core/audio_models.dart';
 import 'audiobooks.dart';
 import 'common.dart';
 import 'content_type_tabs.dart';
+import 'novels.dart';
 import 'reader.dart';
 
 class LibraryScreen extends StatefulWidget {
@@ -21,7 +22,7 @@ class LibraryScreen extends StatefulWidget {
 
 class _LibraryScreenState extends State<LibraryScreen> {
   /// Library partitioned by content type: saved manga, saved
-  /// audiobooks and (placeholder) novels never mix.
+  /// audiobooks and novels never mix.
   ContentType _type = ContentType.manga;
   String _query = '';
   String? _categoryId; // null = all, '' = default/uncategorized
@@ -502,13 +503,13 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   counts: {
                     ContentType.manga: controller.libraryManga.length,
                     ContentType.audiobooks: controller.savedAudioBooks.length,
-                    ContentType.novels: 0,
+                    ContentType.novels: controller.savedNovels.length,
                   },
                 ),
                 if (_type == ContentType.audiobooks)
                   Expanded(child: _audioLibrary(scope, s))
                 else if (_type == ContentType.novels)
-                  const Expanded(child: NovelsPlaceholder())
+                  Expanded(child: _novelLibrary(scope, s))
                 else ...[
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
@@ -653,6 +654,58 @@ class _LibraryScreenState extends State<LibraryScreen> {
   /// Audiobooks section of the library: continue listening first,
   /// then every saved audiobook with cover, progress and a direct
   /// play button. Tap opens details; bookmark removes from library.
+  Widget _novelLibrary(AppScope scope, S s) {
+    final controller = scope.controller;
+    final saved = controller.savedNovels;
+    final continueBooks = controller.continueReadingNovels;
+    if (saved.isEmpty && continueBooks.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(32, 24, 32, 120),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const PacIcon(PacIconName.book, size: 52),
+              const SizedBox(height: 16),
+              Text(
+                s.t(
+                  'لا روايات محفوظة بعد. احفظ رواية من قسم الروايات وستظهر هنا.',
+                  'No saved novels yet. Save one from the Novels section and it will appear here.',
+                ),
+                textAlign: TextAlign.center,
+                style: const TextStyle(height: 1.7),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
+      children: [
+        if (continueBooks.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              s.t('أكمل القراءة', 'Continue reading'),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+            ),
+          ),
+          for (final book in continueBooks) NovelBookTile(book: book),
+          const SizedBox(height: 10),
+        ],
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(
+            s.t('الروايات المحفوظة', 'Saved novels'),
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+          ),
+        ),
+        for (final book in saved) NovelBookTile(book: book),
+      ],
+    );
+  }
+
   Widget _audioLibrary(AppScope scope, S s) {
     final controller = scope.controller;
     final saved = controller.savedAudioBooks;

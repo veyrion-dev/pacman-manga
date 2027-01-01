@@ -72,7 +72,11 @@ class NounAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
           title: chapter.title,
           artist: book.author.isEmpty ? book.sourceLabel : book.author,
           duration: chapter.durationSeconds > 0 ? chapter.duration : null,
-          artUri: book.coverUrl.isEmpty ? null : Uri.tryParse(book.coverUrl),
+          artUri: book.coverUrl.isEmpty
+              ? null
+              : book.coverUrl.startsWith('http')
+              ? Uri.tryParse(book.coverUrl)
+              : Uri.file(book.coverUrl),
         ),
     ];
     queue.add(items);
@@ -152,8 +156,13 @@ class NounAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
 /// channels for widget tests: the handler is created lazily and
 /// [previewQueue] seeds state without touching just_audio.
 class AudioPlayerController extends ChangeNotifier {
-  // ignore: prefer_initializing_formals
-  AudioPlayerController({NounAudioHandler? handler}) : _handler = handler;
+  AudioPlayerController({NounAudioHandler? handler}) {
+    // A handler passed in (AudioService.init in main) must be wired
+    // to the state streams too; previously only the lazy-created
+    // handler was, so position/playing never updated in the UI
+    // while the notification advanced (Ahmed device video v1.6.0).
+    if (handler != null) _handler = _wire(handler);
+  }
 
   NounAudioHandler? _handler;
   NounAudioHandler get handler => _handler ??= _wire(NounAudioHandler());
@@ -177,6 +186,15 @@ class AudioPlayerController extends ChangeNotifier {
   final List<StreamSubscription<dynamic>> _subs = [];
 
   bool get hasBook => book != null && chapters.isNotEmpty;
+
+  /// Playback is actually running: any stale error banner clears.
+  void notePlaying() {
+    if (error != null) {
+      error = null;
+      notifyListeners();
+    }
+  }
+
   AudioChapter? get chapter =>
       hasBook ? chapters[index.clamp(0, chapters.length - 1)] : null;
   bool get hasNext => nextChapterIndex(index, chapters.length) != null;
@@ -195,6 +213,7 @@ class AudioPlayerController extends ChangeNotifier {
     _subs.addAll([
       player.positionStream.listen((p) {
         position = p;
+        if (p > Duration.zero) error = null;
         _maybeSaveProgress();
         notifyListeners();
       }),
@@ -204,6 +223,7 @@ class AudioPlayerController extends ChangeNotifier {
       }),
       player.playerStateStream.listen((state) {
         playing = state.playing;
+        if (state.playing) error = null;
         buffering =
             state.processingState == ProcessingState.loading ||
             state.processingState == ProcessingState.buffering;
@@ -268,12 +288,21 @@ class AudioPlayerController extends ChangeNotifier {
         startPosition: startPosition,
       );
       await handler.setSpeed(speed);
-      await handler.play();
+      unawaited(
+        handler.play().catchError((Object e) {
+          if (!playing && position == Duration.zero) {
+            error = '$e';
+            notifyListeners();
+          }
+        }),
+      );
       _saveProgress(force: true);
     } catch (e) {
-      error = '$e';
-      playing = false;
-      notifyListeners();
+      if (!playing) {
+        error = '$e';
+        playing = false;
+        notifyListeners();
+      }
     }
   }
 

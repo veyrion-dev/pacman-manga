@@ -55,7 +55,7 @@
   صغير لكل معمارية (bsdiff) مع تحقق SHA-256 والتوقيع قبل
   التثبيت، ورجوع تلقائي للملف الكامل عند أي فشل. لا يُثبَّت أي تحديث
   دون تأكيدك في مثبّت النظام.
-- **كتب صوتية** (قسم مستقل في «تصفح» و«المكتبة»: مانجا | كتب صوتية | روايات قادمة، دون خلط بين الأنواع؛ وأيضًا من «المزيد»): كتالوج
+- **كتب صوتية** (قسم مستقل في «تصفح» و«المكتبة»: مانجا | كتب صوتية | روايات، دون خلط بين الأنواع؛ وأيضًا من «المزيد»): كتالوج
   Archive.org بفلتر لغة حقيقي (عربي/إنجليزي/الكل) وبحث بالعنوان، وبحث
   LibriVox كمصدر ثانٍ موسوم، وبودكاست برابط RSS تضيفه بنفسك، وملفات
   صوتية من جهازك. مشغّل كامل: تشغيل في الخلفية مع إشعار وسائط، شريط
@@ -67,6 +67,13 @@
   جهازك فقط، وStorytel وAudible واقرأ لي روابط لمشغّلاتها الرسمية
   فقط — منصات محمية (DRM) لا ينزّل التطبيق منها شيئًا ولا يتجاوز
   حمايتها. إثبات المصادر في `docs/audio-sources-proof.md`.
+- **روايات** (قسمها المستقل في «تصفح» و«المكتبة»): Project Gutenberg
+  بالإنجليزية، و«صفحات» هنداوي بالعربية (كتب EPUB مجانية)، وArchive.org
+  بالعربي والإنجليزي، بفلتر لغة وبحث، واستيراد ملفات EPUB/TXT من جهازك.
+  قارئ نصي كامل: فصول وفهرس، حجم خط وعائلة خط (نسخ/كوفي/النظام)،
+  تباعد أسطر وهوامش، ثيمات أبيض وأسود وسيبيا ورمادي، دعم RTL للعربي،
+  حفظ موضع القراءة والعلامات، وحفظ في المكتبة وتنزيل للقراءة دون
+  اتصال. إثبات المصادر في `docs/novel-sources-proof.md`.
 - **نواة راست**: تطبيق باتشات التحديث وحساب SHA-256 يعملان بنواة
   راست أصلية (`rust/pacman_core`) أسرع من دارت، مع رجوع تلقائي
   لدارت عند غيابها. المصادر والأغلفة لا تتأثر بها (شبكة وإضافات).
@@ -188,7 +195,7 @@ stay on your device.
   signature verification before install, and automatic fallback to the
   full APK on any failure. Nothing installs without your confirmation
   in the system installer.
-- **Audiobooks** (its own section in Browse and Library: Manga | Audiobooks | Novels coming, types never mix; also from More):
+- **Audiobooks** (its own section in Browse and Library: Manga | Audiobooks | Novels, types never mix; also from More):
   an Archive.org catalogue with a real language filter
   (Arabic/English/all) and title search, LibriVox title search as a
   labelled secondary source, podcasts by RSS link you add, and audio
@@ -202,6 +209,14 @@ stay on your device.
   device only; Storytel, Audible and Iqraaly are links to their
   official players only - DRM platforms the app downloads nothing
   from and does not bypass. Source proof: `docs/audio-sources-proof.md`.
+- **Novels** (their own Browse/Library section): Project Gutenberg in
+  English, Safahat/Hindawi free Arabic EPUBs, and Archive.org texts in
+  Arabic/English, with a language filter and search, plus local
+  EPUB/TXT import. Full text reader: chapters and contents, font size
+  and family (Naskh/Kufi/system), line spacing and margins,
+  black/white, sepia and gray themes, Arabic RTL, saved position and
+  bookmarks, save-to-library and offline download. Source proof:
+  `docs/novel-sources-proof.md`.
 - **Rust core**: update-patch application and SHA-256 run in a native
   Rust core (`rust/pacman_core`), faster than Dart, with automatic
   Dart fallback if it is missing. Sources and covers are unaffected

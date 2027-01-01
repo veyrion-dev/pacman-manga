@@ -576,10 +576,10 @@ void main() {
     expect(find.text('اختيارات عربية'), findsOneWidget);
     expect(find.text('المصادر'), findsNothing);
     await capture('noun-browse-partitioned-dark-ar');
-    // Novels placeholder.
+    // Novels section (v1.7.0): real partitioned novels catalogue.
     await tester.tap(find.text('روايات'));
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.textContaining('قادمة في الإصدار القادم'), findsOneWidget);
+    expect(find.textContaining('ابحث عن رواية'), findsOneWidget);
 
     // Library partitioned: manga and saved audiobooks never mix.
     controller.upsertManga(

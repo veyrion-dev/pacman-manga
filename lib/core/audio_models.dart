@@ -129,6 +129,14 @@ class AudioBook {
   int get totalDurationSeconds =>
       chapters.fold(0, (sum, c) => sum + c.durationSeconds);
 
+  /// Legacy multi-file local import aggregate ("ملفات محلية (39)"):
+  /// an import bucket, not a real saved book; it must not pollute
+  /// saved/continue lists.
+  bool get isLocalAggregate =>
+      kind == AudioSourceKind.local &&
+      chapters.length > 1 &&
+      (title.startsWith('ملفات محلية') || title.startsWith('Local files'));
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'title': title,

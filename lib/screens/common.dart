@@ -350,3 +350,50 @@ void showMessage(BuildContext context, String message) {
       ),
     );
 }
+
+/// Direction of a paragraph from its first strong character:
+/// Arabic block -> RTL, Latin -> LTR (mixed ar/en descriptions
+/// garbled when forced into one direction, Ahmed v1.6.0 video).
+TextDirection paragraphDirection(String text) {
+  for (final rune in text.runes) {
+    if (rune >= 0x0600 && rune <= 0x06FF) return TextDirection.rtl;
+    if ((rune >= 0x41 && rune <= 0x5A) || (rune >= 0x61 && rune <= 0x7A)) {
+      return TextDirection.ltr;
+    }
+  }
+  return TextDirection.rtl;
+}
+
+/// Renders mixed Arabic/English description text paragraph by
+/// paragraph, each with its own directionality.
+class BidiParagraphs extends StatelessWidget {
+  const BidiParagraphs({super.key, required this.text, this.style});
+  final String text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final paragraphs = text
+        .split(RegExp(r'\n\s*\n'))
+        .map((p) => p.trim())
+        .where((p) => p.isNotEmpty)
+        .toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final paragraph in paragraphs)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Directionality(
+              textDirection: paragraphDirection(paragraph),
+              child: Text(
+                paragraph,
+                textAlign: TextAlign.start,
+                style: style ?? const TextStyle(height: 1.7),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}

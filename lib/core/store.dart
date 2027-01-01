@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'audio_models.dart';
+import 'novel_models.dart';
 import 'models.dart';
 import 'profile.dart';
 import 'source.dart';
@@ -96,6 +97,12 @@ class AppController extends ChangeNotifier {
   final List<PodcastFeed> podcastFeeds = [];
   final Map<String, String> audioDownloads = {};
 
+  /// Novels (v1.7.0): known/saved books, reading position+bookmarks,
+  /// reader typography settings.
+  final Map<String, NovelBook> novels = {};
+  final Map<String, NovelProgress> novelProgress = {};
+  NovelReaderSettings novelReaderSettings = NovelReaderSettings();
+
   /// Bundled dated source-health verdicts (broken / blocked-here).
   SourceHealth sourceHealth = SourceHealth.empty;
 
@@ -138,6 +145,9 @@ class AppController extends ChangeNotifier {
     audioProgress.clear();
     podcastFeeds.clear();
     audioDownloads.clear();
+    novels.clear();
+    novelProgress.clear();
+    novelReaderSettings = NovelReaderSettings();
     profile = UserProfile(joinedAt: DateTime.now().millisecondsSinceEpoch);
     settings = AppSettings();
     loadError = null;
@@ -161,6 +171,9 @@ class AppController extends ChangeNotifier {
     'audioProgress': audioProgress.values.map((p) => p.toJson()).toList(),
     'podcastFeeds': podcastFeeds.map((f) => f.toJson()).toList(),
     'audioDownloads': audioDownloads,
+    'novels': novels.values.map((b) => b.toJson()).toList(),
+    'novelProgress': novelProgress.values.map((p) => p.toJson()).toList(),
+    'novelReaderSettings': novelReaderSettings.toJson(),
   };
 
   /// Throws [StoreCorruptException] on invalid data without mutating state
@@ -207,6 +220,16 @@ class AppController extends ChangeNotifier {
       if (rawAudioDownloads is Map)
         for (final e in rawAudioDownloads.entries) '${e.key}': '${e.value}',
     };
+    final parsedNovels = rows('novels').map(NovelBook.fromJson).toList();
+    final parsedNovelProgress = rows('novelProgress')
+        .map(NovelProgress.fromJson)
+        .toList();
+    final rawNovelSettings = data['novelReaderSettings'];
+    final parsedNovelSettings = rawNovelSettings is Map
+        ? NovelReaderSettings.fromJson(
+            Map<String, dynamic>.from(rawNovelSettings),
+          )
+        : NovelReaderSettings();
     final rawReading = data['readingSecondsByManga'];
     final parsedReading = <String, int>{
       if (rawReading is Map)
@@ -260,6 +283,13 @@ class AppController extends ChangeNotifier {
     audioDownloads
       ..clear()
       ..addAll(parsedAudioDownloads);
+    novels
+      ..clear()
+      ..addEntries(parsedNovels.map((b) => MapEntry(b.id, b)));
+    novelProgress
+      ..clear()
+      ..addEntries(parsedNovelProgress.map((p) => MapEntry(p.bookId, p)));
+    novelReaderSettings = parsedNovelSettings;
     // Re-attach downloaded chapter paths to their chapters.
     for (final book in audioBooks.values) {
       for (final chapter in book.chapters) {
@@ -637,7 +667,7 @@ class AppController extends ChangeNotifier {
   }
 
   List<AudioBook> get savedAudioBooks =>
-      audioBooks.values.where((b) => b.saved).toList()
+      audioBooks.values.where((b) => b.saved && !b.isLocalAggregate).toList()
         ..sort((a, b) => b.dateAdded.compareTo(a.dateAdded));
 
   /// Persists the listening position (called throttled by the player,
@@ -663,7 +693,12 @@ class AppController extends ChangeNotifier {
   List<AudioBook> get continueListening {
     final entries =
         audioProgress.values
-            .where((p) => !p.finished && audioBooks.containsKey(p.bookId))
+            .where(
+              (p) =>
+                  !p.finished &&
+                  audioBooks.containsKey(p.bookId) &&
+                  !audioBooks[p.bookId]!.isLocalAggregate,
+            )
             .toList()
           ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
     return [for (final p in entries) audioBooks[p.bookId]!];
@@ -737,5 +772,92 @@ class AppController extends ChangeNotifier {
       profile.joinedAt = DateTime.now().millisecondsSinceEpoch;
       _changed();
     }
+  }
+
+  // ---- Novels (v1.7.0) ------------------------------------------------------
+
+  NovelBook upsertNovel(NovelBook book, {bool notify = true}) {
+    final existing = novels[book.id];
+    if (existing == null) {
+      novels[book.id] = book;
+      if (notify) _changed();
+      return book;
+    }
+    existing
+      ..title = book.title.isNotEmpty ? book.title : existing.title
+      ..author = book.author.isNotEmpty ? book.author : existing.author
+      ..description = book.description.isNotEmpty
+          ? book.description
+          : existing.description
+      ..coverUrl = book.coverUrl.isNotEmpty ? book.coverUrl : existing.coverUrl
+      ..language = book.language.isNotEmpty ? book.language : existing.language
+      ..epubUrl = book.epubUrl.isNotEmpty ? book.epubUrl : existing.epubUrl
+      ..textUrl = book.textUrl.isNotEmpty ? book.textUrl : existing.textUrl
+      ..localPath = book.localPath.isNotEmpty
+          ? book.localPath
+          : existing.localPath
+      ..chapterCount = book.chapterCount > 0
+          ? book.chapterCount
+          : existing.chapterCount;
+    if (notify) _changed();
+    return existing;
+  }
+
+  void setNovelSaved(NovelBook book, bool saved) {
+    final stored = upsertNovel(book, notify: false);
+    stored.saved = saved;
+    if (saved && stored.dateAdded == 0) {
+      stored.dateAdded = DateTime.now().millisecondsSinceEpoch;
+    }
+    _changed();
+  }
+
+  List<NovelBook> get savedNovels =>
+      novels.values.where((b) => b.saved).toList()
+        ..sort((a, b) => b.dateAdded.compareTo(a.dateAdded));
+
+  void saveNovelProgress(
+    String bookId, {
+    required int chapterIndex,
+    required int paragraphIndex,
+    bool finished = false,
+  }) {
+    if (settings.incognito) return;
+    final progress = novelProgress[bookId] ?? NovelProgress(bookId: bookId);
+    progress
+      ..chapterIndex = chapterIndex
+      ..paragraphIndex = paragraphIndex
+      ..finished = finished
+      ..updatedAt = DateTime.now().millisecondsSinceEpoch;
+    novelProgress[bookId] = progress;
+    _changed();
+  }
+
+  bool toggleNovelBookmark(String bookId, int chapter, int paragraph) {
+    final progress = novelProgress[bookId] ?? NovelProgress(bookId: bookId);
+    final key = '$chapter:$paragraph';
+    final added = !progress.bookmarks.contains(key);
+    if (added) {
+      progress.bookmarks.add(key);
+    } else {
+      progress.bookmarks.remove(key);
+    }
+    novelProgress[bookId] = progress;
+    _changed();
+    return added;
+  }
+
+  List<NovelBook> get continueReadingNovels {
+    final entries =
+        novelProgress.values
+            .where((p) => !p.finished && novels.containsKey(p.bookId))
+            .toList()
+          ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    return [for (final p in entries) novels[p.bookId]!];
+  }
+
+  void setNovelReaderSettings(NovelReaderSettings value) {
+    novelReaderSettings = value;
+    _changed();
   }
 }

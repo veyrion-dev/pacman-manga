@@ -20,6 +20,7 @@ import '../services/repo_index.dart';
 import 'audiobooks.dart';
 import 'common.dart';
 import 'content_type_tabs.dart';
+import 'novels.dart';
 
 // ---- shared Yomu-inspired chrome (original, local to Browse) ----
 
@@ -230,7 +231,7 @@ class _BrowseScreenState extends State<BrowseScreen>
                 ),
               )
             else if (_contentType == ContentType.novels)
-              const Expanded(child: NovelsPlaceholder())
+              const Expanded(child: NovelsScreen(embedded: true))
             else ...[
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 2),

@@ -6,8 +6,7 @@ import '../core/theme.dart';
 
 /// Content types partition Browse and Library (Ahmed, v1.6.0):
 /// manga, audiobooks and novels never mix. Each type owns its
-/// sources/search (Browse) and its saved items (Library). Novels is
-/// a placeholder section until the novels release plugs in here.
+/// sources/search (Browse) and its saved items (Library).
 enum ContentType { manga, audiobooks, novels }
 
 /// Manga | Audiobooks | Novels segmented control, optionally with
@@ -90,49 +89,6 @@ class ContentTypeTabs extends StatelessWidget {
                   ),
                 ),
               ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Novels placeholder section (Browse + Library), ar/en.
-class NovelsPlaceholder extends StatelessWidget {
-  const NovelsPlaceholder({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppScope.of(context).strings(context);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(32, 24, 32, 120),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SoftSurface(
-              style: SoftStyle.inset,
-              radius: 999,
-              padding: const EdgeInsets.all(22),
-              child: const PacIcon(PacIconName.layers, size: 44),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              s.t('الروايات', 'Novels'),
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              s.t(
-                'قادمة في الإصدار القادم — مصادر الروايات ومكتبتها ستظهر هنا في قسمها الخاص.',
-                'Coming in the next release — novel sources and their library will live here in their own section.',
-              ),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                height: 1.7,
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
           ],
         ),
       ),

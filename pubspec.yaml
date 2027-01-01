@@ -1,7 +1,7 @@
 name: pacman_manga
 description: "noun Manga | ناون مانجا — قارئ مانجا بفلاتر: مكتبة وقارئ ومصادر عربية وإنجليزية وتنزيلات ونسخ احتياطي."
 publish_to: 'none'
-version: 1.6.0+9
+version: 1.7.0+10
 
 environment:
   sdk: ^3.14.4
