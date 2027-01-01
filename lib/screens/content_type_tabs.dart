@@ -7,7 +7,7 @@ import '../core/theme.dart';
 /// Content types partition Browse and Library (Ahmed, v1.6.0):
 /// manga, audiobooks and novels never mix. Each type owns its
 /// sources/search (Browse) and its saved items (Library).
-enum ContentType { manga, audiobooks, novels }
+enum ContentType { manga, audiobooks, novels, anime, cartoon }
 
 /// Manga | Audiobooks | Novels segmented control, optionally with
 /// per-type counts (Library).
@@ -31,6 +31,8 @@ class ContentTypeTabs extends StatelessWidget {
       (ContentType.manga, PacIconName.book, s.t('مانجا', 'Manga')),
       (ContentType.audiobooks, PacIconName.headphones, s.audiobooks),
       (ContentType.novels, PacIconName.layers, s.t('روايات', 'Novels')),
+      (ContentType.anime, PacIconName.tv, s.t('أنمي', 'Anime')),
+      (ContentType.cartoon, PacIconName.film, s.t('كرتون', 'Cartoon')),
     ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
@@ -40,58 +42,64 @@ class ContentTypeTabs extends StatelessWidget {
         radius: 999,
         qualityCap: 'standard',
         padding: const EdgeInsets.all(5),
-        child: Row(
-          children: [
-            for (final (type, icon, label) in types)
-              Expanded(
-                child: PressScale(
-                  onTap: () => onChanged(type),
-                  child: AnimatedContainer(
-                    duration: Duration(milliseconds: t.reduceMotion ? 0 : 240),
-                    curve: const Cubic(0.34, 1.4, 0.64, 1),
-                    constraints: const BoxConstraints(minHeight: 48),
-                    alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    decoration: BoxDecoration(
-                      color: selected == type ? t.accent : Colors.transparent,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          PacIcon(
-                            icon,
-                            size: 19,
-                            color: selected == type
-                                ? t.onAccent
-                                : t.textSecondary,
-                            filled: selected == type,
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            counts.containsKey(type)
-                                ? '$label ${counts[type]}'
-                                : label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 14.5,
-                              fontWeight: FontWeight.w800,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final (type, icon, label) in types)
+                SizedBox(
+                  width: 118,
+                  child: PressScale(
+                    onTap: () => onChanged(type),
+                    child: AnimatedContainer(
+                      duration: Duration(
+                        milliseconds: t.reduceMotion ? 0 : 240,
+                      ),
+                      curve: const Cubic(0.34, 1.4, 0.64, 1),
+                      constraints: const BoxConstraints(minHeight: 48),
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      decoration: BoxDecoration(
+                        color: selected == type ? t.accent : Colors.transparent,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            PacIcon(
+                              icon,
+                              size: 19,
                               color: selected == type
                                   ? t.onAccent
                                   : t.textSecondary,
+                              filled: selected == type,
                             ),
-                          ),
-                        ],
+                            const SizedBox(width: 6),
+                            Text(
+                              counts.containsKey(type)
+                                  ? '$label ${counts[type]}'
+                                  : label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w800,
+                                color: selected == type
+                                    ? t.onAccent
+                                    : t.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

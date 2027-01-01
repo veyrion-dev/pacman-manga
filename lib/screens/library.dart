@@ -12,6 +12,8 @@ import 'common.dart';
 import 'content_type_tabs.dart';
 import 'novels.dart';
 import 'reader.dart';
+import '../core/video_models.dart';
+import 'video.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
@@ -504,12 +506,26 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     ContentType.manga: controller.libraryManga.length,
                     ContentType.audiobooks: controller.savedAudioBooks.length,
                     ContentType.novels: controller.savedNovels.length,
+                    ContentType.anime: controller
+                        .savedVideos(VideoKind.anime)
+                        .length,
+                    ContentType.cartoon: controller
+                        .savedVideos(VideoKind.cartoon)
+                        .length,
                   },
                 ),
                 if (_type == ContentType.audiobooks)
                   Expanded(child: _audioLibrary(scope, s))
                 else if (_type == ContentType.novels)
                   Expanded(child: _novelLibrary(scope, s))
+                else if (_type == ContentType.anime)
+                  const Expanded(
+                    child: VideoLibrarySection(kind: VideoKind.anime),
+                  )
+                else if (_type == ContentType.cartoon)
+                  const Expanded(
+                    child: VideoLibrarySection(kind: VideoKind.cartoon),
+                  )
                 else ...[
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),

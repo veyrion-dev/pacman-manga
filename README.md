@@ -81,6 +81,17 @@
   بتبويب **الوصف** ثم الفصول، والضغط على الغلاف يكبّره بملء
   الشاشة مع حفظ الصورة في التنزيلات. الزجاج السائل على الشريط
   العلوي (تبويبات الأقسام وكبسولات البحث) كما في الشريط السفلي.
+- **أنمي وكرتون** (قسمان منفصلان في «تصفح» و«المكتبة»، فالأقسام
+  خمسة: مانجا | صوتيات | روايات | أنمي | كرتون): مصادر جاهزة مدمجة
+  بفلاتر مدبلج عربي وحده / مترجم / الأصلي وعربي/إنجليزي، ومصادر
+  Archive.org وملفات محلية وقنوات YouTube الرسمية المدبلجة، والمصادر
+  غير المثبتة مخفية قابلة للاسترجاع. مشغل فيديو: بث HLS متكيف
+  بجودة تلقائية ويدوية، ملء شاشة، سرعة، إيماءات تقديم، تخطي
+  مقدمة، حلقة تالية تلقائيًا، ترجمة مدمجة وخارجية بحجم وتوقيت
+  قابلين للتعديل، حفظ موضع وتتبع حلقات مشاهدة، وتنزيل حلقات
+  للمشاهدة دون اتصال. مكتبة بسيطة افتراضيًا (أكمل المشاهدة +
+  المحفوظ) قابلة للتخصيص (فرز/شبكة-قائمة/إخفاء المنتهي). إثبات
+  المصادر في `docs/anime-cartoon-proof.md`.
 - **نواة راست**: تطبيق باتشات التحديث وحساب SHA-256 يعملان بنواة
   راست أصلية (`rust/pacman_core`) أسرع من دارت، مع رجوع تلقائي
   لدارت عند غيابها. المصادر والأغلفة لا تتأثر بها (شبكة وإضافات).
@@ -232,6 +243,18 @@ stay on your device.
   **Description** tab before Chapters, tapping a cover zooms it
   fullscreen with save-to-Downloads, and liquid glass covers the
   top bar (partition tabs and search capsules) like the bottom bar.
+- **Anime and Cartoon** (separate Browse/Library sections; five
+  partitions: Manga | Audiobooks | Novels | Anime | Cartoon):
+  bundled-ready sources with Arabic-dubbed / subtitled / original and
+  Arabic/English filters, Archive.org and local files and official
+  dubbed YouTube channels, unproven sources hidden and restorable.
+  Video player: adaptive HLS with auto/manual quality, fullscreen,
+  speed, seek gestures, skip intro, auto next episode,
+  embedded/external subtitles with size/timing controls, resume
+  position, watched tracking, and offline episode downloads.
+  Simple-by-default customizable library (continue watching + saved;
+  sort/grid-list/hide finished). Source proof:
+  `docs/anime-cartoon-proof.md`.
 - **Rust core**: update-patch application and SHA-256 run in a native
   Rust core (`rust/pacman_core`), faster than Dart, with automatic
   Dart fallback if it is missing. Sources and covers are unaffected

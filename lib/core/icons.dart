@@ -55,6 +55,8 @@ enum NounIconName {
   key,
   external,
   folder,
+  tv,
+  film,
 }
 
 class NounIcon extends StatelessWidget {
@@ -510,6 +512,24 @@ class _NounIconPainter extends CustomPainter {
         line(13.5, 4.5, 19.5, 4.5);
         line(19.5, 4.5, 19.5, 10.5);
         line(19.5, 4.5, 11, 13);
+      case NounIconName.tv:
+        path(
+          poly([(4, 7), (20, 7), (20, 18), (4, 18)], close: true),
+          fillable: true,
+        );
+        line(9, 21, 15, 21);
+        line(12, 18, 12, 21);
+      case NounIconName.film:
+        path(
+          poly([(4, 4), (20, 4), (20, 20), (4, 20)], close: true),
+          fillable: true,
+        );
+        line(8, 4, 8, 20);
+        line(16, 4, 16, 20);
+        line(4, 9, 8, 9);
+        line(4, 15, 8, 15);
+        line(16, 9, 20, 9);
+        line(16, 15, 20, 15);
       case NounIconName.folder:
         final p = Path()
           ..moveTo(3.5, 7)

@@ -21,6 +21,8 @@ import 'audiobooks.dart';
 import 'common.dart';
 import 'content_type_tabs.dart';
 import 'novels.dart';
+import '../core/video_models.dart';
+import 'video.dart';
 
 // ---- shared Yomu-inspired chrome (original, local to Browse) ----
 
@@ -232,6 +234,10 @@ class _BrowseScreenState extends State<BrowseScreen>
               )
             else if (_contentType == ContentType.novels)
               const Expanded(child: NovelsScreen(embedded: true))
+            else if (_contentType == ContentType.anime)
+              const Expanded(child: VideoSectionScreen(kind: VideoKind.anime))
+            else if (_contentType == ContentType.cartoon)
+              const Expanded(child: VideoSectionScreen(kind: VideoKind.cartoon))
             else ...[
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 2),

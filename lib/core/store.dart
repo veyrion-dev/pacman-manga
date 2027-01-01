@@ -11,6 +11,7 @@ import 'models.dart';
 import 'profile.dart';
 import 'source.dart';
 import 'source_filter.dart';
+import 'video_models.dart';
 
 class StoreCorruptException implements Exception {
   const StoreCorruptException(this.message);
@@ -108,6 +109,13 @@ class AppController extends ChangeNotifier {
   final Set<String> lnHiddenPlugins = {};
   final Map<String, String> lnChapterDownloads = {};
 
+  /// Anime + Cartoon (v1.9.0): titles/progress partitioned by kind,
+  /// hidden bundled sources (restorable), library customization.
+  final Map<String, VideoTitle> videoTitles = {};
+  final Map<String, VideoProgress> videoProgress = {};
+  final Set<String> videoHiddenSources = {};
+  VideoLibraryPrefs videoLibraryPrefs = VideoLibraryPrefs();
+
   /// Bundled dated source-health verdicts (broken / blocked-here).
   SourceHealth sourceHealth = SourceHealth.empty;
 
@@ -155,6 +163,10 @@ class AppController extends ChangeNotifier {
     novelReaderSettings = NovelReaderSettings();
     lnHiddenPlugins.clear();
     lnChapterDownloads.clear();
+    videoTitles.clear();
+    videoProgress.clear();
+    videoHiddenSources.clear();
+    videoLibraryPrefs = VideoLibraryPrefs();
     profile = UserProfile(joinedAt: DateTime.now().millisecondsSinceEpoch);
     settings = AppSettings();
     loadError = null;
@@ -183,6 +195,10 @@ class AppController extends ChangeNotifier {
     'novelReaderSettings': novelReaderSettings.toJson(),
     'lnHiddenPlugins': lnHiddenPlugins.toList(),
     'lnChapterDownloads': lnChapterDownloads,
+    'videoTitles': videoTitles.values.map((v) => v.toJson()).toList(),
+    'videoProgress': videoProgress.values.map((v) => v.toJson()).toList(),
+    'videoHiddenSources': videoHiddenSources.toList(),
+    'videoLibraryPrefs': videoLibraryPrefs.toJson(),
   };
 
   /// Throws [StoreCorruptException] on invalid data without mutating state
@@ -311,6 +327,29 @@ class AppController extends ChangeNotifier {
             in (data['lnChapterDownloads'] as Map? ?? const {}).entries)
           '${e.key}': '${e.value}',
       });
+    videoTitles
+      ..clear()
+      ..addEntries(
+        rows('videoTitles')
+            .map(VideoTitle.fromJson)
+            .map((v) => MapEntry(v.id, v)),
+      );
+    videoProgress
+      ..clear()
+      ..addEntries(
+        rows('videoProgress')
+            .map(VideoProgress.fromJson)
+            .map((v) => MapEntry(v.titleId, v)),
+      );
+    videoHiddenSources
+      ..clear()
+      ..addAll([
+        for (final v in (data['videoHiddenSources'] as List? ?? const [])) '$v',
+      ]);
+    final rawVideoPrefs = data['videoLibraryPrefs'];
+    videoLibraryPrefs = rawVideoPrefs is Map
+        ? VideoLibraryPrefs.fromJson(Map<String, dynamic>.from(rawVideoPrefs))
+        : VideoLibraryPrefs();
     // Re-attach downloaded chapter paths to their chapters.
     for (final book in audioBooks.values) {
       for (final chapter in book.chapters) {
@@ -897,6 +936,131 @@ class AppController extends ChangeNotifier {
 
   void recordLnChapterDownload(String bookId, String chapterPath, String file) {
     lnChapterDownloads['$bookId|$chapterPath'] = file;
+    _changed();
+  }
+
+  // ---- Anime + Cartoon (v1.9.0) ------------------------------------------
+
+  VideoTitle upsertVideoTitle(VideoTitle title, {bool notify = true}) {
+    final existing = videoTitles[title.id];
+    if (existing == null) {
+      videoTitles[title.id] = title;
+      if (notify) _changed();
+      return title;
+    }
+    existing
+      ..title = title.title.isNotEmpty ? title.title : existing.title
+      ..description = title.description.isNotEmpty
+          ? title.description
+          : existing.description
+      ..coverUrl = title.coverUrl.isNotEmpty
+          ? title.coverUrl
+          : existing.coverUrl;
+    if (title.episodes.isNotEmpty) {
+      final local = {
+        for (final e in existing.episodes)
+          if (e.localPath.isNotEmpty) e.id: e.localPath,
+      };
+      existing.episodes = title.episodes;
+      for (final e in existing.episodes) {
+        e.localPath = local[e.id] ?? e.localPath;
+      }
+    }
+    if (notify) _changed();
+    return existing;
+  }
+
+  void setVideoSaved(VideoTitle title, bool saved) {
+    final stored = upsertVideoTitle(title, notify: false);
+    stored.saved = saved;
+    if (saved && stored.dateAdded == 0) {
+      stored.dateAdded = DateTime.now().millisecondsSinceEpoch;
+    }
+    _changed();
+  }
+
+  List<VideoTitle> savedVideos(VideoKind kind) {
+    var items = videoTitles.values
+        .where((v) => v.kind == kind && v.saved)
+        .toList();
+    if (videoLibraryPrefs.hideFinished) {
+      items = items
+          .where((v) => videoProgress[v.id]?.finished != true)
+          .toList();
+    }
+    switch (videoLibraryPrefs.sort) {
+      case VideoLibrarySort.title:
+        items.sort((a, b) => a.title.compareTo(b.title));
+      case VideoLibrarySort.dateAdded:
+        items.sort((a, b) => b.dateAdded.compareTo(a.dateAdded));
+      case VideoLibrarySort.recent:
+        items.sort(
+          (a, b) => (videoProgress[b.id]?.updatedAt ?? b.dateAdded).compareTo(
+            videoProgress[a.id]?.updatedAt ?? a.dateAdded,
+          ),
+        );
+    }
+    return items;
+  }
+
+  List<VideoTitle> continueWatching(VideoKind kind) {
+    final entries =
+        videoProgress.values
+            .where(
+              (p) =>
+                  !p.finished &&
+                  p.positionMs > 0 &&
+                  videoTitles[p.titleId]?.kind == kind,
+            )
+            .toList()
+          ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    return [for (final p in entries) videoTitles[p.titleId]!];
+  }
+
+  void saveVideoProgress(
+    String titleId, {
+    required String episodeId,
+    required int positionMs,
+    required int durationMs,
+    bool episodeWatched = false,
+    bool finished = false,
+  }) {
+    if (settings.incognito) return;
+    final progress = videoProgress[titleId] ?? VideoProgress(titleId: titleId);
+    progress
+      ..episodeId = episodeId
+      ..positionMs = positionMs
+      ..durationMs = durationMs
+      ..finished = finished
+      ..updatedAt = DateTime.now().millisecondsSinceEpoch;
+    if (episodeWatched && !progress.watchedEpisodeIds.contains(episodeId)) {
+      progress.watchedEpisodeIds.add(episodeId);
+    }
+    videoProgress[titleId] = progress;
+    _changed();
+  }
+
+  void setVideoSourceHidden(String sourceId, bool hidden) {
+    if (hidden) {
+      videoHiddenSources.add(sourceId);
+    } else {
+      videoHiddenSources.remove(sourceId);
+    }
+    _changed();
+  }
+
+  void setVideoLibraryPrefs(void Function(VideoLibraryPrefs p) fn) {
+    fn(videoLibraryPrefs);
+    _changed();
+  }
+
+  void recordEpisodeDownload(String titleId, String episodeId, String path) {
+    final title = videoTitles[titleId];
+    if (title != null) {
+      for (final e in title.episodes) {
+        if (e.id == episodeId) e.localPath = path;
+      }
+    }
     _changed();
   }
 }
