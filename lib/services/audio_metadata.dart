@@ -124,7 +124,10 @@ AudioMetadata _parseId3(Uint8List bytes) {
             }
             i++;
           }
-          if (i < frame.length) meta.artwork = frame.sublist(i);
+          // mime '-->' means the image is a linked URL, not bytes.
+          if (i < frame.length && meta.artworkMime != '-->') {
+            meta.artwork = frame.sublist(i);
+          }
         }
     }
     offset = frameStart + size;
@@ -243,6 +246,82 @@ int _indexOf(Uint8List haystack, List<int> needle, [int from = 0]) {
   return -1;
 }
 
+/// Ogg Vorbis / Opus: comment packet ('\\x03vorbis' or 'OpusTags')
+/// with TITLE/ARTIST/ALBUM and METADATA_BLOCK_PICTURE (base64 FLAC
+/// picture block). Local .ogg/.opus files previously showed no art.
+AudioMetadata _parseOgg(Uint8List bytes) {
+  final meta = AudioMetadata();
+  var start = _indexOf(bytes, [3, ...latin1.encode('vorbis')]);
+  var headerLen = 7;
+  if (start < 0) {
+    start = _indexOf(bytes, latin1.encode('OpusTags'));
+    headerLen = 8;
+  }
+  if (start < 0) return meta;
+  var i = start + headerLen;
+  int read32() {
+    if (i + 4 > bytes.length) return -1;
+    final v =
+        bytes[i] |
+        (bytes[i + 1] << 8) |
+        (bytes[i + 2] << 16) |
+        (bytes[i + 3] << 24);
+    i += 4;
+    return v;
+  }
+
+  final vendorLen = read32();
+  if (vendorLen < 0) return meta;
+  i += vendorLen;
+  final count = read32();
+  if (count < 0 || count > 512) return meta;
+  for (var n = 0; n < count; n++) {
+    final len = read32();
+    if (len < 0 || i + len > bytes.length) break;
+    final entry = utf8.decode(bytes.sublist(i, i + len), allowMalformed: true);
+    i += len;
+    final eq = entry.indexOf('=');
+    if (eq <= 0) continue;
+    final key = entry.substring(0, eq).toUpperCase();
+    final value = entry.substring(eq + 1);
+    switch (key) {
+      case 'TITLE':
+        meta.title = value;
+      case 'ARTIST':
+        meta.artist = value;
+      case 'ALBUM':
+        meta.album = value;
+      case 'METADATA_BLOCK_PICTURE':
+        try {
+          final block = base64.decode(value.trim());
+          // FLAC picture block: type(4) mimeLen(4) mime descLen(4)
+          // desc dims(16) dataLen(4) data (big endian).
+          var j = 4;
+          int be32() {
+            final v =
+                (block[j] << 24) |
+                (block[j + 1] << 16) |
+                (block[j + 2] << 8) |
+                block[j + 3];
+            j += 4;
+            return v;
+          }
+
+          final mimeLen = be32();
+          meta.artworkMime = latin1.decode(block.sublist(j, j + mimeLen));
+          j += mimeLen;
+          final descLen = be32();
+          j += descLen + 16;
+          final dataLen = be32();
+          if (j + dataLen <= block.length) {
+            meta.artwork = block.sublist(j, j + dataLen);
+          }
+        } catch (_) {}
+    }
+  }
+  return meta;
+}
+
 /// Parses embedded metadata from the head of an audio file.
 AudioMetadata parseAudioMetadata(Uint8List bytes) {
   if (bytes.length >= 3 && latin1.decode(bytes.sublist(0, 3)) == 'ID3') {
@@ -250,6 +329,9 @@ AudioMetadata parseAudioMetadata(Uint8List bytes) {
   }
   if (bytes.length >= 4 && latin1.decode(bytes.sublist(0, 4)) == 'fLaC') {
     return _parseFlac(bytes);
+  }
+  if (bytes.length >= 4 && latin1.decode(bytes.sublist(0, 4)) == 'OggS') {
+    return _parseOgg(bytes);
   }
   return _parseMp4(bytes);
 }
@@ -265,8 +347,15 @@ Future<({AudioMetadata meta, String coverPath})> extractAudioMetadata(
   final raf = await file.open();
   try {
     final length = await raf.length();
-    final head = await raf.read(length.clamp(0, 2 * 1024 * 1024));
-    final meta = parseAudioMetadata(head);
+    final head = await raf.read(length.clamp(0, 4 * 1024 * 1024));
+    var meta = parseAudioMetadata(head);
+    // MP4/M4A without faststart keeps moov (and covr) at the end.
+    if (!meta.hasArtwork && length > head.length) {
+      final tailLen = (length - head.length).clamp(0, 4 * 1024 * 1024);
+      await raf.setPosition(length - tailLen);
+      final tailMeta = _parseMp4(await raf.read(tailLen));
+      if (tailMeta.hasArtwork) meta = tailMeta;
+    }
     var coverPath = '';
     if (meta.hasArtwork) {
       final dir = await getApplicationDocumentsDirectory();

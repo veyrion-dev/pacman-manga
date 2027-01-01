@@ -36,7 +36,7 @@ class AudioCatalog {
     final clauses = <String>[
       '(collection:librivoxaudio OR collection:audio_bookspoetry)',
       if (filter.archiveCode != null) 'language:${filter.archiveCode}',
-      if (query.trim().isNotEmpty) 'title:(${query.trim()})',
+      if (query.trim().isNotEmpty) 'title:(${escapeLucene(query.trim())})',
     ];
     final q = clauses.join(' AND ');
     final params = <String>[
@@ -59,6 +59,13 @@ class AudioCatalog {
       'https://archive.org/advancedsearch.php?${params.join('&')}',
     );
   }
+
+  /// Escapes Lucene special characters so a query containing
+  /// parentheses/colons/quotes cannot break the search clause.
+  static String escapeLucene(String query) => query.replaceAllMapped(
+    RegExp(r'([+\-!(){}[\]^"~*?:\\/]|&&|\|\|)'),
+    (m) => '\\${m.group(0)}',
+  );
 
   static String archiveCoverUrl(String identifier) =>
       'https://archive.org/services/img/$identifier';
@@ -107,9 +114,14 @@ class AudioCatalog {
       if (raw is! Map) continue;
       final file = Map<String, dynamic>.from(raw);
       final name = '${file['name'] ?? ''}';
-      if (!name.toLowerCase().endsWith('.mp3')) continue;
+      if (!RegExp(
+        r'\.(mp3|m4a|ogg|opus|wav|flac)$',
+        caseSensitive: false,
+      ).hasMatch(name)) {
+        continue;
+      }
       final base = name
-          .substring(0, name.length - 4)
+          .replaceAll(RegExp(r'\.[a-z0-9]+$', caseSensitive: false), '')
           .replaceAll(
             RegExp(r'_(64kb|128kb|256kb|vbr)$', caseSensitive: false),
             '',
@@ -119,8 +131,12 @@ class AudioCatalog {
     int rank(Map<String, dynamic> f) {
       final name = '${f['name']}'.toLowerCase();
       if (name.contains('_64kb')) return 0;
-      if (!RegExp(r'_(128kb|256kb|vbr)\.mp3$').hasMatch(name)) return 1;
-      return 2;
+      if (name.endsWith('.mp3') &&
+          !RegExp(r'_(128kb|256kb|vbr)\.mp3$').hasMatch(name)) {
+        return 1;
+      }
+      if (name.endsWith('.m4a') || name.endsWith('.ogg')) return 2;
+      return 3;
     }
 
     final chapters = <AudioChapter>[];
@@ -141,7 +157,7 @@ class AudioCatalog {
           id: entry.key,
           title: rawTitle.isNotEmpty ? rawTitle : _chapterTitleFromFile(name),
           url:
-              'https://archive.org/download/$identifier/${Uri.encodeComponent(name)}',
+              'https://archive.org/download/$identifier/${name.split('/').map(Uri.encodeComponent).join('/')}',
           durationSeconds: parseAudioDurationSeconds(file['length']),
           sizeBytes: int.tryParse('${file['size'] ?? ''}') ?? 0,
         ),
@@ -264,6 +280,11 @@ class AudioCatalog {
         ),
       );
     }
+    final seen = <String>{};
+    chapters.retainWhere((c) => seen.add(c.id));
+    chapters.sort(
+      (a, b) => _naturalCompare('${a.id} ${a.title}', '${b.id} ${b.title}'),
+    );
     return chapters;
   }
 
@@ -319,9 +340,12 @@ class AudioCatalog {
       _xmlText(_tagContent(head, 'description')) ?? '',
     );
     var cover = '';
-    final itunesImage = RegExp(r'<itunes:image[^>]*href="([^"]+)"')
-        .firstMatch(head);
-    if (itunesImage != null) cover = _decodeEntities(itunesImage.group(1)!);
+    final itunesImage = RegExp(
+      r"""<itunes:image[^>]*href=(?:\"([^\"]+)\"|'([^']+)')""",
+    ).firstMatch(head);
+    if (itunesImage != null) {
+      cover = _decodeEntities(itunesImage.group(1) ?? itunesImage.group(2)!);
+    }
     if (cover.isEmpty) {
       final imageBlock = _tagContent(head, 'image');
       if (imageBlock != null) {
@@ -338,13 +362,16 @@ class AudioCatalog {
       dotAll: true,
     ).allMatches(channel)) {
       final item = match.group(1)!;
-      final enclosure = RegExp(r'<enclosure[^>]*url="([^"]+)"[^>]*>')
-          .firstMatch(item);
+      final enclosure =
+          RegExp(r"""<enclosure[^>]*url=(?:\"([^\"]+)\"|'([^']+)')[^>]*>""")
+              .firstMatch(item) ??
+          RegExp(r"""<media:content[^>]*url=(?:\"([^\"]+)\"|'([^']+)')[^>]*>""")
+              .firstMatch(item);
       if (enclosure == null) continue;
-      final url = _decodeEntities(enclosure.group(1)!);
-      final type = RegExp(r'type="([^"]+)"')
-          .firstMatch(enclosure.group(0)!)
-          ?.group(1);
+      final url = _decodeEntities(enclosure.group(1) ?? enclosure.group(2)!);
+      final typeMatch = RegExp(r"""type=(?:\"([^\"]+)\"|'([^']+)')""")
+          .firstMatch(enclosure.group(0)!);
+      final type = typeMatch?.group(1) ?? typeMatch?.group(2);
       if (type != null && !type.startsWith('audio')) continue;
       final guid = _xmlText(_tagContent(item, 'guid'));
       chapters.add(
@@ -358,16 +385,12 @@ class AudioCatalog {
             _xmlText(_tagContent(item, 'itunes:duration')),
           ),
           sizeBytes:
-              int.tryParse(
-                RegExp(r'length="(\d+)"')
-                        .firstMatch(enclosure.group(0)!)
-                        ?.group(1) ??
-                    '',
-              ) ??
-              0,
+              int.tryParse(_attr(enclosure.group(0)!, 'length') ?? '') ?? 0,
         ),
       );
     }
+    final seenIds = <String>{};
+    chapters.retainWhere((c) => seenIds.add(c.id));
     return AudioBook(
       id: podcastBookId(feedUrl),
       title: title,
@@ -376,6 +399,7 @@ class AudioCatalog {
       language: language,
       kind: AudioSourceKind.podcast,
       sourceLabel: 'Podcast',
+      sourceUrl: feedUrl.trim(),
       chapters: chapters,
     );
   }
@@ -401,8 +425,11 @@ class AudioCatalog {
     final docs = await getApplicationDocumentsDirectory();
     final dir = Directory('${docs.path}/audio_downloads/${_safeName(book.id)}');
     await dir.create(recursive: true);
-    final ext = chapter.url.toLowerCase().contains('.m4a') ? 'm4a' : 'mp3';
+    final extMatch = RegExp(r'\.(mp3|m4a|aac|ogg|opus|wav|flac)(\?|$)')
+        .firstMatch(chapter.url.toLowerCase());
+    final ext = extMatch?.group(1) ?? 'mp3';
     final file = File('${dir.path}/${_safeName(chapter.id)}.$ext');
+    final part = File('${file.path}.part');
     final request = http.Request('GET', Uri.parse(chapter.url))
       ..headers.addAll(_headers);
     final response = await _client.send(request).timeout(_timeout);
@@ -414,21 +441,44 @@ class AudioCatalog {
     }
     final total = response.contentLength ?? chapter.sizeBytes;
     var received = 0;
-    final sink = file.openWrite();
+    final sink = part.openWrite();
     try {
-      await for (final chunk in response.stream) {
+      await for (final chunk in response.stream.timeout(_timeout)) {
         sink.add(chunk);
         received += chunk.length;
         if (total > 0) onProgress?.call((received / total).clamp(0, 1));
       }
       await sink.flush();
-    } finally {
       await sink.close();
+      if (total > 0 && received < total) {
+        throw HttpException(
+          'Download incomplete $received/$total',
+          uri: Uri.parse(chapter.url),
+        );
+      }
+      await part.rename(file.path);
+    } catch (_) {
+      try {
+        await sink.close();
+      } catch (_) {}
+      try {
+        if (await part.exists()) await part.delete();
+      } catch (_) {}
+      rethrow;
     }
     return file.path;
   }
 
   // ---- helpers ------------------------------------------------------------
+
+  static String? _attr(String tag, String name) {
+    final m = RegExp(
+      '$name=(?:"([^"]+)"|'
+      "'([^']+)'"
+      ')',
+    ).firstMatch(tag);
+    return m?.group(1) ?? m?.group(2);
+  }
 
   static String _safeName(String raw) =>
       raw.replaceAll(RegExp(r'[^A-Za-z0-9._-]+'), '_');
@@ -445,7 +495,10 @@ class AudioCatalog {
           .trim();
 
   static String _chapterTitleFromFile(String name) {
-    var base = name.replaceAll(RegExp(r'\.mp3$', caseSensitive: false), '');
+    var base = name
+        .split('/')
+        .last
+        .replaceAll(RegExp(r'\.[a-z0-9]+$', caseSensitive: false), '');
     base = base.replaceAll(
       RegExp(r'_(64kb|128kb|256kb|vbr)$', caseSensitive: false),
       '',

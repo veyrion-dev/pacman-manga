@@ -64,6 +64,7 @@ class NounAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
     int startIndex = 0,
     Duration startPosition = Duration.zero,
   }) async {
+    if (chapters.isEmpty) return;
     final items = [
       for (final chapter in chapters)
         MediaItem(
@@ -182,6 +183,7 @@ class AudioPlayerController extends ChangeNotifier {
   void Function(String, int, int, bool)? onProgress;
 
   Timer? _sleepTimer;
+  Timer? _sleepTick;
   DateTime _lastProgressSave = DateTime.fromMillisecondsSinceEpoch(0);
   final List<StreamSubscription<dynamic>> _subs = [];
 
@@ -245,6 +247,17 @@ class AudioPlayerController extends ChangeNotifier {
         speed = s;
         notifyListeners();
       }),
+      // Mid-stream failures (network drop, dead URL) arrive here;
+      // without this the player stopped silently with no message.
+      player.playbackEventStream.listen(
+        (_) {},
+        onError: (Object e) {
+          if (!playing) {
+            error = '$e';
+            notifyListeners();
+          }
+        },
+      ),
     ]);
     return handler;
   }
@@ -308,11 +321,17 @@ class AudioPlayerController extends ChangeNotifier {
 
   Future<void> toggle() async {
     if (!hasBook) return;
-    if (playing) {
-      await handler.pause();
-      _saveProgress(force: true);
-    } else {
-      await handler.play();
+    try {
+      if (playing) {
+        await handler.pause();
+        _saveProgress(force: true);
+      } else {
+        error = null;
+        await handler.play();
+      }
+    } catch (e) {
+      if (!playing) error = '$e';
+      notifyListeners();
     }
   }
 
@@ -325,7 +344,12 @@ class AudioPlayerController extends ChangeNotifier {
     final clamped = clampSeek(target, duration);
     position = clamped;
     notifyListeners();
-    await handler.seek(clamped);
+    try {
+      await handler.seek(clamped);
+    } catch (e) {
+      if (!playing) error = '$e';
+      notifyListeners();
+    }
     _saveProgress(force: true);
   }
 
@@ -353,9 +377,15 @@ class AudioPlayerController extends ChangeNotifier {
     index = target;
     position = Duration.zero;
     duration = chapters[target].duration;
+    error = null;
     notifyListeners();
-    await handler.skipToQueueItem(target);
-    await handler.play();
+    try {
+      await handler.skipToQueueItem(target);
+      await handler.play();
+    } catch (e) {
+      if (!playing) error = '$e';
+      notifyListeners();
+    }
     _saveProgress(force: true);
   }
 
@@ -369,13 +399,26 @@ class AudioPlayerController extends ChangeNotifier {
   void setSleepTimer(int? minutes) {
     _sleepTimer?.cancel();
     _sleepTimer = null;
+    _sleepTick?.cancel();
+    _sleepTick = null;
     if (minutes == null || minutes <= 0) {
       sleepEndsAt = null;
     } else {
       sleepEndsAt = DateTime.now().add(Duration(minutes: minutes));
       _sleepTimer = Timer(Duration(minutes: minutes), () async {
         sleepEndsAt = null;
+        _sleepTick?.cancel();
+        _sleepTick = null;
         await pause();
+        notifyListeners();
+      });
+      // Tick so the remaining-time label actually counts down.
+      _sleepTick = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (sleepEndsAt == null) {
+          _sleepTick?.cancel();
+          _sleepTick = null;
+          return;
+        }
         notifyListeners();
       });
     }
@@ -418,6 +461,7 @@ class AudioPlayerController extends ChangeNotifier {
   @override
   void dispose() {
     _sleepTimer?.cancel();
+    _sleepTick?.cancel();
     for (final sub in _subs) {
       sub.cancel();
     }

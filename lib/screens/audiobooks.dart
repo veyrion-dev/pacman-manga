@@ -92,20 +92,28 @@ class _AudiobooksScreenState extends State<AudiobooksScreen> {
     // search is secondary and labelled. Either may fail alone.
     final results = <AudioBook>[];
     Object? firstError;
-    try {
-      results.addAll(
-        await _catalog.searchArchive(filter: _filter, query: query),
-      );
-    } catch (e) {
-      firstError = e;
-    }
-    try {
-      final librivox = await _catalog.searchLibrivox(query);
+    // Both sources in parallel: sequential search doubled the wait.
+    final archiveFuture = _catalog
+        .searchArchive(filter: _filter, query: query)
+        .then<List<AudioBook>?>((v) => v)
+        .catchError((Object e) {
+          firstError ??= e;
+          return null;
+        });
+    final librivoxFuture = _catalog
+        .searchLibrivox(query)
+        .then<List<AudioBook>?>((v) => v)
+        .catchError((Object e) {
+          firstError ??= e;
+          return null;
+        });
+    final archive = await archiveFuture;
+    if (archive != null) results.addAll(archive);
+    final librivox = await librivoxFuture;
+    if (librivox != null) {
       results.addAll(librivox.where((b) => _filter.accepts(b.language)));
-    } catch (e) {
-      firstError ??= e;
     }
-    if (results.isEmpty && firstError != null) throw firstError;
+    if (results.isEmpty && firstError != null) throw firstError!;
     return results;
   }
 
@@ -257,18 +265,12 @@ class _AudiobooksScreenState extends State<AudiobooksScreen> {
             if (snap.hasError) {
               return Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                child: Row(
-                  children: [
-                    Expanded(child: Text(sourceErrorMessage(s, snap.error!))),
-                    TextButton.icon(
-                      onPressed: () => setState(() {
-                        _loadPicks();
-                        if (_query.isNotEmpty) _searchResults = _search(_query);
-                      }),
-                      icon: const NounIcon(NounIconName.refresh, size: 18),
-                      label: Text(s.retry),
-                    ),
-                  ],
+                child: SourceErrorBox(
+                  error: snap.error!,
+                  onRetry: () => setState(() {
+                    _loadPicks();
+                    if (_query.isNotEmpty) _searchResults = _search(_query);
+                  }),
                 ),
               );
             }
@@ -468,7 +470,10 @@ class _AudiobooksScreenState extends State<AudiobooksScreen> {
       type: FileType.custom,
       allowedExtensions: ['mp3', 'm4a', 'aac', 'ogg', 'opus', 'wav', 'flac'],
     );
-    final files = result.where((f) => f.path != null).toList();
+    final files = result.where((f) => f.path != null).toList()
+      // Picker order is arbitrary; episodes must play in name order
+      // (natural: 2 before 10).
+      ..sort((a, b) => naturalNameCompare(a.name, b.name));
     if (files.isEmpty || !context.mounted) return;
     final chapters = [
       for (final file in files)
@@ -835,6 +840,19 @@ class _AudioBookDetailsScreenState extends State<AudioBookDetailsScreen> {
         case AudioSourceKind.librivox:
           await _catalog.librivoxChapters(book);
         case AudioSourceKind.podcast:
+          // Saved podcast with no episodes: refetch from its feed
+          // URL (stored on the book, or found via the feeds list).
+          final feedUrl = book.sourceUrl.isNotEmpty
+              ? book.sourceUrl
+              : AppScope.of(context).controller.podcastFeeds
+                    .where((f) => AudioCatalog.podcastBookId(f.url) == book.id)
+                    .firstOrNull
+                    ?.url;
+          if (feedUrl != null && feedUrl.isNotEmpty) {
+            final fresh = await _catalog.fetchPodcast(feedUrl);
+            book.chapters = fresh.chapters;
+            book.sourceUrl = feedUrl;
+          }
         case AudioSourceKind.local:
           break;
       }
@@ -850,6 +868,7 @@ class _AudioBookDetailsScreenState extends State<AudioBookDetailsScreen> {
   Future<void> _play({int? fromChapter}) async {
     final scope = AppScope.of(context);
     if (book.chapters.isEmpty) return;
+    await clearStaleAudioDownloads(scope.controller, book);
     scope.controller.upsertAudioBook(book);
     final saved = scope.controller.audioProgress[book.id];
     final startIndex =
@@ -878,6 +897,18 @@ class _AudioBookDetailsScreenState extends State<AudioBookDetailsScreen> {
     final scope = AppScope.of(context);
     final s = scope.strings(context);
     if (scope.controller.isAudioChapterDownloaded(book, chapter)) {
+      if (scope.audio.book?.id == book.id &&
+          scope.audio.chapter?.id == chapter.id &&
+          scope.audio.playing) {
+        showMessage(
+          context,
+          s.t(
+            'أوقف التشغيل قبل حذف هذا الفصل',
+            'Pause playback before deleting this chapter',
+          ),
+        );
+        return;
+      }
       final path = chapter.localPath;
       scope.controller.removeAudioDownload(book, chapter);
       if (path.isNotEmpty && book.kind != AudioSourceKind.local) {
@@ -1084,16 +1115,7 @@ class _AudioBookDetailsScreenState extends State<AudioBookDetailsScreen> {
               else if (_error != null)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                  child: Row(
-                    children: [
-                      Expanded(child: Text(sourceErrorMessage(s, _error!))),
-                      TextButton.icon(
-                        onPressed: _loadChapters,
-                        icon: const NounIcon(NounIconName.refresh, size: 18),
-                        label: Text(s.retry),
-                      ),
-                    ],
-                  ),
+                  child: SourceErrorBox(error: _error!, onRetry: _loadChapters),
                 )
               else if (book.chapters.isEmpty)
                 Padding(
@@ -1201,8 +1223,17 @@ class _AudioBookDetailsScreenState extends State<AudioBookDetailsScreen> {
 // Full player + mini player
 // ---------------------------------------------------------------------------
 
-class AudioPlayerScreen extends StatelessWidget {
+class AudioPlayerScreen extends StatefulWidget {
   const AudioPlayerScreen({super.key});
+
+  @override
+  State<AudioPlayerScreen> createState() => _AudioPlayerScreenState();
+}
+
+class _AudioPlayerScreenState extends State<AudioPlayerScreen> {
+  /// Slider drag position 0..1; seek happens once on release
+  /// instead of firing a seek on every drag tick.
+  double? _dragValue;
 
   @override
   Widget build(BuildContext context) {
@@ -1277,25 +1308,43 @@ class AudioPlayerScreen extends StatelessWidget {
                     data: SliderTheme.of(context)
                         .copyWith(activeTrackColor: accent, thumbColor: accent),
                     child: Slider(
-                      value: duration.inMilliseconds == 0
-                          ? 0
-                          : (audio.position.inMilliseconds /
-                                    duration.inMilliseconds)
-                                .clamp(0.0, 1.0),
+                      value:
+                          _dragValue ??
+                          (duration.inMilliseconds == 0
+                              ? 0
+                              : (audio.position.inMilliseconds /
+                                        duration.inMilliseconds)
+                                    .clamp(0.0, 1.0)),
                       onChanged: duration.inMilliseconds == 0
                           ? null
-                          : (v) => audio.seek(
-                              Duration(
-                                milliseconds: (v * duration.inMilliseconds)
-                                    .round(),
-                              ),
-                            ),
+                          : (v) => setState(() => _dragValue = v),
+                      onChangeEnd: duration.inMilliseconds == 0
+                          ? null
+                          : (v) {
+                              setState(() => _dragValue = null);
+                              audio.seek(
+                                Duration(
+                                  milliseconds: (v * duration.inMilliseconds)
+                                      .round(),
+                                ),
+                              );
+                            },
                     ),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(formatAudioClock(audio.position)),
+                      Text(
+                        formatAudioClock(
+                          _dragValue == null
+                              ? audio.position
+                              : Duration(
+                                  milliseconds:
+                                      (_dragValue! * duration.inMilliseconds)
+                                          .round(),
+                                ),
+                        ),
+                      ),
                       if (audio.buffering)
                         const SizedBox(
                           width: 16,
@@ -1372,12 +1421,10 @@ class AudioPlayerScreen extends StatelessWidget {
                   ),
                   if (audio.error != null) ...[
                     const SizedBox(height: 12),
-                    Text(
-                      s.errorNetwork,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
+                    SourceErrorBox(
+                      error: audio.error!,
+                      center: true,
+                      onRetry: () => audio.skipTo(audio.index),
                     ),
                   ],
                 ],
@@ -1902,12 +1949,18 @@ Future<void> playAudioBookDirect(BuildContext context, AudioBook book) async {
         case AudioSourceKind.librivox:
           await catalog.librivoxChapters(stored);
         case AudioSourceKind.podcast:
-          final feed = scope.controller.podcastFeeds
-              .where((f) => AudioCatalog.podcastBookId(f.url) == stored.id)
-              .firstOrNull;
-          if (feed != null) {
-            final fresh = await catalog.fetchPodcast(feed.url);
+          final feedUrl = stored.sourceUrl.isNotEmpty
+              ? stored.sourceUrl
+              : scope.controller.podcastFeeds
+                    .where(
+                      (f) => AudioCatalog.podcastBookId(f.url) == stored.id,
+                    )
+                    .firstOrNull
+                    ?.url;
+          if (feedUrl != null && feedUrl.isNotEmpty) {
+            final fresh = await catalog.fetchPodcast(feedUrl);
             stored.chapters = fresh.chapters;
+            stored.sourceUrl = feedUrl;
           }
         case AudioSourceKind.local:
           break;
@@ -1919,6 +1972,8 @@ Future<void> playAudioBookDirect(BuildContext context, AudioBook book) async {
     }
   }
   if (stored.chapters.isEmpty || !context.mounted) return;
+  await clearStaleAudioDownloads(scope.controller, stored);
+  if (!context.mounted) return;
   final saved = scope.controller.audioProgress[stored.id];
   await scope.audio.playBook(
     stored,
@@ -1935,4 +1990,37 @@ Future<void> playAudioBookDirect(BuildContext context, AudioBook book) async {
       context,
     ).push(MaterialPageRoute<void>(builder: (_) => const AudioPlayerScreen()));
   }
+}
+
+/// Natural name order: `episode2` before `episode10`.
+int naturalNameCompare(String a, String b) {
+  final pa = RegExp(r'\d+|\D+').allMatches(a).map((m) => m.group(0)!).toList();
+  final pb = RegExp(r'\d+|\D+').allMatches(b).map((m) => m.group(0)!).toList();
+  for (var i = 0; i < pa.length && i < pb.length; i++) {
+    final na = int.tryParse(pa[i]);
+    final nb = int.tryParse(pb[i]);
+    final c = (na != null && nb != null)
+        ? na.compareTo(nb)
+        : pa[i].toLowerCase().compareTo(pb[i].toLowerCase());
+    if (c != 0) return c;
+  }
+  return pa.length.compareTo(pb.length);
+}
+
+/// A downloaded chapter whose file was deleted outside the app must
+/// fall back to streaming instead of failing to play.
+Future<void> clearStaleAudioDownloads(
+  dynamic controller,
+  AudioBook book,
+) async {
+  if (book.kind == AudioSourceKind.local) return;
+  var changed = false;
+  for (final chapter in book.chapters) {
+    if (chapter.localPath.isNotEmpty &&
+        !await File(chapter.localPath).exists()) {
+      controller.removeAudioDownload(book, chapter);
+      changed = true;
+    }
+  }
+  if (changed) controller.upsertAudioBook(book);
 }

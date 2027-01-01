@@ -701,7 +701,10 @@ class AppController extends ChangeNotifier {
       ..language = book.language.isNotEmpty ? book.language : existing.language
       ..sourceLabel = book.sourceLabel.isNotEmpty
           ? book.sourceLabel
-          : existing.sourceLabel;
+          : existing.sourceLabel
+      ..sourceUrl = book.sourceUrl.isNotEmpty
+          ? book.sourceUrl
+          : existing.sourceUrl;
     if (book.chapters.isNotEmpty) {
       final downloaded = {
         for (final c in existing.chapters)
@@ -719,6 +722,12 @@ class AppController extends ChangeNotifier {
 
   void setAudioBookSaved(AudioBook book, bool saved) {
     final stored = upsertAudioBook(book, notify: false);
+    // Explicitly saving a legacy local aggregate converts it into a
+    // real book (titled by its first chapter) so it can appear in
+    // the library; unsaved aggregates stay excluded from lists.
+    if (saved && stored.isLocalAggregate && stored.chapters.isNotEmpty) {
+      stored.title = stored.chapters.first.title;
+    }
     stored.saved = saved;
     if (saved && stored.dateAdded == 0) {
       stored.dateAdded = DateTime.now().millisecondsSinceEpoch;
@@ -756,6 +765,7 @@ class AppController extends ChangeNotifier {
             .where(
               (p) =>
                   !p.finished &&
+                  (p.chapterIndex > 0 || p.positionSeconds > 0) &&
                   audioBooks.containsKey(p.bookId) &&
                   !audioBooks[p.bookId]!.isLocalAggregate,
             )

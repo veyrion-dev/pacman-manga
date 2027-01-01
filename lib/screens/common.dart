@@ -34,6 +34,56 @@ String sourceErrorDetail(Object error) {
   return detail.length > 220 ? '${detail.substring(0, 220)}…' : detail;
 }
 
+/// Friendly error + expandable technical detail + retry, shared by
+/// audiobook sections/details/player (same pattern as LNReader).
+class SourceErrorBox extends StatelessWidget {
+  const SourceErrorBox({
+    super.key,
+    required this.error,
+    this.onRetry,
+    this.center = false,
+  });
+
+  final Object error;
+  final VoidCallback? onRetry;
+  final bool center;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context).strings(context);
+    final detail = sourceErrorDetail(error);
+    return Column(
+      crossAxisAlignment: center
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
+      children: [
+        Text(
+          sourceErrorMessage(s, error),
+          textAlign: center ? TextAlign.center : TextAlign.start,
+          style: TextStyle(color: Theme.of(context).colorScheme.error),
+        ),
+        if (detail.isNotEmpty)
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(s.t('تفاصيل الخطأ', 'Error details')),
+            children: [
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: SelectableText(detail),
+              ),
+            ],
+          ),
+        if (onRetry != null)
+          TextButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh, size: 18),
+            label: Text(s.retry),
+          ),
+      ],
+    );
+  }
+}
+
 String statusLabel(S s, MangaStatus status) => switch (status) {
   MangaStatus.ongoing => s.ongoing,
   MangaStatus.completed => s.completed,

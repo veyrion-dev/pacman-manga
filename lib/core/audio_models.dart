@@ -104,6 +104,7 @@ class AudioBook {
     this.language = '',
     this.kind = AudioSourceKind.archive,
     this.sourceLabel = 'Archive.org',
+    this.sourceUrl = '',
     this.chapters = const [],
     this.saved = false,
     this.dateAdded = 0,
@@ -122,6 +123,10 @@ class AudioBook {
   String language;
   final AudioSourceKind kind;
   String sourceLabel;
+
+  /// Feed URL for podcasts, so a saved book can refetch episodes
+  /// even after the feed row is removed. Empty for other kinds.
+  String sourceUrl;
   List<AudioChapter> chapters;
   bool saved;
   int dateAdded;
@@ -147,6 +152,7 @@ class AudioBook {
     'language': language,
     'kind': kind.id,
     'sourceLabel': sourceLabel,
+    'sourceUrl': sourceUrl,
     'chapters': chapters.map((c) => c.toJson()).toList(),
     'saved': saved,
     'dateAdded': dateAdded,
@@ -162,6 +168,7 @@ class AudioBook {
     language: '${json['language'] ?? ''}',
     kind: AudioSourceKindX.fromId('${json['kind'] ?? ''}'),
     sourceLabel: '${json['sourceLabel'] ?? ''}',
+    sourceUrl: '${json['sourceUrl'] ?? ''}',
     chapters: [
       for (final c in (json['chapters'] as List? ?? const []))
         if (c is Map) AudioChapter.fromJson(Map<String, dynamic>.from(c)),

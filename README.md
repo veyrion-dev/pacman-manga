@@ -66,7 +66,10 @@
   من موقعه الرسمي داخل التطبيق مع نافذة حفظ بيانات دخول مشفّرة على
   جهازك فقط، وStorytel وAudible واقرأ لي روابط لمشغّلاتها الرسمية
   فقط — منصات محمية (DRM) لا ينزّل التطبيق منها شيئًا ولا يتجاوز
-  حمايتها. إثبات المصادر في `docs/audio-sources-proof.md`.
+  حمايتها. إثبات المصادر في `docs/audio-sources-proof.md`. تدقيق v1.9.2:
+  فصول Archive.org غير MP3، أغلفة OGG/Opus المدمجة، إعادة جلب حلقات
+  البودكاست المحفوظ، تنزيل ذرّي لا يترك ملفًا ناقصًا، وتفاصيل خطأ
+  قابلة للفتح مع إعادة المحاولة.
 - **روايات** (قسمها المستقل في «تصفح» و«المكتبة»): Project Gutenberg
   بالإنجليزية، و«صفحات» هنداوي بالعربية (كتب EPUB مجانية)، وArchive.org
   بالعربي والإنجليزي، بفلتر لغة وبحث، واستيراد ملفات EPUB/TXT من جهازك.
@@ -227,6 +230,9 @@ stay on your device.
   device only; Storytel, Audible and Iqraaly are links to their
   official players only - DRM platforms the app downloads nothing
   from and does not bypass. Source proof: `docs/audio-sources-proof.md`.
+  v1.9.2 audit: non-MP3 Archive.org chapters, embedded OGG/Opus
+  artwork, saved-podcast episode refetch, atomic downloads that
+  never leave a partial file, and expandable error details with retry.
 - **Novels** (their own Browse/Library section): Project Gutenberg in
   English, Safahat/Hindawi free Arabic EPUBs, and Archive.org texts in
   Arabic/English, with a language filter and search, plus local
