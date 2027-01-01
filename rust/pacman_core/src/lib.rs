@@ -20,7 +20,9 @@ use std::slice;
 use bzip2::read::BzDecoder;
 use sha2::{Digest, Sha256};
 
-static VERSION: &[u8] = b"1.0.0\0";
+static VERSION: &[u8] = b"2.0.0\0";
+
+pub mod accel;
 
 #[no_mangle]
 pub extern "C" fn pm_core_version() -> *const c_char {
@@ -190,6 +192,96 @@ pub unsafe extern "C" fn pm_sha256_free(ctx: *mut c_void) {
     if !ctx.is_null() {
         drop(Box::from_raw(ctx as *mut Sha256));
     }
+}
+
+
+// ---------- v1.10.0 acceleration ABI ----------
+// Each pm_* accel call returns a heap buffer via out-params
+// (ptr/len/cap) that Dart copies then releases with pm_buffer_free.
+// Return 0 on success, -1 when the Dart fallback should run.
+
+fn emit(out_ptr: *mut *mut u8, out_len: *mut usize, out_cap: *mut usize, mut buf: Vec<u8>) -> i32 {
+    if out_ptr.is_null() || out_len.is_null() || out_cap.is_null() {
+        return -1;
+    }
+    buf.shrink_to_fit();
+    let (ptr, len, cap) = (buf.as_mut_ptr(), buf.len(), buf.capacity());
+    std::mem::forget(buf);
+    unsafe {
+        *out_ptr = ptr;
+        *out_len = len;
+        *out_cap = cap;
+    }
+    0
+}
+
+/// # Safety
+/// ptr/len/cap must come from an accel call, freed exactly once.
+#[no_mangle]
+pub unsafe extern "C" fn pm_buffer_free(ptr: *mut u8, len: usize, cap: usize) {
+    if !ptr.is_null() && cap > 0 {
+        drop(Vec::from_raw_parts(ptr, len, cap));
+    }
+}
+
+macro_rules! accel_fn {
+    ($name:ident, $body:expr) => {
+        /// # Safety
+        /// data valid for len; out-params writable.
+        #[no_mangle]
+        pub unsafe extern "C" fn $name(
+            data: *const u8,
+            len: usize,
+            arg: u32,
+            out_ptr: *mut *mut u8,
+            out_len: *mut usize,
+            out_cap: *mut usize,
+        ) -> i32 {
+            if data.is_null() {
+                return -1;
+            }
+            let bytes = slice::from_raw_parts(data, len);
+            let result: Option<Vec<u8>> = $body(bytes, arg);
+            match result {
+                Some(buf) => emit(out_ptr, out_len, out_cap, buf),
+                None => -1,
+            }
+        }
+    };
+}
+
+accel_fn!(pm_cover_thumbnail, |b: &[u8], max_w: u32| accel::cover_thumbnail(b, max_w));
+accel_fn!(pm_epub_unpack, |b: &[u8], _arg: u32| accel::epub_unpack(b));
+accel_fn!(pm_audio_metadata, |b: &[u8], _arg: u32| Some(accel::audio_metadata(b)));
+accel_fn!(pm_subtitle_parse, |b: &[u8], _arg: u32| {
+    std::str::from_utf8(b).ok().map(accel::subtitle_parse)
+});
+
+/// Search needs two strings, so it gets its own signature.
+/// # Safety
+/// Both buffers valid for their lengths; out-params writable.
+#[no_mangle]
+pub unsafe extern "C" fn pm_search_titles(
+    titles: *const u8,
+    titles_len: usize,
+    query: *const u8,
+    query_len: usize,
+    out_ptr: *mut *mut u8,
+    out_len: *mut usize,
+    out_cap: *mut usize,
+) -> i32 {
+    if titles.is_null() || query.is_null() {
+        return -1;
+    }
+    let titles = match std::str::from_utf8(slice::from_raw_parts(titles, titles_len)) {
+        Ok(v) => v,
+        Err(_) => return -1,
+    };
+    let query = match std::str::from_utf8(slice::from_raw_parts(query, query_len)) {
+        Ok(v) => v,
+        Err(_) => return -1,
+    };
+    emit(out_ptr, out_len, out_cap, accel::search_titles(titles, query))
 }
 
 #[cfg(test)]

@@ -95,9 +95,10 @@
   للمشاهدة دون اتصال. مكتبة بسيطة افتراضيًا (أكمل المشاهدة +
   المحفوظ) قابلة للتخصيص (فرز/شبكة-قائمة/إخفاء المنتهي). إثبات
   المصادر في `docs/anime-cartoon-proof.md`.
-- **نواة راست**: تطبيق باتشات التحديث وحساب SHA-256 يعملان بنواة
-  راست أصلية (`rust/pacman_core`) أسرع من دارت، مع رجوع تلقائي
-  لدارت عند غيابها. المصادر والأغلفة لا تتأثر بها (شبكة وإضافات).
+- **نواة راست 2.0**: باتشات التحديث وSHA-256 ومصغرات الأغلفة
+  الكبيرة وفك EPUB والبحث المحلي وبيانات الصوتيات والترجمة تعمل
+  بنواة راست أصلية (`rust/pacman_core`) مع رجوع تلقائي لدارت عند
+  غيابها. قياسات قبل/بعد في `docs/rust-accel-proof.md`.
 
 ## التثبيت
 
@@ -261,10 +262,11 @@ stay on your device.
   Simple-by-default customizable library (continue watching + saved;
   sort/grid-list/hide finished). Source proof:
   `docs/anime-cartoon-proof.md`.
-- **Rust core**: update-patch application and SHA-256 run in a native
-  Rust core (`rust/pacman_core`), faster than Dart, with automatic
-  Dart fallback if it is missing. Sources and covers are unaffected
-  (network and extensions).
+- **Rust core 2.0**: update patches, SHA-256, large-cover
+  thumbnails, EPUB unpacking, local search, audio metadata and
+  subtitle parsing run in a native Rust core (`rust/pacman_core`)
+  with automatic Dart fallback. Before/after measurements in
+  `docs/rust-accel-proof.md`.
 
 ## Install
 

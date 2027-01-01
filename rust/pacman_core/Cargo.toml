@@ -1,8 +1,8 @@
 [package]
 name = "pacman_core"
-version = "1.0.0"
+version = "2.0.0"
 edition = "2021"
-description = "Pac-Man Manga Rust core: BSDIFF40 patch apply + SHA-256 (CPU-bound hot paths only)"
+description = "Pac-Man Manga Rust core: BSDIFF40 + SHA-256 + cover thumbnail + EPUB unpack + local search + audio/subtitle parse"
 license = "Apache-2.0"
 
 [lib]
@@ -11,6 +11,10 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 bzip2 = { version = "0.4", default-features = false, features = ["static"] }
 sha2 = "0.10"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+jpeg-decoder = "0.3"
+png = { version = "0.18", default-features = false }
+jpeg-encoder = "0.6"
 
 [profile.release]
 opt-level = 3

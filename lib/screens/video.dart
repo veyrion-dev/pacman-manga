@@ -22,6 +22,11 @@ import '../core/icons.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../core/video_models.dart';
+
+import 'dart:convert';
+import 'dart:typed_data';
+
+import '../services/rust_core.dart';
 import '../services/video_catalog.dart';
 import 'common.dart';
 import 'cover_zoom.dart';
@@ -812,7 +817,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           .get(Uri.parse(url))
           .timeout(const Duration(seconds: 20));
       if (res.statusCode == 200 && mounted) {
-        setState(() => _cues = parseSubtitles(res.body));
+        setState(() => _cues = _parseSubtitlesFast(res.body));
       }
     } catch (_) {}
   }
@@ -825,7 +830,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     final path = picked.isEmpty ? null : picked.first.path;
     if (path == null) return;
     final text = await File(path).readAsString();
-    if (mounted) setState(() => _cues = parseSubtitles(text));
+    if (mounted) setState(() => _cues = _parseSubtitlesFast(text));
   }
 
   void _onTick() {
@@ -1348,5 +1353,42 @@ class _VideoLibraryTile extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Rust subtitle parse with Dart fallback (v1.10.0).
+List<SubtitleCue> _parseSubtitlesFast(String text) {
+  final packed = rustAccel(
+    'pm_subtitle_parse',
+    Uint8List.fromList(utf8.encode(text)),
+  );
+  if (packed == null || packed.length < 4) return parseSubtitles(text);
+  try {
+    final view = ByteData.sublistView(packed);
+    var offset = 0;
+    int u32() {
+      final v = view.getUint32(offset, Endian.little);
+      offset += 4;
+      return v;
+    }
+
+    final count = u32();
+    final cues = <SubtitleCue>[];
+    for (var i = 0; i < count; i++) {
+      final start = u32();
+      final end = u32();
+      final len = u32();
+      cues.add(
+        SubtitleCue(
+          start,
+          end,
+          utf8.decode(packed.sublist(offset, offset + len)),
+        ),
+      );
+      offset += len;
+    }
+    return cues.isEmpty ? parseSubtitles(text) : cues;
+  } catch (_) {
+    return parseSubtitles(text);
   }
 }

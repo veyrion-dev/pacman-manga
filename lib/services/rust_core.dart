@@ -9,6 +9,7 @@
 /// on the .so being present. Callers still hash-verify results.
 library;
 
+import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:typed_data';
@@ -181,3 +182,183 @@ Future<String> sha256FileFast(File file) async {
   }
   return (await crypto.sha256.bind(file.openRead()).first).toString();
 }
+
+// ---------- v1.10.0 acceleration (cover/epub/search/audio/subtitle) ----------
+
+typedef _AccelC = Int32 Function(
+  Pointer<Uint8>,
+  Size,
+  Uint32,
+  Pointer<Pointer<Uint8>>,
+  Pointer<Size>,
+  Pointer<Size>,
+);
+typedef _AccelDart = int Function(
+  Pointer<Uint8>,
+  int,
+  int,
+  Pointer<Pointer<Uint8>>,
+  Pointer<Size>,
+  Pointer<Size>,
+);
+typedef _SearchC = Int32 Function(
+  Pointer<Uint8>,
+  Size,
+  Pointer<Uint8>,
+  Size,
+  Pointer<Pointer<Uint8>>,
+  Pointer<Size>,
+  Pointer<Size>,
+);
+typedef _SearchDart = int Function(
+  Pointer<Uint8>,
+  int,
+  Pointer<Uint8>,
+  int,
+  Pointer<Pointer<Uint8>>,
+  Pointer<Size>,
+  Pointer<Size>,
+);
+typedef _BufFreeC = Void Function(Pointer<Uint8>, Size, Size);
+typedef _BufFreeDart = void Function(Pointer<Uint8>, int, int);
+
+DynamicLibrary? _accelLib;
+bool _accelTried = false;
+
+DynamicLibrary? _lib() {
+  if (_accelTried) return _accelLib;
+  _accelTried = true;
+  try {
+    if (Platform.isAndroid || Platform.isLinux) {
+      _accelLib = DynamicLibrary.open('libpacman_core.so');
+    }
+  } catch (_) {
+    _accelLib = null;
+  }
+  return _accelLib;
+}
+
+Uint8List? _takeBuffer(
+  Pointer<Pointer<Uint8>> outPtr,
+  Pointer<Size> outLen,
+  Pointer<Size> outCap,
+) {
+  final ptr = outPtr.value;
+  final len = outLen.value;
+  final cap = outCap.value;
+  if (ptr == nullptr || cap == 0) return null;
+  try {
+    return Uint8List.fromList(ptr.asTypedList(len));
+  } finally {
+    _lib()!.lookupFunction<_BufFreeC, _BufFreeDart>('pm_buffer_free')(
+      ptr,
+      len,
+      cap,
+    );
+  }
+}
+
+/// Generic Rust accel call. Null = run the Dart fallback.
+Uint8List? rustAccel(String symbol, Uint8List data, {int arg = 0}) {
+  final lib = _lib();
+  if (lib == null || data.isEmpty) return null;
+  final dataPtr = malloc<Uint8>(data.length);
+  final outPtr = malloc<Pointer<Uint8>>();
+  final outLen = malloc<Size>();
+  final outCap = malloc<Size>();
+  try {
+    dataPtr.asTypedList(data.length).setAll(0, data);
+    final fn = lib.lookupFunction<_AccelC, _AccelDart>(symbol);
+    final rc = fn(dataPtr, data.length, arg, outPtr, outLen, outCap);
+    if (rc != 0) return null;
+    return _takeBuffer(outPtr, outLen, outCap);
+  } catch (_) {
+    return null;
+  } finally {
+    malloc.free(dataPtr);
+    malloc.free(outPtr);
+    malloc.free(outLen);
+    malloc.free(outCap);
+  }
+}
+
+/// Ranked local search indices via Rust, or null for Dart fallback.
+List<int>? rustSearchTitles(List<String> titles, String query) {
+  final lib = _lib();
+  if (lib == null || titles.isEmpty || query.trim().isEmpty) return null;
+  final titlesBytes = _utf8(titles.join('\n'));
+  final queryBytes = _utf8(query);
+  final tPtr = malloc<Uint8>(titlesBytes.length);
+  final qPtr = malloc<Uint8>(queryBytes.length);
+  final outPtr = malloc<Pointer<Uint8>>();
+  final outLen = malloc<Size>();
+  final outCap = malloc<Size>();
+  try {
+    tPtr.asTypedList(titlesBytes.length).setAll(0, titlesBytes);
+    qPtr.asTypedList(queryBytes.length).setAll(0, queryBytes);
+    final fn = lib.lookupFunction<_SearchC, _SearchDart>('pm_search_titles');
+    final rc = fn(
+      tPtr,
+      titlesBytes.length,
+      qPtr,
+      queryBytes.length,
+      outPtr,
+      outLen,
+      outCap,
+    );
+    if (rc != 0) return null;
+    final packed = _takeBuffer(outPtr, outLen, outCap);
+    if (packed == null) return null;
+    final view = ByteData.sublistView(packed);
+    return [
+      for (var i = 0; i + 4 <= packed.length; i += 4)
+        view.getUint32(i, Endian.little),
+    ];
+  } catch (_) {
+    return null;
+  } finally {
+    malloc.free(tPtr);
+    malloc.free(qPtr);
+    malloc.free(outPtr);
+    malloc.free(outLen);
+    malloc.free(outCap);
+  }
+}
+
+Uint8List _utf8(String s) => Uint8List.fromList(utf8.encode(s));
+
+/// Arabic/English normalized Dart fallback ranking (same rules as
+/// Rust): exact, prefix, word-prefix, substring.
+List<int> dartSearchTitles(List<String> titles, String query) {
+  String norm(String s) => s
+      .toLowerCase()
+      .replaceAll(RegExp(r'[ً-ٰٟـ]'), '')
+      .replaceAll(RegExp(r'[إأآٱ]'), 'ا')
+      .replaceAll('ة', 'ه')
+      .replaceAll(RegExp(r'[ىئ]'), 'ي')
+      .replaceAll('ؤ', 'و')
+      .trim()
+      .replaceAll(RegExp(r'\s+'), ' ');
+  final q = norm(query);
+  if (q.isEmpty) return const [];
+  final scored = <(int, int)>[];
+  for (var i = 0; i < titles.length; i++) {
+    final t = norm(titles[i]);
+    final rank = t == q
+        ? 0
+        : t.startsWith(q)
+        ? 1
+        : t.split(' ').any((w) => w.startsWith(q))
+        ? 2
+        : t.contains(q)
+        ? 3
+        : -1;
+    if (rank >= 0) scored.add((rank, i));
+  }
+  scored.sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
+  return [for (final s in scored) s.$2];
+}
+
+/// Local search: Rust when available, Dart otherwise.
+List<int> searchTitlesFast(List<String> titles, String query) =>
+    rustSearchTitles(titles, query) ?? dartSearchTitles(titles, query);

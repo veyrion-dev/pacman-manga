@@ -5,6 +5,8 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'rust_core.dart';
+
 /// Browser-like UA: several source CDNs throttle/block unknown app UAs,
 /// which made covers crawl compared with Mihon (OkHttp + source headers).
 const kBrowserUserAgent =
@@ -140,20 +142,42 @@ class ImageCacheService {
     Map<String, String> headers = const {},
     int priority = 0,
     bool cacheOnly = false,
+    int thumbnailWidth = 0,
   }) async {
     if (cacheOnly) {
       final cached = await cachedFile(url, headers: headers);
-      if (cached != null) return cached;
+      if (cached != null) {
+        return thumbnailWidth > 0 ? _thumbnail(cached, thumbnailWidth) : cached;
+      }
       throw ImageCacheMissException(url);
     }
     final merged = imageHeadersFor(url, headers);
     final key = imageCacheKey(url, merged);
-    return _inFlight.putIfAbsent(
+    final file = await _inFlight.putIfAbsent(
       key,
       () =>
           _queue.add(() => _fetch(url, merged, key), priority: priority)
             ..whenComplete(() => _inFlight.remove(key)),
     );
+    return thumbnailWidth > 0 ? _thumbnail(file, thumbnailWidth) : file;
+  }
+
+  /// Rust-decoded/resized cover thumbnail cached beside the original;
+  /// any failure (WebP, no .so) returns the original file and the
+  /// Flutter codec + cacheWidth handles it as before.
+  Future<File> _thumbnail(File original, int width) async {
+    try {
+      final thumb = File('${original.path}.thumb$width.jpg');
+      if (await thumb.exists() && await thumb.length() > 0) return thumb;
+      final bytes = await original.readAsBytes();
+      if (bytes.length < 512 * 1024) return original;
+      final out = rustAccel('pm_cover_thumbnail', bytes, arg: width);
+      if (out == null || out.isEmpty) return original;
+      await thumb.writeAsBytes(out, flush: true);
+      return thumb;
+    } catch (_) {
+      return original;
+    }
   }
 
   /// Total bytes currently held in the image cache.

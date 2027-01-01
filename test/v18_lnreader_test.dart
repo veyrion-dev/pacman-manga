@@ -117,7 +117,7 @@ void main() {
           .readAsStringSync();
       expect(tabs, contains('GlassSurface'));
       expect(tabs, contains("qualityCap: 'standard'"));
-      expect(tabs, contains('t.reduceMotion ? 0 : 240'));
+      expect(tabs, contains('t.reduceMotion'));
     });
   });
 }

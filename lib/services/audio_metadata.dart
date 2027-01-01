@@ -12,6 +12,8 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'rust_core.dart';
+
 class AudioMetadata {
   AudioMetadata({
     this.title = '',
@@ -323,7 +325,51 @@ AudioMetadata _parseOgg(Uint8List bytes) {
 }
 
 /// Parses embedded metadata from the head of an audio file.
+/// Rust first; the Dart parsers below are the fallback.
 AudioMetadata parseAudioMetadata(Uint8List bytes) {
+  final rust = _rustMetadata(bytes);
+  if (rust != null &&
+      (rust.title.isNotEmpty || rust.hasArtwork || rust.artist.isNotEmpty)) {
+    return rust;
+  }
+  return parseAudioMetadataDart(bytes);
+}
+
+AudioMetadata? _rustMetadata(Uint8List bytes) {
+  final packed = rustAccel('pm_audio_metadata', bytes);
+  if (packed == null || packed.length < 20) return null;
+  try {
+    final view = ByteData.sublistView(packed);
+    var offset = 0;
+    String str() {
+      final len = view.getUint32(offset, Endian.little);
+      offset += 4;
+      final v = utf8.decode(packed.sublist(offset, offset + len));
+      offset += len;
+      return v;
+    }
+
+    final meta = AudioMetadata(
+      title: str(),
+      artist: str(),
+      album: str(),
+      artworkMime: str(),
+    );
+    if (meta.artworkMime.isEmpty) meta.artworkMime = 'image/jpeg';
+    meta.durationSeconds = view.getUint32(offset, Endian.little);
+    offset += 4;
+    final artLen = view.getUint32(offset, Endian.little);
+    offset += 4;
+    if (artLen > 0) {
+      meta.artwork = packed.sublist(offset, offset + artLen);
+    }
+    return meta;
+  } catch (_) {
+    return null;
+  }
+}
+
+AudioMetadata parseAudioMetadataDart(Uint8List bytes) {
   if (bytes.length >= 3 && latin1.decode(bytes.sublist(0, 3)) == 'ID3') {
     return _parseId3(bytes);
   }

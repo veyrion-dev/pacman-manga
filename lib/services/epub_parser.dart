@@ -9,6 +9,7 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 
 import '../core/novel_models.dart';
+import 'rust_core.dart';
 
 class ParsedBook {
   ParsedBook({
@@ -112,14 +113,19 @@ String _joinPath(String baseDir, String href) {
 /// XHTML in spine order, titles from NCX/nav when available, else the
 /// first heading of each chapter.
 ParsedBook parseEpub(Uint8List bytes) {
-  final archive = ZipDecoder().decodeBytes(bytes);
-  final files = <String, ArchiveFile>{
-    for (final f in archive.files)
-      if (f.isFile) f.name.replaceAll('\\', '/'): f,
-  };
+  // Rust unpacks text entries only (images skipped); Dart archive
+  // decoder is the fallback when the .so is unavailable.
+  final rustFiles = _rustUnpack(bytes);
+  final Map<String, List<int>>? dartFiles = rustFiles == null
+      ? {
+          for (final f in ZipDecoder().decodeBytes(bytes).files)
+            if (f.isFile) f.name.replaceAll('\\', '/'): f.content as List<int>,
+        }
+      : null;
+  final files = rustFiles ?? dartFiles!;
   String readText(String path) {
-    final f = files[path];
-    return f == null ? '' : _decode(f.content as List<int>);
+    final content = files[path];
+    return content == null ? '' : _decode(content);
   }
 
   final container = readText('META-INF/container.xml');
@@ -292,4 +298,32 @@ ParsedBook parseTxt(String raw, {String fallbackTitle = ''}) {
     return ParsedBook(title: fallbackTitle, chapters: chunked);
   }
   return ParsedBook(title: fallbackTitle, chapters: chapters);
+}
+
+Map<String, List<int>>? _rustUnpack(Uint8List bytes) {
+  final packed = rustAccel('pm_epub_unpack', bytes);
+  if (packed == null || packed.length < 4) return null;
+  try {
+    final view = ByteData.sublistView(packed);
+    var offset = 0;
+    int u32() {
+      final v = view.getUint32(offset, Endian.little);
+      offset += 4;
+      return v;
+    }
+
+    final count = u32();
+    final files = <String, List<int>>{};
+    for (var i = 0; i < count; i++) {
+      final nameLen = u32();
+      final name = utf8.decode(packed.sublist(offset, offset + nameLen));
+      offset += nameLen;
+      final dataLen = u32();
+      files[name] = packed.sublist(offset, offset + dataLen);
+      offset += dataLen;
+    }
+    return files.isEmpty ? null : files;
+  } catch (_) {
+    return null;
+  }
 }

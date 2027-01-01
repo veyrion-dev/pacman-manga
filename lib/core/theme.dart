@@ -1247,6 +1247,7 @@ class _CoverImageState extends State<CoverImage> {
             url,
             headers: widget.headers,
             cacheOnly: _loadedDataSaver,
+            thumbnailWidth: 360,
           );
   }
 

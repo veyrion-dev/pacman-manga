@@ -6,6 +6,7 @@ import '../core/models.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../services/cover_palette.dart';
+import '../services/rust_core.dart';
 import '../core/audio_models.dart';
 import 'audiobooks.dart';
 import 'common.dart';
@@ -41,9 +42,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
     } else if (_categoryId != null) {
       items = items.where((m) => m.categoryIds.contains(_categoryId)).toList();
     }
-    final q = _query.trim().toLowerCase();
+    final q = _query.trim();
     if (q.isNotEmpty) {
-      items = items.where((m) => m.title.toLowerCase().contains(q)).toList();
+      // Rust normalized ar/en ranked search; Dart fallback inside.
+      final hits = searchTitlesFast([for (final m in items) m.title], q);
+      items = [for (final i in hits) items[i]];
     }
     if (_unreadOnly) {
       items = items.where((m) => controller.unreadCount(m.id) > 0).toList();
