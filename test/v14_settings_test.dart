@@ -17,6 +17,19 @@ import 'package:pacman_manga/services/downloads.dart';
 import 'package:pacman_manga/services/extension_bridge.dart';
 import 'package:pacman_manga/services/image_cache.dart';
 
+/// Tolerant temp-dir cleanup: async store/download writes can still
+/// land while teardown deletes, racing on CI runners (errno 39).
+Future<void> deleteTempDir(Directory dir) async {
+  for (var attempt = 0; attempt < 20; attempt++) {
+    try {
+      if (await dir.exists()) await dir.delete(recursive: true);
+      return;
+    } on FileSystemException {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+  }
+}
+
 double contrast(Color a, Color b) {
   double lum(Color c) {
     double f(double v) => v <= 0.03928
@@ -423,7 +436,7 @@ void main() {
   group('v1.4 image cache', () {
     test('cacheOnly: miss throws without network, hit returns file', () async {
       final dir = await Directory.systemTemp.createTemp('pac-cache');
-      addTearDown(() => dir.delete(recursive: true));
+      addTearDown(() => deleteTempDir(dir));
       final cache = ImageCacheService(dir: dir);
       const url = 'https://covers.invalid/cover.jpg';
 
@@ -457,7 +470,7 @@ void main() {
       final dir = (await tester.runAsync(
         () => Directory.systemTemp.createTemp('pac-v14-common'),
       ))!;
-      addTearDown(() => dir.delete(recursive: true));
+      addTearDown(() => deleteTempDir(dir));
       final controller = AppController(
         store: LocalStore(File('${dir.path}/store.json')),
         sources: {},
@@ -563,7 +576,7 @@ void main() {
       'cap honoured, per-task pause/cancel, sizes, delete-after-read',
       () async {
         final dir = await Directory.systemTemp.createTemp('pac-v14-dl');
-        addTearDown(() => dir.delete(recursive: true));
+        addTearDown(() => deleteTempDir(dir));
         final pageFile = File('${dir.path}/page.jpg')
           ..writeAsBytesSync(List.filled(64, 7));
         final source = _BlockingSource();
