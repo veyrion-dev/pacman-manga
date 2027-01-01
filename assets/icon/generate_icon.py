@@ -48,16 +48,19 @@ def icon(size, round_=False):
 
 def main():
     root = os.path.join(os.path.dirname(__file__), "..", "..")
+    os.makedirs(os.path.join(root, "assets/icon"), exist_ok=True)
     icon(1024).save(os.path.join(root, "assets/icon/icon-1024.png"))
     sizes = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144,
              "xxxhdpi": 192}
     for density, size in sizes.items():
         folder = os.path.join(
             root, f"android/app/src/main/res/mipmap-{density}")
+        os.makedirs(folder, exist_ok=True)
         icon(size).save(os.path.join(folder, "ic_launcher.png"))
         icon(size, round_=True).save(
             os.path.join(folder, "ic_launcher_round.png"))
     drawable = os.path.join(root, "android/app/src/main/res/drawable")
+    os.makedirs(drawable, exist_ok=True)
     Image.new("RGBA", (S, S), (0, 0, 0, 255)).save(
         os.path.join(drawable, "ic_launcher_background.png"))
     fg = Image.new("RGBA", (S, S), (0, 0, 0, 0))
