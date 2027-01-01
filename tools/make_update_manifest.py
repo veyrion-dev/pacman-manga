@@ -8,7 +8,8 @@ Usage:
       --abi armeabi-v7a:1002:... --abi x86_64:1002:... \
       --out update.json
 
-Each --abi is abi:versionCode:fullApkPath[:patchPath:patchFromVersionCode].
+Each --abi is abi:versionCode:fullApkPath[:patchPath:patchFromVersionCode[:patchFormat]].
+Patch format defaults to bsdiff (whole-file, byte-exact reconstruction).
 Hashes and sizes are computed from the actual files; URLs are
 base-url + file name. The in-app updater verifies every byte against
 this manifest before offering install.
@@ -45,16 +46,17 @@ def main():
     abis = {}
     for spec in args.abi:
         parts = spec.split(":")
-        if len(parts) not in (3, 5):
+        if len(parts) not in (3, 5, 6):
             sys.exit(f"bad --abi spec: {spec}")
         abi, version_code, apk = parts[0], int(parts[1]), parts[2]
         entry = {
             "versionCode": version_code,
             "fullApk": artifact(args.base_url, apk),
         }
-        if len(parts) == 5:
+        if len(parts) >= 5:
             entry["patch"] = artifact(args.base_url, parts[3])
             entry["patchFromVersionCode"] = int(parts[4])
+            entry["patchFormat"] = parts[5] if len(parts) == 6 else "bsdiff"
         abis[abi] = entry
 
     manifest = {

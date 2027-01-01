@@ -35,6 +35,8 @@ class _UpdateCardState extends State<UpdateCard> {
   String _failureCode = '';
 
   S get s => widget.s;
+
+  String _mb(int bytes) => '${(bytes / 1048576).toStringAsFixed(1)} MB';
   UpdateActions get _actions => widget.actions ?? const RealUpdateActions();
 
   Future<void> _runCheck() async {
@@ -286,12 +288,29 @@ class _UpdateCardState extends State<UpdateCard> {
                     ),
                   ),
                 ],
+                const SizedBox(height: 8),
+                Text(
+                  plan!.kind == UpdatePlanKind.patch
+                      ? s.t(
+                          'حجم الباتش ${_mb(plan.abiUpdate!.patch!.sizeBytes)} بدل ملف APK الكامل ${_mb(plan.abiUpdate!.fullApk.sizeBytes)}.',
+                          'Patch size ${_mb(plan.abiUpdate!.patch!.sizeBytes)} instead of the full APK ${_mb(plan.abiUpdate!.fullApk.sizeBytes)}.',
+                        )
+                      : s.t(
+                          'حجم ملف APK الكامل ${_mb(plan.abiUpdate!.fullApk.sizeBytes)}.',
+                          'Full APK size ${_mb(plan.abiUpdate!.fullApk.sizeBytes)}.',
+                        ),
+                  style: TextStyle(
+                    color: t.textSecondary,
+                    fontSize: 12.5,
+                    height: 1.5,
+                  ),
+                ),
                 const SizedBox(height: 12),
                 FilledButton.icon(
                   onPressed: _download,
                   icon: const Icon(Icons.download_rounded),
                   label: Text(
-                    plan?.kind == UpdatePlanKind.patch
+                    plan.kind == UpdatePlanKind.patch
                         ? s.t('تنزيل الباتش الصغير', 'Download small patch')
                         : s.t('تنزيل ملف APK الكامل', 'Download full APK'),
                   ),

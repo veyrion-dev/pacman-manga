@@ -1,4 +1,5 @@
-/// Manual, user-initiated delta updates (ApkDiffPatch) — Ahmed's usual
+/// Manual, user-initiated delta updates (bsdiff whole-file patches;
+/// legacy ApkDiffPatch patches still apply natively) — Ahmed's usual
 /// update system, same pattern as Sahabti/Sarfti.
 ///
 /// Nothing here runs until Ahmed taps "check for updates" in Settings.
@@ -26,12 +27,14 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'bsdiff_patch.dart';
+
 const String kUpdateManifestUrl =
     'https://github.com/veyrion-dev/pacman-manga/releases/latest/download/update.json';
 
 /// Current release identity; keep in step with pubspec.yaml.
-const String kCurrentVersionName = '1.1.0';
-const int kCurrentVersionCode = 2;
+const String kCurrentVersionName = '1.2.1';
+const int kCurrentVersionCode = 4;
 
 class UpdateArtifact {
   const UpdateArtifact({
@@ -64,6 +67,7 @@ class AbiUpdate {
     required this.fullApk,
     this.patch,
     this.patchFromVersionCode,
+    this.patchFormat = 'apkdiffpatch',
   });
 
   final String abi;
@@ -76,6 +80,10 @@ class AbiUpdate {
   /// Delta patch from [patchFromVersionCode] (same ABI) to this release.
   final UpdateArtifact? patch;
   final int? patchFromVersionCode;
+
+  /// 'bsdiff' (whole-file, applied in Dart) or legacy 'apkdiffpatch'
+  /// (native). Unknown formats are never attempted; full fallback.
+  final String patchFormat;
 }
 
 class UpdateManifest {
@@ -128,6 +136,7 @@ class UpdateManifest {
             ? UpdateArtifact.fromJson(patchJson.cast<String, dynamic>())
             : null,
         patchFromVersionCode: (entry['patchFromVersionCode'] as num?)?.toInt(),
+        patchFormat: entry['patchFormat'] as String? ?? 'apkdiffpatch',
       );
     });
     if (abis.isEmpty) {
@@ -217,6 +226,13 @@ UpdatePlan planUpdate(
       UpdatePlanKind.full,
       abiUpdate: chosen,
       reason: 'no-patch',
+    );
+  }
+  if (chosen.patchFormat != 'bsdiff' && chosen.patchFormat != 'apkdiffpatch') {
+    return UpdatePlan(
+      UpdatePlanKind.full,
+      abiUpdate: chosen,
+      reason: 'patch-format-unsupported',
     );
   }
   if (chosen.patchFromVersionCode != installedVersionCode) {
@@ -515,12 +531,30 @@ Future<File> prepareUpdateApk(
     try {
       final patchFile = File('${dir.path}/pacman-manga-${entry.abi}.patch');
       await downloader(entry.patch!, patchFile, onProgress: onProgress);
-      final code = await platform.patchApk(
-        oldApkPath: installed.sourceDir,
-        patchPath: patchFile.path,
-        outPath: outFile.path,
-      );
-      if (code != 0) throw UpdateFailure('patch-failed-$code');
+      if (entry.patchFormat == 'bsdiff') {
+        // Whole-file diff: reconstruct exact signed bytes in Dart.
+        // Hash/package/version/cert verification below still gates
+        // install, so a bad patch can only trigger full fallback.
+        final oldBytes = await File(installed.sourceDir).readAsBytes();
+        final patchBytes = await patchFile.readAsBytes();
+        final Uint8List rebuilt;
+        try {
+          rebuilt = applyBsdiff(oldBytes, patchBytes);
+        } on BsdiffException {
+          throw const UpdateFailure('patch-failed-bsdiff');
+        }
+        if (rebuilt.length != entry.fullApk.sizeBytes) {
+          throw const UpdateFailure('patch-failed-size');
+        }
+        await outFile.writeAsBytes(rebuilt, flush: true);
+      } else {
+        final code = await platform.patchApk(
+          oldApkPath: installed.sourceDir,
+          patchPath: patchFile.path,
+          outPath: outFile.path,
+        );
+        if (code != 0) throw UpdateFailure('patch-failed-$code');
+      }
       await verifyCandidateApk(
         outFile,
         entry,

@@ -39,7 +39,7 @@
   وشريط سفلي يحترم منطقة تنقّل النظام، ورسائل خطأ مفهومة بالعربية
   والإنجليزية عند فشل الشبكة أو المصدر.
 - **تحديثات داخل التطبيق**: فحص تلقائي لإصدارات جديدة، وتنزيل باتش
-  صغير لكل معمارية (ApkDiffPatch) مع تحقق SHA-256 والتوقيع قبل
+  صغير لكل معمارية (bsdiff) مع تحقق SHA-256 والتوقيع قبل
   التثبيت، ورجوع تلقائي للملف الكامل عند أي فشل. لا يُثبَّت أي تحديث
   دون تأكيدك في مثبّت النظام.
 
@@ -145,7 +145,7 @@ stay on your device.
   navigation area, and friendly Arabic/English error messages when the
   network or a source fails.
 - **In-app updates**: automatic checks for new releases, small
-  per-architecture delta patches (ApkDiffPatch) with SHA-256 and
+  per-architecture delta patches (bsdiff) with SHA-256 and
   signature verification before install, and automatic fallback to the
   full APK on any failure. Nothing installs without your confirmation
   in the system installer.
