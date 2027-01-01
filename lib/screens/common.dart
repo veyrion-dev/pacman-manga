@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_scope.dart';
 import '../core/models.dart';
+import '../core/motion.dart';
 import '../core/source.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
@@ -174,11 +175,14 @@ class MangaCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                CoverImage(
-                  manga: manga,
-                  radius: 22,
-                  hideCover: settings.hideCovers,
-                  dataSaver: settings.dataSaver,
+                HeroCover(
+                  tag: manga.id,
+                  child: CoverImage(
+                    manga: manga,
+                    radius: 22,
+                    hideCover: settings.hideCovers,
+                    dataSaver: settings.dataSaver,
+                  ),
                 ),
                 if (selected)
                   Container(

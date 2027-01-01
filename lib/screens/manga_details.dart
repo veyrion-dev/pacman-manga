@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/app_scope.dart';
 import '../core/icons.dart';
 import '../core/models.dart';
+import '../core/motion.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../services/cover_palette.dart';
@@ -239,7 +240,13 @@ class _MangaDetailsScreenState extends State<MangaDetailsScreen> {
                                       title: manga.title,
                                       coverUrl: manga.coverUrl,
                                     ),
-                                    child: CoverImage(manga: manga, radius: 22),
+                                    child: HeroCover(
+                                      tag: manga.id,
+                                      child: CoverImage(
+                                        manga: manga,
+                                        radius: 22,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),

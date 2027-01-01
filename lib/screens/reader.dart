@@ -357,14 +357,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
       _scrollController?.animateTo(
         target * height * 0.9,
         duration: _animDuration,
-        curve: Curves.easeOut,
+        curve: const Cubic(0.22, 1.0, 0.36, 1),
       );
       _onPageChanged(target);
     } else {
       _pageController?.animateToPage(
         target,
         duration: _animDuration,
-        curve: Curves.easeOut,
+        curve: const Cubic(0.22, 1.0, 0.36, 1),
       );
     }
   }
@@ -378,11 +378,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
       return;
     }
     if (delta > 0) {
-      _pageController?.nextPage(duration: _animDuration, curve: Curves.easeOut);
+      _pageController?.nextPage(
+        duration: _animDuration,
+        curve: const Cubic(0.22, 1.0, 0.36, 1),
+      );
     } else {
       _pageController?.previousPage(
         duration: _animDuration,
-        curve: Curves.easeOut,
+        curve: const Cubic(0.22, 1.0, 0.36, 1),
       );
     }
   }
@@ -554,6 +557,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
   Widget _pagerView(ReaderMode mode) {
     final settings = _settings;
     return PageView.builder(
+      physics: const PageScrollPhysics(parent: BouncingScrollPhysics()),
       controller: _pageController,
       reverse: mode == ReaderMode.pagerRtl,
       scrollDirection: mode == ReaderMode.vertical

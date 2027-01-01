@@ -15,6 +15,7 @@ import 'core/source.dart';
 import 'core/source_filter.dart';
 import 'core/store.dart';
 import 'core/strings.dart';
+import 'core/motion.dart';
 import 'core/theme.dart';
 import 'screens/audiobooks.dart';
 import 'screens/browse.dart';
@@ -208,7 +209,7 @@ class PacManMangaApp extends StatelessWidget {
               amoled: settings.amoledBlack,
               reduceMotion: settings.reduceMotion,
               haptics: settings.haptics,
-            ),
+            ).copyWith(pageTransitionsTheme: springPageTransitions),
             darkTheme: buildTheme(
               dark: true,
               themeId: settings.themeId,
@@ -218,7 +219,7 @@ class PacManMangaApp extends StatelessWidget {
               amoled: settings.amoledBlack,
               reduceMotion: settings.reduceMotion,
               haptics: settings.haptics,
-            ),
+            ).copyWith(pageTransitionsTheme: springPageTransitions),
             builder: (context, child) => AppScope(
               controller: controller,
               downloads: downloads,

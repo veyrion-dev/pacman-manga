@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_scope.dart';
 import '../core/icons.dart';
+import '../core/motion.dart';
 import '../core/theme.dart';
 
 /// Content types partition Browse and Library (Ahmed, v1.6.0):
@@ -53,9 +54,11 @@ class ContentTypeTabs extends StatelessWidget {
                     onTap: () => onChanged(type),
                     child: AnimatedContainer(
                       duration: Duration(
-                        milliseconds: t.reduceMotion ? 0 : 240,
+                        milliseconds: t.reduceMotion
+                            ? 0
+                            : Motion.tab.inMilliseconds,
                       ),
-                      curve: const Cubic(0.34, 1.4, 0.64, 1),
+                      curve: Motion.spring,
                       constraints: const BoxConstraints(minHeight: 48),
                       alignment: Alignment.center,
                       padding: const EdgeInsets.symmetric(vertical: 14),
@@ -69,13 +72,18 @@ class ContentTypeTabs extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            PacIcon(
-                              icon,
-                              size: 19,
-                              color: selected == type
-                                  ? t.onAccent
-                                  : t.textSecondary,
-                              filled: selected == type,
+                            AnimatedScale(
+                              scale: selected == type ? 1.12 : 1,
+                              duration: Motion.dur(context, Motion.tab),
+                              curve: Motion.spring,
+                              child: PacIcon(
+                                icon,
+                                size: 19,
+                                color: selected == type
+                                    ? t.onAccent
+                                    : t.textSecondary,
+                                filled: selected == type,
+                              ),
                             ),
                             const SizedBox(width: 6),
                             Text(
