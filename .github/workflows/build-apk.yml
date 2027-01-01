@@ -35,6 +35,7 @@ on:
       - "pubspec.lock"
       - ".github/workflows/build-apk.yml"
       - "tools/**"
+      - "rust/**"
       - "update.json"
 
 permissions:
@@ -95,6 +96,21 @@ jobs:
           cp third_party/ApkDiffPatch/builds/android_ndk_jni_mk/java/com/github/sisong/ApkPatch.java \
              android/app/src/main/java/com/github/sisong/
           ls -lh android/app/src/main/jniLibs/*/libapkpatch.so
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Test and build Rust core
+        run: |
+          set -euo pipefail
+          cargo test --release --manifest-path rust/pacman_core/Cargo.toml
+          cargo install cargo-ndk --locked
+          export ANDROID_NDK_HOME="$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)"
+          (cd rust/pacman_core && cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 \
+            -o ../../android/app/src/main/jniLibs build --release)
+          ls -lh android/app/src/main/jniLibs/*/libpacman_core.so
 
       - name: Fetch bundled extensions (hash-verified)
         run: python3 tools/fetch_bundled_extensions.py
@@ -168,6 +184,8 @@ jobs:
             fi
             unzip -l "$apk" | grep -q "lib/$abi/libapkpatch.so" || {
               echo "libapkpatch.so missing in $apk" >&2; exit 1; }
+            unzip -l "$apk" | grep -q "lib/$abi/libpacman_core.so" || {
+              echo "libpacman_core.so (Rust core) missing in $apk" >&2; exit 1; }
             # Extension host classes must keep exact FQCNs (R8 renaming
             # broke every install in v1.0.0); minify is off, prove it.
             unzip -p "$apk" classes.dex | strings | grep -q "eu/kanade/tachiyomi/source/online/HttpSource" || {
