@@ -132,23 +132,4 @@ class S {
   String get hide => t('إخفاء', 'Hide');
   String get restore => t('استرجاع', 'Restore');
   String get restoreAll => t('استرجاع الكل', 'Restore all');
-  String get audiobooks => t('الكتب الصوتية', 'Audiobooks');
-  String get audiobooksSubtitle => t(
-    'استمع لكتب عربية وإنجليزية وبودكاست وملفاتك',
-    'Arabic & English books, podcasts and your files',
-  );
-  String get continueListening => t('أكمل الاستماع', 'Continue listening');
-  String get arabicPicks => t('اختيارات عربية', 'Arabic picks');
-  String get englishPicks => t('اختيارات إنجليزية', 'English picks');
-  String get podcasts => t('البودكاست', 'Podcasts');
-  String get localAudio => t('ملفاتي الصوتية', 'My audio files');
-  String get accountSources => t('مصادر بحساب', 'Account sources');
-  String get savedAudio => t('المحفوظة', 'Saved');
-  String get play => t('تشغيل', 'Play');
-  String get pause => t('إيقاف مؤقت', 'Pause');
-  String get speed => t('السرعة', 'Speed');
-  String get sleepTimer => t('مؤقت النوم', 'Sleep timer');
-  String get addPodcast =>
-      t('أضف بودكاست برابط RSS', 'Add podcast by RSS link');
-  String get addLocalAudio => t('أضف ملفات صوتية', 'Add audio files');
 }

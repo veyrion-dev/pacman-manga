@@ -6,7 +6,6 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
     hide GlobalCupertinoLocalizations, GlobalMaterialLocalizations;
-import 'package:audio_service/audio_service.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -17,13 +16,11 @@ import 'core/store.dart';
 import 'core/strings.dart';
 import 'core/motion.dart';
 import 'core/theme.dart';
-import 'screens/audiobooks.dart';
 import 'screens/browse.dart';
 import 'screens/library.dart';
 import 'screens/more_settings.dart';
 import 'screens/updates_history.dart';
 import 'services/app_update.dart';
-import 'services/audio_player.dart';
 import 'services/bundled_extensions.dart';
 import 'services/downloads.dart';
 import 'services/extension_bridge.dart';
@@ -116,55 +113,26 @@ Future<void> main() async {
     }
   });
   final downloads = DownloadManager(controller: controller, root: docs);
-  // Background audio (v1.6.0): audio_service owns the foreground
-  // service + media notification. Failure (unsupported platform)
-  // falls back to a direct handler: playback still works in-app.
-  NounAudioHandler? audioHandler;
-  try {
-    audioHandler = await AudioService.init(
-      builder: () => NounAudioHandler(),
-      config: const AudioServiceConfig(
-        androidNotificationChannelId: 'dev.ahmed.pacmanmanga.audio',
-        androidNotificationChannelName: 'Audiobooks',
-        androidNotificationOngoing: true,
-        androidStopForegroundOnPause: true,
-      ),
-    );
-  } catch (_) {
-    audioHandler = null;
-  }
-  final audio = AudioPlayerController(handler: audioHandler);
-  audio.onProgress = (bookId, chapterIndex, positionSeconds, finished) {
-    controller.saveAudioProgress(
-      bookId,
-      chapterIndex: chapterIndex,
-      positionSeconds: positionSeconds,
-      finished: finished,
-    );
-  };
   runApp(
     PacManMangaApp(
       controller: controller,
       downloads: downloads,
       bridge: bridge,
-      audio: audio,
     ),
   );
 }
 
 class PacManMangaApp extends StatelessWidget {
-  PacManMangaApp({
+  const PacManMangaApp({
     super.key,
     required this.controller,
     required this.downloads,
     required this.bridge,
-    AudioPlayerController? audio,
-  }) : audio = audio ?? AudioPlayerController();
+  });
 
   final AppController controller;
   final DownloadManager downloads;
   final ExtensionBridge bridge;
-  final AudioPlayerController audio;
 
   @override
   Widget build(BuildContext context) {
@@ -224,7 +192,6 @@ class PacManMangaApp extends StatelessWidget {
               controller: controller,
               downloads: downloads,
               bridge: bridge,
-              audio: audio,
               child: child ?? const SizedBox.shrink(),
             ),
             home: controller.loadError != null
@@ -309,13 +276,6 @@ class _HomeShellState extends State<HomeShell> {
       body: Stack(
         children: [
           IndexedStack(index: _index, children: pages),
-          // Mini-player above the bottom glass bar (structure unchanged).
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 92 + MediaQuery.viewPaddingOf(context).bottom,
-            child: const AudioMiniPlayer(),
-          ),
           if (scope.controller.settings.incognito)
             Positioned(
               top: MediaQuery.of(context).padding.top + 8,

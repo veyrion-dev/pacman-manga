@@ -42,21 +42,12 @@ enum NounIconName {
   shield,
   zap,
   maximize,
-  volume,
   sun,
   sparkles,
   compass,
-  headphones,
-  pause,
-  skipBack,
-  skipForward,
   moon,
-  rss,
-  key,
   external,
   folder,
-  tv,
-  film,
 }
 
 class NounIcon extends StatelessWidget {
@@ -385,32 +376,6 @@ class _NounIconPainter extends CustomPainter {
         path(poly([(15, 4.5), (19.5, 4.5), (19.5, 9)]));
         path(poly([(19.5, 15), (19.5, 19.5), (15, 19.5)]));
         path(poly([(9, 19.5), (4.5, 19.5), (4.5, 15)]));
-      case NounIconName.volume:
-        path(
-          poly([
-            (4.5, 9.5),
-            (8.5, 9.5),
-            (14, 5),
-            (14, 19),
-            (8.5, 14.5),
-            (4.5, 14.5),
-          ], close: true),
-          fillable: true,
-        );
-        canvas.drawArc(
-          Rect.fromCircle(center: const Offset(15.5, 12), radius: 4),
-          -math.pi / 3,
-          math.pi * 2 / 3,
-          false,
-          stroke,
-        );
-        canvas.drawArc(
-          Rect.fromCircle(center: const Offset(15.5, 12), radius: 7),
-          -math.pi / 3,
-          math.pi * 2 / 3,
-          false,
-          stroke,
-        );
       case NounIconName.sparkles:
         path(
           poly([
@@ -438,44 +403,6 @@ class _NounIconPainter extends CustomPainter {
           ], close: true),
           fillable: true,
         );
-      case NounIconName.headphones:
-        path(
-          Path()
-            ..moveTo(5, 16)
-            ..lineTo(5, 12)
-            ..arcToPoint(const Offset(19, 12), radius: const Radius.circular(7))
-            ..lineTo(19, 16),
-        );
-        for (final x in [3.5, 16.5]) {
-          final rrect = RRect.fromRectAndRadius(
-            Rect.fromLTWH(x, 13.5, 4, 7),
-            const Radius.circular(2),
-          );
-          if (filled) canvas.drawRRect(rrect, fill);
-          canvas.drawRRect(rrect, stroke);
-        }
-        path(poly([(19, 20.5), (19, 21.5), (15, 21.5)]));
-      case NounIconName.pause:
-        for (final x in [6.5, 14.0]) {
-          final rrect = RRect.fromRectAndRadius(
-            Rect.fromLTWH(x, 5, 3.5, 14),
-            const Radius.circular(1.6),
-          );
-          if (filled) canvas.drawRRect(rrect, fill);
-          canvas.drawRRect(rrect, stroke);
-        }
-      case NounIconName.skipBack:
-        path(
-          poly([(19, 5.5), (9, 12), (19, 18.5)], close: true),
-          fillable: true,
-        );
-        line(5.5, 5.5, 5.5, 18.5);
-      case NounIconName.skipForward:
-        path(
-          poly([(5, 5.5), (15, 12), (5, 18.5)], close: true),
-          fillable: true,
-        );
-        line(18.5, 5.5, 18.5, 18.5);
       case NounIconName.moon:
         final p = Path()
           ..moveTo(19.5, 15.5)
@@ -491,45 +418,11 @@ class _NounIconPainter extends CustomPainter {
           )
           ..close();
         path(p, fillable: true);
-      case NounIconName.rss:
-        dot(6, 18, 1.8);
-        for (final r in [6.0, 10.5]) {
-          canvas.drawArc(
-            Rect.fromCircle(center: const Offset(5, 19), radius: r),
-            -math.pi / 2,
-            math.pi / 2,
-            false,
-            stroke,
-          );
-        }
-      case NounIconName.key:
-        circle(8, 15, 4.5, fillable: true);
-        line(11.2, 11.8, 19.5, 3.5);
-        line(15.5, 7.5, 18.5, 10.5);
-        line(18, 5, 20.5, 7.5);
       case NounIconName.external:
         path(poly([(10, 5), (5, 5), (5, 19), (19, 19), (19, 14)]));
         line(13.5, 4.5, 19.5, 4.5);
         line(19.5, 4.5, 19.5, 10.5);
         line(19.5, 4.5, 11, 13);
-      case NounIconName.tv:
-        path(
-          poly([(4, 7), (20, 7), (20, 18), (4, 18)], close: true),
-          fillable: true,
-        );
-        line(9, 21, 15, 21);
-        line(12, 18, 12, 21);
-      case NounIconName.film:
-        path(
-          poly([(4, 4), (20, 4), (20, 20), (4, 20)], close: true),
-          fillable: true,
-        );
-        line(8, 4, 8, 20);
-        line(16, 4, 16, 20);
-        line(4, 9, 8, 9);
-        line(4, 15, 8, 15);
-        line(16, 9, 20, 9);
-        line(16, 15, 20, 15);
       case NounIconName.folder:
         final p = Path()
           ..moveTo(3.5, 7)

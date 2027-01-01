@@ -7,7 +7,6 @@ import 'package:path_provider/path_provider.dart';
 
 import '../core/app_scope.dart';
 import '../core/icons.dart';
-import '../core/audio_models.dart';
 import '../core/models.dart';
 import '../core/source.dart';
 import '../core/source_filter.dart';
@@ -17,12 +16,9 @@ import '../services/bundled_extensions.dart';
 import '../services/extension_bridge.dart';
 import '../services/local_source.dart';
 import '../services/repo_index.dart';
-import 'audiobooks.dart';
 import 'common.dart';
 import 'content_type_tabs.dart';
 import 'novels.dart';
-import '../core/video_models.dart';
-import 'video.dart';
 
 // ---- shared Yomu-inspired chrome (original, local to Browse) ----
 
@@ -144,15 +140,7 @@ InputDecoration _capsuleSearch(BuildContext context, String hint) {
 /// sources), extension repositories with install/uninstall, hidden items
 /// with restore, global search, and local import.
 class BrowseScreen extends StatefulWidget {
-  const BrowseScreen({
-    super.key,
-    this.previewArabicAudio,
-    this.previewEnglishAudio,
-  });
-
-  /// Injected audio catalogue rows (tests/screenshots).
-  final List<AudioBook>? previewArabicAudio;
-  final List<AudioBook>? previewEnglishAudio;
+  const BrowseScreen({super.key});
 
   @override
   State<BrowseScreen> createState() => _BrowseScreenState();
@@ -198,15 +186,7 @@ class _BrowseScreenState extends State<BrowseScreen>
                       ),
                     ),
                   ),
-                  _glassBtn(
-                    context,
-                    PacIconName.headphones,
-                    tooltip: s.audiobooks,
-                    filled: _contentType == ContentType.audiobooks,
-                    onTap: () =>
-                        setState(() => _contentType = ContentType.audiobooks),
-                  ),
-                  const SizedBox(width: 10),
+
                   _glassBtn(
                     context,
                     PacIconName.search,
@@ -224,20 +204,8 @@ class _BrowseScreenState extends State<BrowseScreen>
               selected: _contentType,
               onChanged: (type) => setState(() => _contentType = type),
             ),
-            if (_contentType == ContentType.audiobooks)
-              Expanded(
-                child: AudiobooksScreen(
-                  embedded: true,
-                  previewArabic: widget.previewArabicAudio,
-                  previewEnglish: widget.previewEnglishAudio,
-                ),
-              )
-            else if (_contentType == ContentType.novels)
+            if (_contentType == ContentType.novels)
               const Expanded(child: NovelsScreen(embedded: true))
-            else if (_contentType == ContentType.anime)
-              const Expanded(child: VideoSectionScreen(kind: VideoKind.anime))
-            else if (_contentType == ContentType.cartoon)
-              const Expanded(child: VideoSectionScreen(kind: VideoKind.cartoon))
             else ...[
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 2),

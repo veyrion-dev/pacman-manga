@@ -1,5 +1,5 @@
 /// Cover fullscreen zoom + save (v1.8.0, Ahmed): tap a cover in
-/// manga/audio/novel details to pinch-zoom it and save the image
+/// manga/novel details to pinch-zoom it and save the image
 /// to the device Downloads folder (share fallback).
 library;
 

@@ -1,7 +1,7 @@
 name: pacman_manga
-description: "noun Manga | ناون مانجا — قارئ مانجا بفلاتر: مكتبة وقارئ ومصادر عربية وإنجليزية وتنزيلات ونسخ احتياطي."
+description: "noun Manga | ناون مانجا — قارئ مانجا وروايات بفلاتر: مكتبة وقارئ ومصادر عربية وإنجليزية وتنزيلات ونسخ احتياطي."
 publish_to: 'none'
-version: 1.11.1+17
+version: 2.0.0+18
 
 environment:
   sdk: ^3.14.4
@@ -23,11 +23,7 @@ dependencies:
   crypto: ^3.0.7
   ffi: ^2.2.0
   liquid_glass_widgets: 1.35.0
-  just_audio: ^0.10.6
-  audio_service: ^0.18.19
-  flutter_secure_storage: ^11.2.0
   flutter_js: ^0.8.7
-  video_player: ^2.14.1
 
 # flutter_js 0.8.7 upstream Android build targets AGP 7 and fails on
 # AGP 9 (CI run37/38); vendored copy has a modernized build file only.

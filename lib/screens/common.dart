@@ -36,7 +36,7 @@ String sourceErrorDetail(Object error) {
 }
 
 /// Friendly error + expandable technical detail + retry, shared by
-/// audiobook sections/details/player (same pattern as LNReader).
+/// novel sections/details (same pattern as LNReader).
 class SourceErrorBox extends StatelessWidget {
   const SourceErrorBox({
     super.key,
@@ -407,7 +407,7 @@ void showMessage(BuildContext context, String message) {
 
 /// Direction of a paragraph from its first strong character:
 /// Arabic block -> RTL, Latin -> LTR (mixed ar/en descriptions
-/// garbled when forced into one direction, Ahmed v1.6.0 video).
+/// garbled when forced into one direction, Ahmed v1.6.0 device proof).
 TextDirection paragraphDirection(String text) {
   for (final rune in text.runes) {
     if (rune >= 0x0600 && rune <= 0x06FF) return TextDirection.rtl;

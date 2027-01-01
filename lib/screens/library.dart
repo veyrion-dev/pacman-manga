@@ -7,14 +7,10 @@ import '../core/strings.dart';
 import '../core/theme.dart';
 import '../services/cover_palette.dart';
 import '../services/rust_core.dart';
-import '../core/audio_models.dart';
-import 'audiobooks.dart';
 import 'common.dart';
 import 'content_type_tabs.dart';
 import 'novels.dart';
 import 'reader.dart';
-import '../core/video_models.dart';
-import 'video.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
@@ -24,8 +20,7 @@ class LibraryScreen extends StatefulWidget {
 }
 
 class _LibraryScreenState extends State<LibraryScreen> {
-  /// Library partitioned by content type: saved manga, saved
-  /// audiobooks and novels never mix.
+  /// Library partitioned by content type: saved manga and novels never mix.
   ContentType _type = ContentType.manga;
   String _query = '';
   String? _categoryId; // null = all, '' = default/uncategorized
@@ -507,28 +502,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   onChanged: (type) => setState(() => _type = type),
                   counts: {
                     ContentType.manga: controller.libraryManga.length,
-                    ContentType.audiobooks: controller.savedAudioBooks.length,
                     ContentType.novels: controller.savedNovels.length,
-                    ContentType.anime: controller
-                        .savedVideos(VideoKind.anime)
-                        .length,
-                    ContentType.cartoon: controller
-                        .savedVideos(VideoKind.cartoon)
-                        .length,
                   },
                 ),
-                if (_type == ContentType.audiobooks)
-                  Expanded(child: _audioLibrary(scope, s))
-                else if (_type == ContentType.novels)
+                if (_type == ContentType.novels)
                   Expanded(child: _novelLibrary(scope, s))
-                else if (_type == ContentType.anime)
-                  const Expanded(
-                    child: VideoLibrarySection(kind: VideoKind.anime),
-                  )
-                else if (_type == ContentType.cartoon)
-                  const Expanded(
-                    child: VideoLibrarySection(kind: VideoKind.cartoon),
-                  )
                 else ...[
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
@@ -674,9 +652,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
     );
   }
 
-  /// Audiobooks section of the library: continue listening first,
-  /// then every saved audiobook with cover, progress and a direct
-  /// play button. Tap opens details; bookmark removes from library.
+  /// Novels section of the library: continue reading first,
+  /// then every saved novel.
   Widget _novelLibrary(AppScope scope, S s) {
     final controller = scope.controller;
     final saved = controller.savedNovels;
@@ -726,168 +703,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
         ),
         for (final book in saved) NovelBookTile(book: book),
       ],
-    );
-  }
-
-  Widget _audioLibrary(AppScope scope, S s) {
-    final controller = scope.controller;
-    final saved = controller.savedAudioBooks;
-    final continueBooks = controller.continueListening;
-    if (saved.isEmpty && continueBooks.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(32, 24, 32, 120),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const PacIcon(PacIconName.headphones, size: 52),
-              const SizedBox(height: 16),
-              Text(
-                s.t(
-                  'لا كتب صوتية محفوظة بعد. احفظ كتابًا من قسم الكتب الصوتية وسيظهر هنا.',
-                  'No saved audiobooks yet. Save one from the Audiobooks section and it will appear here.',
-                ),
-                textAlign: TextAlign.center,
-                style: const TextStyle(height: 1.7),
-              ),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const AudiobooksScreen(),
-                  ),
-                ),
-                icon: const PacIcon(PacIconName.headphones, size: 19),
-                label: Text(s.audiobooks),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-    return ListView(
-      padding: EdgeInsets.only(bottom: bottomBarClearance(context)),
-      children: [
-        if (continueBooks.isNotEmpty) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-            child: Text(
-              s.continueListening,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
-            ),
-          ),
-          for (final book in continueBooks) _audioEntry(scope, s, book),
-        ],
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-          child: Text(
-            s.t('الكتب الصوتية المحفوظة', 'Saved audiobooks'),
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
-          ),
-        ),
-        for (final book in saved) _audioEntry(scope, s, book),
-      ],
-    );
-  }
-
-  Widget _audioEntry(AppScope scope, S s, AudioBook book) {
-    final controller = scope.controller;
-    final fraction = controller.audioBookProgressFraction(book);
-    final isCurrent = scope.audio.book?.id == book.id;
-    return PressScale(
-      onTap: () => openAudioBook(context, book),
-      child: Container(
-        margin: const EdgeInsets.fromLTRB(16, 5, 16, 5),
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: cardColor(context),
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: softShadow(context, 4),
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 60,
-              height: 60,
-              child: AudioCover(book: book, radius: 17),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    book.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      height: 1.3,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    [
-                      if (book.author.isNotEmpty) book.author,
-                      book.sourceLabel,
-                      if (fraction > 0)
-                        s.t(
-                          '${(fraction * 100).round()}٪ مستمَع',
-                          '${(fraction * 100).round()}% listened',
-                        ),
-                    ].join(' • '),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  if (fraction > 0)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: LinearProgressIndicator(
-                        value: fraction,
-                        minHeight: 5,
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 6),
-            // Direct play from the library (resumes saved position).
-            PressScale(
-              onTap: () => playAudioBookDirect(context, book),
-              child: Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: context.soft.accent,
-                  boxShadow: context.soft.raised(3),
-                ),
-                child: Center(
-                  child: PacIcon(
-                    isCurrent && scope.audio.playing
-                        ? PacIconName.volume
-                        : PacIconName.play,
-                    size: 23,
-                    color: context.soft.onAccent,
-                    filled: true,
-                  ),
-                ),
-              ),
-            ),
-            IconButton(
-              tooltip: s.removeFromLibrary,
-              icon: const PacIcon(PacIconName.bookmark, size: 21, filled: true),
-              onPressed: () => controller.setAudioBookSaved(book, false),
-            ),
-          ],
-        ),
-      ),
     );
   }
 

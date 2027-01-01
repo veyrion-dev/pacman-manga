@@ -12,10 +12,7 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pacman_manga/core/app_scope.dart';
-import 'package:pacman_manga/core/audio_models.dart';
 import 'package:pacman_manga/screens/common.dart';
-import 'package:pacman_manga/services/audio_metadata.dart';
-import 'package:pacman_manga/services/audio_player.dart';
 import 'package:pacman_manga/core/novel_models.dart';
 import 'package:pacman_manga/core/store.dart';
 import 'package:pacman_manga/core/theme.dart';
@@ -342,116 +339,9 @@ Footer junk''');
     await capture('noun-novels-reader-dark-ar');
   });
 
-  group('v1.6.0 device-video bug fixes', () {
-    test('local aggregate excluded from saved/continue', () async {
-      final dir = await Directory.systemTemp.createTemp('noun-v17-bugs');
-      addTearDown(() async {
-        try {
-          await dir.delete(recursive: true);
-        } catch (_) {}
-      });
-      final controller = AppController(
-        store: LocalStore(File('${dir.path}/store.json')),
-        sources: const {},
-      );
-      final aggregate = AudioBook(
-        id: 'local:1',
-        title: 'ملفات محلية (39)',
-        kind: AudioSourceKind.local,
-        chapters: [
-          AudioChapter(id: 'a', title: 'a', url: '/a.mp3'),
-          AudioChapter(id: 'b', title: 'b', url: '/b.mp3'),
-        ],
-        saved: true,
-      );
-      final realLocal = AudioBook(
-        id: 'local:2',
-        title: 'كتابي المحلي',
-        kind: AudioSourceKind.local,
-        chapters: [AudioChapter(id: 'c', title: 'c', url: '/c.mp3')],
-        saved: true,
-      );
-      controller.upsertAudioBook(aggregate, notify: false);
-      controller.upsertAudioBook(realLocal, notify: false);
-      controller.saveAudioProgress(
-        aggregate.id,
-        chapterIndex: 0,
-        positionSeconds: 10,
-      );
-      controller.saveAudioProgress(
-        realLocal.id,
-        chapterIndex: 0,
-        positionSeconds: 10,
-      );
-      expect(aggregate.isLocalAggregate, isTrue);
-      expect(controller.savedAudioBooks.map((b) => b.id), ['local:2']);
-      expect(controller.continueListening.map((b) => b.id), ['local:2']);
-    });
-
-    test('stale player error clears when playing', () {
-      final player = AudioPlayerController();
-      player.error = 'تعذر الاتصال';
-      player.notePlaying();
-      expect(player.error, isNull);
-    });
-
-    test('paragraph direction by first strong character', () {
-      expect(paragraphDirection('وصف عربي English'), TextDirection.rtl);
-      expect(paragraphDirection('English description عربي'), TextDirection.ltr);
-      expect(paragraphDirection('123 وصف'), TextDirection.rtl);
-    });
-  });
-
-  test('embedded ID3 artwork/title/artist/duration extracted', () {
-    List<int> frame(String id, List<int> body) => [
-      ...id.codeUnits,
-      (body.length >> 24) & 0xFF,
-      (body.length >> 16) & 0xFF,
-      (body.length >> 8) & 0xFF,
-      body.length & 0xFF,
-      0,
-      0,
-      ...body,
-    ];
-    List<int> textFrame(String id, String value) =>
-        frame(id, [3, ...utf8.encode(value)]);
-    final jpeg = [0xFF, 0xD8, 0xFF, 0xE0, 1, 2, 3, 4, 0xFF, 0xD9];
-    final apic = frame('APIC', [
-      3,
-      ...'image/jpeg'.codeUnits,
-      0,
-      3,
-      0,
-      ...jpeg,
-    ]);
-    final frames = [
-      ...textFrame('TIT2', 'حلقة البودكاست'),
-      ...textFrame('TPE1', 'المذيع'),
-      ...textFrame('TALB', 'بودكاستي'),
-      ...textFrame('TLEN', '754000'),
-      ...apic,
-    ];
-    final size = frames.length;
-    final mp3 = Uint8List.fromList([
-      ...'ID3'.codeUnits,
-      3,
-      0,
-      0,
-      (size >> 21) & 0x7F,
-      (size >> 14) & 0x7F,
-      (size >> 7) & 0x7F,
-      size & 0x7F,
-      ...frames,
-      0xFF,
-      0xFB,
-    ]);
-    final meta = parseAudioMetadata(mp3);
-    expect(meta.title, 'حلقة البودكاست');
-    expect(meta.artist, 'المذيع');
-    expect(meta.album, 'بودكاستي');
-    expect(meta.durationSeconds, 754);
-    expect(meta.hasArtwork, isTrue);
-    expect(meta.artwork, jpeg);
-    expect(meta.artworkMime, 'image/jpeg');
+  test('paragraph direction by first strong character', () {
+    expect(paragraphDirection('وصف عربي English'), TextDirection.rtl);
+    expect(paragraphDirection('English description عربي'), TextDirection.ltr);
+    expect(paragraphDirection('123 وصف'), TextDirection.rtl);
   });
 }

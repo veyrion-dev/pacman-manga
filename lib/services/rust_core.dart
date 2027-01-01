@@ -183,7 +183,7 @@ Future<String> sha256FileFast(File file) async {
   return (await crypto.sha256.bind(file.openRead()).first).toString();
 }
 
-// ---------- v1.10.0 acceleration (cover/epub/search/audio/subtitle) ----------
+// ---------- v1.10.0 acceleration (cover/epub/search) ----------
 
 typedef _AccelC = Int32 Function(
   Pointer<Uint8>,

@@ -1,6 +1,6 @@
 # noun Manga | ناون مانجا
 
-قارئ مانجا للأندرويد بالعربي والإنجليزي، بهوية أبيض وأسود وشعار صورة
+قارئ مانجا وروايات للأندرويد بالعربي والإنجليزي، بهوية أبيض وأسود وشعار صورة
 ظلية بيضاء على أسود. التطبيق لا يستضيف أي محتوى؛ المصادر تأتي من إضافات خارجية،
 والمكتبة والتقدم والتنزيلات محفوظة على جهازك.
 
@@ -49,27 +49,12 @@
   فقط، التثبيت يدوي دائمًا)، و**ألوان غلاف ديناميكية** تلوّن شاشة
   التفاصيل وزر القراءة وبطاقة أكمل القراءة من ألوان غلاف العمل
   نفسه مع حماية تباين النص (قابلة للإيقاف). شاشة التفاصيل بتبويبي
-  **الفصول** و**الوصف**، وتحت الوصف **توصيات** من نفس المصدر مرتبة
+  **الوصف** ثم **الفصول**، وتحت الوصف **توصيات** من نفس المصدر مرتبة
   بخوارزمية ذوق محلية تتعلم من مكتبتك وقراءتك على جهازك فقط.
 - **تحديثات داخل التطبيق**: فحص تلقائي لإصدارات جديدة، وتنزيل باتش
   صغير لكل معمارية (bsdiff) مع تحقق SHA-256 والتوقيع قبل
   التثبيت، ورجوع تلقائي للملف الكامل عند أي فشل. لا يُثبَّت أي تحديث
   دون تأكيدك في مثبّت النظام.
-- **كتب صوتية** (قسم مستقل في «تصفح» و«المكتبة»: مانجا | كتب صوتية | روايات، دون خلط بين الأنواع؛ وأيضًا من «المزيد»): كتالوج
-  Archive.org بفلتر لغة حقيقي (عربي/إنجليزي/الكل) وبحث بالعنوان، وبحث
-  LibriVox كمصدر ثانٍ موسوم، وبودكاست برابط RSS تضيفه بنفسك، وملفات
-  صوتية من جهازك. مشغّل كامل: تشغيل في الخلفية مع إشعار وسائط، شريط
-  تقدّم، ‎-15/+30 ثانية، سرعة 0.5–2×، مؤقت نوم، قائمة فصول، تنزيل
-  الفصول للاستماع دون اتصال (يفضّل نسخة 64kb الصغيرة)، حفظ موضع
-  الاستماع لكل كتاب وقسم «أكمل الاستماع» بنسبة تقدّم، وحفظ الكتاب في مكتبة الكتب الصوتية وتشغيله منها مباشرة، ومشغّل مصغّر فوق
-  الشريط السفلي، ولون مميز من غلاف الكتاب. **مصادر بحساب**: عرب كاست
-  من موقعه الرسمي داخل التطبيق مع نافذة حفظ بيانات دخول مشفّرة على
-  جهازك فقط، وStorytel وAudible واقرأ لي روابط لمشغّلاتها الرسمية
-  فقط — منصات محمية (DRM) لا ينزّل التطبيق منها شيئًا ولا يتجاوز
-  حمايتها. إثبات المصادر في `docs/audio-sources-proof.md`. تدقيق v1.9.2:
-  فصول Archive.org غير MP3، أغلفة OGG/Opus المدمجة، إعادة جلب حلقات
-  البودكاست المحفوظ، تنزيل ذرّي لا يترك ملفًا ناقصًا، وتفاصيل خطأ
-  قابلة للفتح مع إعادة المحاولة.
 - **روايات** (قسمها المستقل في «تصفح» و«المكتبة»): Project Gutenberg
   بالإنجليزية، و«صفحات» هنداوي بالعربية (كتب EPUB مجانية)، وArchive.org
   بالعربي والإنجليزي، بفلتر لغة وبحث، واستيراد ملفات EPUB/TXT من جهازك.
@@ -84,19 +69,8 @@
   بتبويب **الوصف** ثم الفصول، والضغط على الغلاف يكبّره بملء
   الشاشة مع حفظ الصورة في التنزيلات. الزجاج السائل على الشريط
   العلوي (تبويبات الأقسام وكبسولات البحث) كما في الشريط السفلي.
-- **أنمي وكرتون** (قسمان منفصلان في «تصفح» و«المكتبة»، فالأقسام
-  خمسة: مانجا | صوتيات | روايات | أنمي | كرتون): مصادر جاهزة مدمجة
-  بفلاتر مدبلج عربي وحده / مترجم / الأصلي وعربي/إنجليزي، ومصادر
-  Archive.org وملفات محلية وقنوات YouTube الرسمية المدبلجة، والمصادر
-  غير المثبتة مخفية قابلة للاسترجاع. مشغل فيديو: بث HLS متكيف
-  بجودة تلقائية ويدوية، ملء شاشة، سرعة، إيماءات تقديم، تخطي
-  مقدمة، حلقة تالية تلقائيًا، ترجمة مدمجة وخارجية بحجم وتوقيت
-  قابلين للتعديل، حفظ موضع وتتبع حلقات مشاهدة، وتنزيل حلقات
-  للمشاهدة دون اتصال. مكتبة بسيطة افتراضيًا (أكمل المشاهدة +
-  المحفوظ) قابلة للتخصيص (فرز/شبكة-قائمة/إخفاء المنتهي). إثبات
-  المصادر في `docs/anime-cartoon-proof.md`.
 - **نواة راست 2.0**: باتشات التحديث وSHA-256 ومصغرات الأغلفة
-  الكبيرة وفك EPUB والبحث المحلي وبيانات الصوتيات والترجمة تعمل
+  الكبيرة وفك EPUB والبحث المحلي تعمل
   بنواة راست أصلية (`rust/pacman_core`) مع رجوع تلقائي لدارت عند
   غيابها. قياسات قبل/بعد في `docs/rust-accel-proof.md`.
 
@@ -116,7 +90,7 @@
 - لا حساب، لا إعلانات، لا تتبع.
 - المكتبة والتقدم والإعدادات والتنزيلات على جهازك فقط، ولا تغادره إلا
   إذا صدّرت نسخة احتياطية بنفسك.
-- الاتصالات الشبكية تكون مع مواقع المصادر التي تفتحها، وArchive.org وLibriVox وروابط البودكاست عند استخدام الكتب الصوتية، ومستودع
+- الاتصالات الشبكية تكون مع مواقع المصادر التي تفتحها، وArchive.org وGutenberg وهنداوي عند استخدام الروايات، ومستودع
   الإضافات عند تصفح الإضافات، وصفحة إصدارات هذا المستودع عند فحص
   التحديثات.
 
@@ -158,8 +132,8 @@ flutter build apk --release --split-per-abi
 
 # noun Manga (English)
 
-An Arabic/English manga reader for Android with a soft Soft UI design
-and a signature yellow accent. The app hosts no content; sources come
+An Arabic/English manga and novel reader for Android with a
+black-and-white identity. The app hosts no content; sources come
 from third-party extensions, and your library, progress, and downloads
 stay on your device.
 
@@ -217,23 +191,6 @@ stay on your device.
   signature verification before install, and automatic fallback to the
   full APK on any failure. Nothing installs without your confirmation
   in the system installer.
-- **Audiobooks** (its own section in Browse and Library: Manga | Audiobooks | Novels, types never mix; also from More):
-  an Archive.org catalogue with a real language filter
-  (Arabic/English/all) and title search, LibriVox title search as a
-  labelled secondary source, podcasts by RSS link you add, and audio
-  files from your device. Full player: background playback with a
-  media notification, seek bar, -15/+30s, 0.5-2x speed, sleep timer,
-  chapter list, chapter downloads for offline listening (preferring
-  the small 64kb file), saved position per book with a Continue
-  listening section and progress %, save-to-library with direct play from the audiobook library, a mini-player above the bottom
-  bar, and a cover-colour accent. **Account sources**: Arabcast via
-  its official site in-app with a credential window encrypted on your
-  device only; Storytel, Audible and Iqraaly are links to their
-  official players only - DRM platforms the app downloads nothing
-  from and does not bypass. Source proof: `docs/audio-sources-proof.md`.
-  v1.9.2 audit: non-MP3 Archive.org chapters, embedded OGG/Opus
-  artwork, saved-podcast episode refetch, atomic downloads that
-  never leave a partial file, and expandable error details with retry.
 - **Novels** (their own Browse/Library section): Project Gutenberg in
   English, Safahat/Hindawi free Arabic EPUBs, and Archive.org texts in
   Arabic/English, with a language filter and search, plus local
@@ -250,21 +207,8 @@ stay on your device.
   **Description** tab before Chapters, tapping a cover zooms it
   fullscreen with save-to-Downloads, and liquid glass covers the
   top bar (partition tabs and search capsules) like the bottom bar.
-- **Anime and Cartoon** (separate Browse/Library sections; five
-  partitions: Manga | Audiobooks | Novels | Anime | Cartoon):
-  bundled-ready sources with Arabic-dubbed / subtitled / original and
-  Arabic/English filters, Archive.org and local files and official
-  dubbed YouTube channels, unproven sources hidden and restorable.
-  Video player: adaptive HLS with auto/manual quality, fullscreen,
-  speed, seek gestures, skip intro, auto next episode,
-  embedded/external subtitles with size/timing controls, resume
-  position, watched tracking, and offline episode downloads.
-  Simple-by-default customizable library (continue watching + saved;
-  sort/grid-list/hide finished). Source proof:
-  `docs/anime-cartoon-proof.md`.
 - **Rust core 2.0**: update patches, SHA-256, large-cover
-  thumbnails, EPUB unpacking, local search, audio metadata and
-  subtitle parsing run in a native Rust core (`rust/pacman_core`)
+  thumbnails, EPUB unpacking, local search run in a native Rust core (`rust/pacman_core`)
   with automatic Dart fallback. Before/after measurements in
   `docs/rust-accel-proof.md`.
 
@@ -284,7 +228,7 @@ Later updates arrive inside the app. Requires Android 8.0 or newer.
 - No account, no ads, no tracking.
 - Library, progress, settings, and downloads live only on your device
   and leave it only if you export a backup yourself.
-- Network connections go to the source sites you open, Archive.org, LibriVox and your podcast feeds when you use audiobooks, the extension
+- Network connections go to the source sites you open, Archive.org, Gutenberg and Hindawi when you use novels, the extension
   repository when you browse extensions, and this repository's releases
   when checking for updates.
 

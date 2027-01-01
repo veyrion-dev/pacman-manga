@@ -252,10 +252,6 @@ macro_rules! accel_fn {
 
 accel_fn!(pm_cover_thumbnail, |b: &[u8], max_w: u32| accel::cover_thumbnail(b, max_w));
 accel_fn!(pm_epub_unpack, |b: &[u8], _arg: u32| accel::epub_unpack(b));
-accel_fn!(pm_audio_metadata, |b: &[u8], _arg: u32| Some(accel::audio_metadata(b)));
-accel_fn!(pm_subtitle_parse, |b: &[u8], _arg: u32| {
-    std::str::from_utf8(b).ok().map(accel::subtitle_parse)
-});
 
 /// Search needs two strings, so it gets its own signature.
 /// # Safety

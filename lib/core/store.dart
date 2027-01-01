@@ -5,13 +5,11 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
-import 'audio_models.dart';
 import 'novel_models.dart';
 import 'models.dart';
 import 'profile.dart';
 import 'source.dart';
 import 'source_filter.dart';
-import 'video_models.dart';
 
 class StoreCorruptException implements Exception {
   const StoreCorruptException(this.message);
@@ -89,15 +87,6 @@ class AppController extends ChangeNotifier {
   /// Persisted reading time per manga id, in seconds (reader sessions).
   final Map<String, int> readingSecondsByManga = {};
 
-  /// Audiobooks (v1.6.0): known/saved books, saved listening position
-  /// per book, user podcast feeds, downloaded chapter paths
-  /// (`<bookId>|<chapterId>` -> local file). Account credentials are
-  /// NEVER stored here; they live in flutter_secure_storage only.
-  final Map<String, AudioBook> audioBooks = {};
-  final Map<String, AudioProgress> audioProgress = {};
-  final List<PodcastFeed> podcastFeeds = [];
-  final Map<String, String> audioDownloads = {};
-
   /// Novels (v1.7.0): known/saved books, reading position+bookmarks,
   /// reader typography settings.
   final Map<String, NovelBook> novels = {};
@@ -108,13 +97,6 @@ class AppController extends ChangeNotifier {
   /// downloaded chapter text files keyed `<bookId>|<chapterPath>`.
   final Set<String> lnHiddenPlugins = {};
   final Map<String, String> lnChapterDownloads = {};
-
-  /// Anime + Cartoon (v1.9.0): titles/progress partitioned by kind,
-  /// hidden bundled sources (restorable), library customization.
-  final Map<String, VideoTitle> videoTitles = {};
-  final Map<String, VideoProgress> videoProgress = {};
-  final Set<String> videoHiddenSources = {};
-  VideoLibraryPrefs videoLibraryPrefs = VideoLibraryPrefs();
 
   /// Bundled dated source-health verdicts (broken / blocked-here).
   SourceHealth sourceHealth = SourceHealth.empty;
@@ -154,19 +136,11 @@ class AppController extends ChangeNotifier {
     extensionRepos.clear();
     installedExtensions.clear();
     readingSecondsByManga.clear();
-    audioBooks.clear();
-    audioProgress.clear();
-    podcastFeeds.clear();
-    audioDownloads.clear();
     novels.clear();
     novelProgress.clear();
     novelReaderSettings = NovelReaderSettings();
     lnHiddenPlugins.clear();
     lnChapterDownloads.clear();
-    videoTitles.clear();
-    videoProgress.clear();
-    videoHiddenSources.clear();
-    videoLibraryPrefs = VideoLibraryPrefs();
     profile = UserProfile(joinedAt: DateTime.now().millisecondsSinceEpoch);
     settings = AppSettings();
     loadError = null;
@@ -186,19 +160,11 @@ class AppController extends ChangeNotifier {
     'settings': settings.toJson(),
     'profile': profile.toJson(),
     'readingSecondsByManga': readingSecondsByManga,
-    'audioBooks': audioBooks.values.map((b) => b.toJson()).toList(),
-    'audioProgress': audioProgress.values.map((p) => p.toJson()).toList(),
-    'podcastFeeds': podcastFeeds.map((f) => f.toJson()).toList(),
-    'audioDownloads': audioDownloads,
     'novels': novels.values.map((b) => b.toJson()).toList(),
     'novelProgress': novelProgress.values.map((p) => p.toJson()).toList(),
     'novelReaderSettings': novelReaderSettings.toJson(),
     'lnHiddenPlugins': lnHiddenPlugins.toList(),
     'lnChapterDownloads': lnChapterDownloads,
-    'videoTitles': videoTitles.values.map((v) => v.toJson()).toList(),
-    'videoProgress': videoProgress.values.map((v) => v.toJson()).toList(),
-    'videoHiddenSources': videoHiddenSources.toList(),
-    'videoLibraryPrefs': videoLibraryPrefs.toJson(),
   };
 
   /// Throws [StoreCorruptException] on invalid data without mutating state
@@ -231,20 +197,8 @@ class AppController extends ChangeNotifier {
     final parsedProfile = rawProfile is Map
         ? UserProfile.fromJson(Map<String, dynamic>.from(rawProfile))
         : UserProfile();
-    final parsedAudioBooks = rows('audioBooks')
-        .map(AudioBook.fromJson)
-        .toList();
-    final parsedAudioProgress = rows('audioProgress')
-        .map(AudioProgress.fromJson)
-        .toList();
-    final parsedPodcastFeeds = rows('podcastFeeds')
-        .map(PodcastFeed.fromJson)
-        .toList();
-    final rawAudioDownloads = data['audioDownloads'];
-    final parsedAudioDownloads = <String, String>{
-      if (rawAudioDownloads is Map)
-        for (final e in rawAudioDownloads.entries) '${e.key}': '${e.value}',
-    };
+    // v2.0.0: legacy audio/video keys in old stores/backups are
+    // ignored safely; manga + novel data below is preserved.
     final parsedNovels = rows('novels').map(NovelBook.fromJson).toList();
     final parsedNovelProgress = rows('novelProgress')
         .map(NovelProgress.fromJson)
@@ -296,18 +250,6 @@ class AppController extends ChangeNotifier {
     readingSecondsByManga
       ..clear()
       ..addAll(parsedReading);
-    audioBooks
-      ..clear()
-      ..addEntries(parsedAudioBooks.map((b) => MapEntry(b.id, b)));
-    audioProgress
-      ..clear()
-      ..addEntries(parsedAudioProgress.map((p) => MapEntry(p.bookId, p)));
-    podcastFeeds
-      ..clear()
-      ..addAll(parsedPodcastFeeds);
-    audioDownloads
-      ..clear()
-      ..addAll(parsedAudioDownloads);
     novels
       ..clear()
       ..addEntries(parsedNovels.map((b) => MapEntry(b.id, b)));
@@ -327,36 +269,6 @@ class AppController extends ChangeNotifier {
             in (data['lnChapterDownloads'] as Map? ?? const {}).entries)
           '${e.key}': '${e.value}',
       });
-    videoTitles
-      ..clear()
-      ..addEntries(
-        rows('videoTitles')
-            .map(VideoTitle.fromJson)
-            .map((v) => MapEntry(v.id, v)),
-      );
-    videoProgress
-      ..clear()
-      ..addEntries(
-        rows('videoProgress')
-            .map(VideoProgress.fromJson)
-            .map((v) => MapEntry(v.titleId, v)),
-      );
-    videoHiddenSources
-      ..clear()
-      ..addAll([
-        for (final v in (data['videoHiddenSources'] as List? ?? const [])) '$v',
-      ]);
-    final rawVideoPrefs = data['videoLibraryPrefs'];
-    videoLibraryPrefs = rawVideoPrefs is Map
-        ? VideoLibraryPrefs.fromJson(Map<String, dynamic>.from(rawVideoPrefs))
-        : VideoLibraryPrefs();
-    // Re-attach downloaded chapter paths to their chapters.
-    for (final book in audioBooks.values) {
-      for (final chapter in book.chapters) {
-        final path = audioDownloads['${book.id}|${chapter.id}'];
-        if (path != null && path.isNotEmpty) chapter.localPath = path;
-      }
-    }
   }
 
   Future<void> _persist() async {
@@ -679,141 +591,6 @@ class AppController extends ChangeNotifier {
 
   void touch() => _changed();
 
-  // ---- Audiobooks (v1.6.0) --------------------------------------------------
-
-  /// Inserts or merges a book, keeping saved flag, known chapters and
-  /// downloaded paths when the fresh copy is thinner.
-  AudioBook upsertAudioBook(AudioBook book, {bool notify = true}) {
-    final existing = audioBooks[book.id];
-    if (existing == null) {
-      audioBooks[book.id] = book;
-      if (notify) _changed();
-      return book;
-    }
-    existing
-      ..title = book.title.isNotEmpty ? book.title : existing.title
-      ..author = book.author.isNotEmpty ? book.author : existing.author
-      ..narrator = book.narrator.isNotEmpty ? book.narrator : existing.narrator
-      ..description = book.description.isNotEmpty
-          ? book.description
-          : existing.description
-      ..coverUrl = book.coverUrl.isNotEmpty ? book.coverUrl : existing.coverUrl
-      ..language = book.language.isNotEmpty ? book.language : existing.language
-      ..sourceLabel = book.sourceLabel.isNotEmpty
-          ? book.sourceLabel
-          : existing.sourceLabel
-      ..sourceUrl = book.sourceUrl.isNotEmpty
-          ? book.sourceUrl
-          : existing.sourceUrl;
-    if (book.chapters.isNotEmpty) {
-      final downloaded = {
-        for (final c in existing.chapters)
-          if (c.localPath.isNotEmpty) c.id: c.localPath,
-      };
-      for (final c in book.chapters) {
-        final path = downloaded[c.id] ?? audioDownloads['${book.id}|${c.id}'];
-        if (path != null && path.isNotEmpty) c.localPath = path;
-      }
-      existing.chapters = book.chapters;
-    }
-    if (notify) _changed();
-    return existing;
-  }
-
-  void setAudioBookSaved(AudioBook book, bool saved) {
-    final stored = upsertAudioBook(book, notify: false);
-    // Explicitly saving a legacy local aggregate converts it into a
-    // real book (titled by its first chapter) so it can appear in
-    // the library; unsaved aggregates stay excluded from lists.
-    if (saved && stored.isLocalAggregate && stored.chapters.isNotEmpty) {
-      stored.title = stored.chapters.first.title;
-    }
-    stored.saved = saved;
-    if (saved && stored.dateAdded == 0) {
-      stored.dateAdded = DateTime.now().millisecondsSinceEpoch;
-    }
-    _changed();
-  }
-
-  List<AudioBook> get savedAudioBooks =>
-      audioBooks.values.where((b) => b.saved && !b.isLocalAggregate).toList()
-        ..sort((a, b) => b.dateAdded.compareTo(a.dateAdded));
-
-  /// Persists the listening position (called throttled by the player,
-  /// and on pause / chapter change / stop).
-  void saveAudioProgress(
-    String bookId, {
-    required int chapterIndex,
-    required int positionSeconds,
-    bool finished = false,
-  }) {
-    if (settings.incognito) return;
-    final progress = audioProgress[bookId] ?? AudioProgress(bookId: bookId);
-    progress
-      ..chapterIndex = chapterIndex
-      ..positionSeconds = positionSeconds
-      ..finished = finished
-      ..updatedAt = DateTime.now().millisecondsSinceEpoch;
-    audioProgress[bookId] = progress;
-    _changed();
-  }
-
-  /// Books with a saved position, most recent first (continue listening).
-  List<AudioBook> get continueListening {
-    final entries =
-        audioProgress.values
-            .where(
-              (p) =>
-                  !p.finished &&
-                  (p.chapterIndex > 0 || p.positionSeconds > 0) &&
-                  audioBooks.containsKey(p.bookId) &&
-                  !audioBooks[p.bookId]!.isLocalAggregate,
-            )
-            .toList()
-          ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
-    return [for (final p in entries) audioBooks[p.bookId]!];
-  }
-
-  double audioBookProgressFraction(AudioBook book) {
-    final progress = audioProgress[book.id];
-    if (progress == null || book.chapters.isEmpty) return 0;
-    if (progress.finished) return 1;
-    return audioProgressFraction(
-      book.chapters,
-      progress.chapterIndex,
-      Duration(seconds: progress.positionSeconds),
-    );
-  }
-
-  bool addPodcastFeed(PodcastFeed feed) {
-    if (podcastFeeds.any((f) => f.url == feed.url)) return false;
-    podcastFeeds.add(feed);
-    _changed();
-    return true;
-  }
-
-  void removePodcastFeed(String url) {
-    podcastFeeds.removeWhere((f) => f.url == url);
-    _changed();
-  }
-
-  void setAudioDownload(AudioBook book, AudioChapter chapter, String path) {
-    audioDownloads['${book.id}|${chapter.id}'] = path;
-    chapter.localPath = path;
-    upsertAudioBook(book, notify: false);
-    _changed();
-  }
-
-  void removeAudioDownload(AudioBook book, AudioChapter chapter) {
-    audioDownloads.remove('${book.id}|${chapter.id}');
-    chapter.localPath = '';
-    _changed();
-  }
-
-  bool isAudioChapterDownloaded(AudioBook book, AudioChapter chapter) =>
-      chapter.localPath.isNotEmpty ||
-      (audioDownloads['${book.id}|${chapter.id}'] ?? '').isNotEmpty;
-
   // ---- Stats ---------------------------------------------------------------
 
   int get totalChaptersRead => chapterById.values.where((c) => c.read).length;
@@ -946,131 +723,6 @@ class AppController extends ChangeNotifier {
 
   void recordLnChapterDownload(String bookId, String chapterPath, String file) {
     lnChapterDownloads['$bookId|$chapterPath'] = file;
-    _changed();
-  }
-
-  // ---- Anime + Cartoon (v1.9.0) ------------------------------------------
-
-  VideoTitle upsertVideoTitle(VideoTitle title, {bool notify = true}) {
-    final existing = videoTitles[title.id];
-    if (existing == null) {
-      videoTitles[title.id] = title;
-      if (notify) _changed();
-      return title;
-    }
-    existing
-      ..title = title.title.isNotEmpty ? title.title : existing.title
-      ..description = title.description.isNotEmpty
-          ? title.description
-          : existing.description
-      ..coverUrl = title.coverUrl.isNotEmpty
-          ? title.coverUrl
-          : existing.coverUrl;
-    if (title.episodes.isNotEmpty) {
-      final local = {
-        for (final e in existing.episodes)
-          if (e.localPath.isNotEmpty) e.id: e.localPath,
-      };
-      existing.episodes = title.episodes;
-      for (final e in existing.episodes) {
-        e.localPath = local[e.id] ?? e.localPath;
-      }
-    }
-    if (notify) _changed();
-    return existing;
-  }
-
-  void setVideoSaved(VideoTitle title, bool saved) {
-    final stored = upsertVideoTitle(title, notify: false);
-    stored.saved = saved;
-    if (saved && stored.dateAdded == 0) {
-      stored.dateAdded = DateTime.now().millisecondsSinceEpoch;
-    }
-    _changed();
-  }
-
-  List<VideoTitle> savedVideos(VideoKind kind) {
-    var items = videoTitles.values
-        .where((v) => v.kind == kind && v.saved)
-        .toList();
-    if (videoLibraryPrefs.hideFinished) {
-      items = items
-          .where((v) => videoProgress[v.id]?.finished != true)
-          .toList();
-    }
-    switch (videoLibraryPrefs.sort) {
-      case VideoLibrarySort.title:
-        items.sort((a, b) => a.title.compareTo(b.title));
-      case VideoLibrarySort.dateAdded:
-        items.sort((a, b) => b.dateAdded.compareTo(a.dateAdded));
-      case VideoLibrarySort.recent:
-        items.sort(
-          (a, b) => (videoProgress[b.id]?.updatedAt ?? b.dateAdded).compareTo(
-            videoProgress[a.id]?.updatedAt ?? a.dateAdded,
-          ),
-        );
-    }
-    return items;
-  }
-
-  List<VideoTitle> continueWatching(VideoKind kind) {
-    final entries =
-        videoProgress.values
-            .where(
-              (p) =>
-                  !p.finished &&
-                  p.positionMs > 0 &&
-                  videoTitles[p.titleId]?.kind == kind,
-            )
-            .toList()
-          ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
-    return [for (final p in entries) videoTitles[p.titleId]!];
-  }
-
-  void saveVideoProgress(
-    String titleId, {
-    required String episodeId,
-    required int positionMs,
-    required int durationMs,
-    bool episodeWatched = false,
-    bool finished = false,
-  }) {
-    if (settings.incognito) return;
-    final progress = videoProgress[titleId] ?? VideoProgress(titleId: titleId);
-    progress
-      ..episodeId = episodeId
-      ..positionMs = positionMs
-      ..durationMs = durationMs
-      ..finished = finished
-      ..updatedAt = DateTime.now().millisecondsSinceEpoch;
-    if (episodeWatched && !progress.watchedEpisodeIds.contains(episodeId)) {
-      progress.watchedEpisodeIds.add(episodeId);
-    }
-    videoProgress[titleId] = progress;
-    _changed();
-  }
-
-  void setVideoSourceHidden(String sourceId, bool hidden) {
-    if (hidden) {
-      videoHiddenSources.add(sourceId);
-    } else {
-      videoHiddenSources.remove(sourceId);
-    }
-    _changed();
-  }
-
-  void setVideoLibraryPrefs(void Function(VideoLibraryPrefs p) fn) {
-    fn(videoLibraryPrefs);
-    _changed();
-  }
-
-  void recordEpisodeDownload(String titleId, String episodeId, String path) {
-    final title = videoTitles[titleId];
-    if (title != null) {
-      for (final e in title.episodes) {
-        if (e.id == episodeId) e.localPath = path;
-      }
-    }
     _changed();
   }
 }
