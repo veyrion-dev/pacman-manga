@@ -35,6 +35,12 @@ class LnPluginMeta {
   final String url;
   final String iconUrl;
 
+  /// Display name alias used by source-list callers.
+  String get sourceName => name;
+
+  /// Site base URL alias used by source-list callers.
+  String get baseUrl => site;
+
   factory LnPluginMeta.fromJson(Map<String, dynamic> j) => LnPluginMeta(
     id: '${j['id'] ?? ''}',
     name: '${j['name'] ?? ''}',
