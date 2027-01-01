@@ -7,6 +7,8 @@ import android.net.Uri
 import android.os.Build
 import android.os.StatFs
 import android.provider.Settings
+import android.view.KeyEvent
+import android.view.WindowManager
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -26,9 +28,38 @@ class MainActivity : FlutterActivity() {
 
     private val patchExecutor = Executors.newSingleThreadExecutor()
 
+    /** Reader device bridge (pacman_manga/device): keep-awake flag and
+     * volume-key page turns. Dart enables both only while the reader
+     * is open and disables them on exit. */
+    private var deviceChannel: MethodChannel? = null
+    private var volumeKeysEnabled = false
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         ExtensionBridge(applicationContext).register(flutterEngine.dartExecutor.binaryMessenger)
+        deviceChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            DEVICE_CHANNEL,
+        ).also { channel ->
+            channel.setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "setKeepAwake" -> {
+                        val awake = call.arguments as? Boolean ?: false
+                        if (awake) {
+                            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        } else {
+                            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        }
+                        result.success(null)
+                    }
+                    "setVolumeKeysEnabled" -> {
+                        volumeKeysEnabled = call.arguments as? Boolean ?: false
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, UPDATE_CHANNEL)
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -90,6 +121,26 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    /**
+     * Volume keys turn reader pages while Dart has them enabled: the
+     * press is forwarded as `volumeKey` ("up"/"down") and consumed so
+     * the system volume does not change. Otherwise keys behave
+     * normally everywhere else in the app.
+     */
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (volumeKeysEnabled &&
+            (keyCode == KeyEvent.KEYCODE_VOLUME_UP ||
+                keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)
+        ) {
+            deviceChannel?.invokeMethod(
+                "volumeKey",
+                if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) "up" else "down",
+            )
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
     }
 
     private fun certSha256(info: PackageInfo): String {
@@ -181,5 +232,6 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val UPDATE_CHANNEL = "dev.ahmed.pacmanmanga/update"
+        private const val DEVICE_CHANNEL = "pacman_manga/device"
     }
 }

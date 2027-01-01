@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../core/app_scope.dart';
+import '../core/icons.dart';
 import '../core/models.dart';
 import '../core/source.dart';
 import '../core/source_filter.dart';
@@ -16,6 +17,122 @@ import '../services/extension_bridge.dart';
 import '../services/local_source.dart';
 import '../services/repo_index.dart';
 import 'common.dart';
+
+// ---- shared Yomu-inspired chrome (original, local to Browse) ----
+
+Widget _glassBtn(
+  BuildContext context,
+  PacIconName icon, {
+  required String tooltip,
+  required VoidCallback? onTap,
+  bool filled = false,
+  double size = 20,
+  double pad = 10,
+}) {
+  final t = context.soft;
+  return Tooltip(
+    message: tooltip,
+    child: PressScale(
+      onTap: onTap,
+      child: SoftSurface(
+        radius: 999,
+        depth: 3,
+        padding: EdgeInsets.all(pad),
+        child: PacIcon(
+          icon,
+          size: size,
+          color: filled ? t.accentInk : t.textPrimary,
+          filled: filled,
+        ),
+      ),
+    ),
+  );
+}
+
+Widget _langCapsule(BuildContext context, String lang) {
+  final t = context.soft;
+  final label = switch (lang.toLowerCase()) {
+    'ar' => 'AR',
+    'en' => 'EN',
+    'all' => 'ALL',
+    _ => lang.toUpperCase(),
+  };
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+    decoration: BoxDecoration(
+      color: t.inset.withValues(alpha: 0.7),
+      borderRadius: BorderRadius.circular(999),
+    ),
+    child: Text(
+      label,
+      style: TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w800,
+        color: t.textSecondary,
+      ),
+    ),
+  );
+}
+
+Widget _section(
+  BuildContext context,
+  String label, {
+  int? count,
+  Widget? trailing,
+}) {
+  final t = context.soft;
+  return Padding(
+    padding: const EdgeInsets.fromLTRB(20, 22, 16, 8),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+          ),
+        ),
+        if (count != null)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
+            decoration: BoxDecoration(
+              color: t.accent,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              '$count',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                color: t.onAccent,
+              ),
+            ),
+          ),
+        ?trailing,
+      ],
+    ),
+  );
+}
+
+InputDecoration _capsuleSearch(BuildContext context, String hint) {
+  final t = context.soft;
+  OutlineInputBorder border([Color? color]) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(999),
+    borderSide: color == null
+        ? BorderSide.none
+        : BorderSide(color: color, width: 1.6),
+  );
+  return InputDecoration(
+    hintText: hint,
+    prefixIcon: Padding(
+      padding: const EdgeInsetsDirectional.only(start: 16, end: 8),
+      child: PacIcon(PacIconName.search, size: 20, color: t.accentInk),
+    ),
+    prefixIconConstraints: const BoxConstraints(),
+    border: border(),
+    enabledBorder: border(),
+    focusedBorder: border(t.accentInk),
+  );
+}
 
 /// Browse tab: visible sources (English/Arabic only, no adult or broken
 /// sources), extension repositories with install/uninstall, hidden items
@@ -29,7 +146,10 @@ class BrowseScreen extends StatefulWidget {
 
 class _BrowseScreenState extends State<BrowseScreen>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabs = TabController(length: 3, vsync: this);
+  late final TabController _tabs = TabController(length: 3, vsync: this)
+    ..addListener(() {
+      if (mounted) setState(() {});
+    });
 
   @override
   void dispose() {
@@ -41,32 +161,96 @@ class _BrowseScreenState extends State<BrowseScreen>
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
     final s = scope.strings(context);
+    final t = context.soft;
+    final labels = [s.sources, s.extensions, s.hidden];
     return Scaffold(
-      appBar: AppBar(
-        title: Text(s.browse),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search_rounded),
-            tooltip: s.globalSearch,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const GlobalSearchScreen(),
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 16, 4),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      s.browse,
+                      style: const TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.w800,
+                        height: 1.2,
+                      ),
+                    ),
+                  ),
+                  _glassBtn(
+                    context,
+                    PacIconName.search,
+                    tooltip: s.globalSearch,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const GlobalSearchScreen(),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ),
-        ],
-        bottom: TabBar(
-          controller: _tabs,
-          tabs: [
-            Tab(text: s.sources),
-            Tab(text: s.extensions),
-            Tab(text: s.hidden),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 2),
+              // English labels at 20pt overflow a 360dp screen; scale
+              // the whole tab row down a touch instead of clipping.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < labels.length; i++) ...[
+                      if (i > 0) const SizedBox(width: 22),
+                      PressScale(
+                        onTap: () => _tabs.animateTo(i),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              labels[i],
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                                color: _tabs.index == i
+                                    ? t.textPrimary
+                                    : t.textSecondary.withValues(alpha: 0.55),
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 240),
+                              curve: const Cubic(0.34, 1.4, 0.64, 1),
+                              width: _tabs.index == i ? 26 : 0,
+                              height: 4,
+                              decoration: BoxDecoration(
+                                color: t.accent,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            Expanded(
+              child: TabBarView(
+                controller: _tabs,
+                children: const [_SourcesTab(), _ExtensionsTab(), _HiddenTab()],
+              ),
+            ),
           ],
         ),
-      ),
-      body: TabBarView(
-        controller: _tabs,
-        children: const [_SourcesTab(), _ExtensionsTab(), _HiddenTab()],
       ),
     );
   }
@@ -111,16 +295,16 @@ class _SourcesTab extends StatelessWidget {
           });
         final items = <Widget>[
           if (pinned.isNotEmpty) ...[
-            SectionTitle(s.pinned),
+            _section(context, s.pinned, count: pinned.length),
             for (final src in pinned) _sourceTile(context, scope, s, src),
           ],
           for (final lang in langs) ...[
-            SectionTitle(_langLabel(s, lang)),
+            _section(context, _langLabel(s, lang), count: byLang[lang]!.length),
             for (final src
                 in byLang[lang]!..sort((a, b) => a.name.compareTo(b.name)))
               _sourceTile(context, scope, s, src),
           ],
-          SectionTitle(s.localSource),
+          _section(context, s.localSource),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SoftCard(
@@ -139,8 +323,17 @@ class _SourcesTab extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                    ),
                     onPressed: () => _importLocal(context, scope, s),
-                    icon: const Icon(Icons.file_upload_outlined),
+                    icon: PacIcon(
+                      PacIconName.download,
+                      size: 18,
+                      color: context.soft.onAccent,
+                    ),
                     label: Text(s.importLocal),
                   ),
                 ],
@@ -178,22 +371,22 @@ class _SourcesTab extends StatelessWidget {
     );
     Widget icon() {
       final ext = source is ExtensionSource ? source : null;
-      Widget fallback() => Icon(
+      Widget fallback() => PacIcon(
         source.id == 'local'
-            ? Icons.folder_rounded
+            ? PacIconName.database
             : source.id == 'mangadex'
-            ? Icons.menu_book_rounded
-            : Icons.language_rounded,
-        size: 20,
+            ? PacIconName.book
+            : PacIconName.globe,
+        size: 22,
         color: context.soft.accentInk,
       );
       if (ext != null && ext.iconAssetPath.isNotEmpty) {
         return ClipRRect(
-          borderRadius: BorderRadius.circular(9),
+          borderRadius: BorderRadius.circular(14),
           child: Image.asset(
             ext.iconAssetPath,
-            width: 36,
-            height: 36,
+            width: 44,
+            height: 44,
             fit: BoxFit.cover,
             errorBuilder: (_, _, _) => fallback(),
           ),
@@ -201,11 +394,11 @@ class _SourcesTab extends StatelessWidget {
       }
       if (ext != null && ext.iconUrl.isNotEmpty) {
         return ClipRRect(
-          borderRadius: BorderRadius.circular(9),
+          borderRadius: BorderRadius.circular(14),
           child: Image.network(
             ext.iconUrl,
-            width: 36,
-            height: 36,
+            width: 44,
+            height: 44,
             fit: BoxFit.cover,
             errorBuilder: (_, _, _) => fallback(),
           ),
@@ -214,86 +407,91 @@ class _SourcesTab extends StatelessWidget {
       return fallback();
     }
 
-    // Compact Mihon-density row; whole row opens the source, the small
-    // action buttons keep their own taps.
+    // Light row: whole row opens the source (press-scale, no ripple),
+    // small glass actions keep their own taps.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
-      child: SoftCard(
-        radius: 18,
-        padding: EdgeInsets.zero,
-        child: InkWell(
+      padding: const EdgeInsets.fromLTRB(16, 3, 16, 3),
+      child: PressScale(
+        onTap: open,
+        child: SoftSurface(
           key: ValueKey('source-row-${source.id}'),
-          borderRadius: BorderRadius.circular(18),
-          onTap: open,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 6, 2, 6),
-            child: Row(
-              children: [
-                SizedBox(width: 36, height: 36, child: Center(child: icon())),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        source.name,
-                        maxLines: 2,
-                        softWrap: true,
-                        textDirection: TextDirection.ltr,
-                        textAlign: TextAlign.start,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          height: 1.15,
-                        ),
+          radius: 22,
+          depth: 2,
+          padding: const EdgeInsets.fromLTRB(12, 9, 8, 9),
+          child: Row(
+            children: [
+              SizedBox(width: 44, height: 44, child: Center(child: icon())),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      source.name,
+                      maxLines: 2,
+                      softWrap: true,
+                      textDirection: TextDirection.ltr,
+                      textAlign: TextAlign.start,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        height: 1.2,
                       ),
-                      Text(
-                        source.id == 'local'
-                            ? s.t('على الجهاز', 'On device')
-                            : s.t('إضافة', 'Extension'),
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      source.id == 'local'
+                          ? s.t('على الجهاز', 'On device')
+                          : s.t('إضافة', 'Extension'),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                if (source is ExtensionSource)
-                  IconButton(
-                    visualDensity: VisualDensity.compact,
-                    icon: const Icon(Icons.settings_outlined, size: 20),
-                    tooltip: s.settings,
-                    onPressed: () =>
-                        _sourcePreferences(context, scope, s, source),
-                  ),
-                IconButton(
-                  visualDensity: VisualDensity.compact,
-                  icon: Icon(
-                    isPinned ? Icons.push_pin_rounded : Icons.push_pin_outlined,
-                    size: 20,
-                  ),
-                  tooltip: isPinned ? s.unpin : s.pin,
-                  onPressed: () => controller.togglePinSource(source.id),
+              ),
+              _langCapsule(context, source.lang),
+              const SizedBox(width: 6),
+              if (source is ExtensionSource)
+                _glassBtn(
+                  context,
+                  PacIconName.settings,
+                  tooltip: s.settings,
+                  size: 17,
+                  pad: 8,
+                  onTap: () => _sourcePreferences(context, scope, s, source),
                 ),
-                IconButton(
-                  visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.visibility_off_outlined, size: 20),
-                  tooltip: s.hide,
-                  onPressed: () {
-                    controller.hideKey(sourceHideKey(source.id));
-                    showMessage(
-                      context,
-                      s.t(
-                        'أُخفي ${source.name} — استرجعه من تبويب المخفية',
-                        'Hid ${source.name} — restore it from the Hidden tab',
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
+              const SizedBox(width: 6),
+              _glassBtn(
+                context,
+                PacIconName.bookmark,
+                tooltip: isPinned ? s.unpin : s.pin,
+                filled: isPinned,
+                size: 17,
+                pad: 8,
+                onTap: () => controller.togglePinSource(source.id),
+              ),
+              const SizedBox(width: 6),
+              _glassBtn(
+                context,
+                PacIconName.eyeOff,
+                tooltip: s.hide,
+                size: 17,
+                pad: 8,
+                onTap: () {
+                  controller.hideKey(sourceHideKey(source.id));
+                  showMessage(
+                    context,
+                    s.t(
+                      'أُخفي ${source.name} — استرجعه من تبويب المخفية',
+                      'Hid ${source.name} — restore it from the Hidden tab',
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
         ),
       ),
@@ -339,8 +537,8 @@ class _SourcesTab extends StatelessWidget {
                 Text(
                   source.name,
                   style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -685,9 +883,9 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: TextField(
               onChanged: (v) => setState(() => _query = v),
-              decoration: InputDecoration(
-                hintText: s.t('ابحث في الإضافات...', 'Search extensions...'),
-                prefixIcon: const Icon(Icons.search_rounded),
+              decoration: _capsuleSearch(
+                context,
+                s.t('ابحث في الإضافات...', 'Search extensions...'),
               ),
             ),
           ),
@@ -712,7 +910,7 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
                     !controller.isHiddenKey(extensionHideKey(e.pkgName)),
               )
               .isNotEmpty) ...[
-            SectionTitle(s.t('المثبتة', 'Installed')),
+            _section(context, s.t('المثبتة', 'Installed')),
             for (final ext in controller.installedExtensions.where(
               (e) =>
                   !controller.sourceHealth.brokenPkgs.contains(e.pkgName) &&
@@ -721,12 +919,16 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
             ))
               _installedTile(scope, s, ext),
           ],
-          SectionTitle(
+          _section(
+            context,
             s.t('مستودعات الإضافات', 'Extension repositories'),
-            trailing: IconButton(
-              icon: const Icon(Icons.add_rounded),
+            trailing: _glassBtn(
+              context,
+              PacIconName.plus,
               tooltip: s.add,
-              onPressed: () => _addRepo(scope, s),
+              size: 18,
+              pad: 8,
+              onTap: () => _addRepo(scope, s),
             ),
           ),
           if (controller.extensionRepos.isEmpty)
@@ -758,15 +960,17 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
       child: SoftCard(
-        padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+        radius: 22,
+        depth: 2.5,
+        padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
         child: Row(
           children: [
             SoftSurface(
               style: SoftStyle.inset,
               radius: 16,
               padding: const EdgeInsets.all(11),
-              child: Icon(
-                Icons.extension_rounded,
+              child: PacIcon(
+                PacIconName.layers,
                 size: 22,
                 color: context.soft.accentInk,
               ),
@@ -794,10 +998,13 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
                 ],
               ),
             ),
-            IconButton(
-              icon: const Icon(Icons.visibility_off_outlined),
+            _glassBtn(
+              context,
+              PacIconName.eyeOff,
               tooltip: s.hide,
-              onPressed: () =>
+              size: 18,
+              pad: 9,
+              onTap: () =>
                   scope.controller.hideKey(extensionHideKey(ext.pkgName)),
             ),
             TextButton(
@@ -876,21 +1083,29 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
             if (scope.controller.isDefaultRepo(repo.url))
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Icon(
-                  Icons.push_pin_rounded,
+                child: PacIcon(
+                  PacIconName.bookmark,
                   size: 18,
                   color: context.soft.accentInk,
+                  filled: true,
                 ),
               ),
-            IconButton(
-              icon: const Icon(Icons.refresh_rounded),
-              onPressed: () => unawaited(_loadRepo(repo.url)),
+            _glassBtn(
+              context,
+              PacIconName.refresh,
+              tooltip: s.retry,
+              size: 18,
+              pad: 9,
+              onTap: () => unawaited(_loadRepo(repo.url)),
             ),
             if (!scope.controller.isDefaultRepo(repo.url))
-              IconButton(
-                icon: const Icon(Icons.delete_outline_rounded),
+              _glassBtn(
+                context,
+                PacIconName.trash,
                 tooltip: s.delete,
-                onPressed: () {
+                size: 18,
+                pad: 9,
+                onTap: () {
                   scope.controller.removeExtensionRepo(repo.url);
                   setState(() {
                     _indexes.remove(repo.url);
@@ -943,7 +1158,9 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
       child: SoftCard(
-        padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
+        radius: 22,
+        depth: 2.5,
+        padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
         child: Row(
           children: [
             ClipRRect(
@@ -953,8 +1170,8 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
                       style: SoftStyle.inset,
                       radius: 14,
                       padding: const EdgeInsets.all(10),
-                      child: Icon(
-                        Icons.extension_rounded,
+                      child: PacIcon(
+                        PacIconName.layers,
                         size: 22,
                         color: context.soft.accentInk,
                       ),
@@ -967,8 +1184,8 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
                         style: SoftStyle.inset,
                         radius: 14,
                         padding: const EdgeInsets.all(10),
-                        child: Icon(
-                          Icons.extension_rounded,
+                        child: PacIcon(
+                          PacIconName.layers,
                           size: 22,
                           color: context.soft.accentInk,
                         ),
@@ -987,12 +1204,22 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  Text(
-                    '${ext.sources.map((e) => e.lang.toUpperCase()).toSet().join('/')} • ${ext.versionName}',
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      for (final lang in ext.sources.map((e) => e.lang).toSet())
+                        _langCapsule(context, lang),
+                      Text(
+                        ext.versionName,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -1004,15 +1231,44 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
                 child: CircularProgressIndicator(strokeWidth: 2.5),
               )
             else if (installed != null && !updateAvailable)
-              Text(
-                s.t('مثبتة', 'Installed'),
-                style: TextStyle(
-                  color: context.soft.accentInk,
-                  fontWeight: FontWeight.w800,
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 7,
+                ),
+                decoration: BoxDecoration(
+                  color: context.soft.inset.withValues(alpha: 0.7),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    PacIcon(
+                      PacIconName.check,
+                      size: 15,
+                      color: context.soft.accentInk,
+                    ),
+                    const SizedBox(width: 5),
+                    Text(
+                      s.t('مثبتة', 'Installed'),
+                      style: TextStyle(
+                        color: context.soft.accentInk,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
                 ),
               )
             else
               FilledButton(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(0, 42),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                ),
                 onPressed: () => _install(ext, s),
                 child: Text(
                   updateAvailable
@@ -1020,10 +1276,14 @@ class _ExtensionsTabState extends State<_ExtensionsTab> {
                       : s.t('تثبيت', 'Install'),
                 ),
               ),
-            IconButton(
-              icon: const Icon(Icons.visibility_off_outlined),
+            const SizedBox(width: 6),
+            _glassBtn(
+              context,
+              PacIconName.eyeOff,
               tooltip: s.hide,
-              onPressed: () =>
+              size: 18,
+              pad: 9,
+              onTap: () =>
                   _scope.controller.hideKey(extensionHideKey(ext.pkgName)),
             ),
           ],
@@ -1159,51 +1419,96 @@ class _SourceBrowseScreenState extends State<SourceBrowseScreen> {
     final s = scope.strings(context);
     final source = _source;
     return Scaffold(
-      appBar: AppBar(title: Text(source?.name ?? widget.sourceId)),
+      appBar: AppBar(
+        title: Text(
+          source?.name ?? widget.sourceId,
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+        ),
+      ),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
             child: TextField(
               onSubmitted: (v) {
                 _query = v.trim();
                 _mode = _BrowseMode.search;
                 _reset();
               },
-              decoration: InputDecoration(
-                hintText: s.searchHint,
-                prefixIcon: const Icon(Icons.search_rounded),
-              ),
+              decoration: _capsuleSearch(context, s.searchHint),
             ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: SegmentedButton<_BrowseMode>(
-              segments: [
-                ButtonSegment(
-                  value: _BrowseMode.popular,
-                  label: Text(s.popular),
-                  icon: const Icon(Icons.trending_up_rounded),
+            child: Row(
+              children: [
+                _modeChip(
+                  s.popular,
+                  PacIconName.flame,
+                  _mode != _BrowseMode.latest,
+                  () {
+                    _mode = _BrowseMode.popular;
+                    _reset();
+                  },
                 ),
-                if (source?.supportsLatest ?? true)
-                  ButtonSegment(
-                    value: _BrowseMode.latest,
-                    label: Text(s.latest),
-                    icon: const Icon(Icons.schedule_rounded),
+                if (source?.supportsLatest ?? true) ...[
+                  const SizedBox(width: 8),
+                  _modeChip(
+                    s.latest,
+                    PacIconName.clock,
+                    _mode == _BrowseMode.latest,
+                    () {
+                      _mode = _BrowseMode.latest;
+                      _reset();
+                    },
                   ),
+                ],
+                if (source != null) ...[
+                  const Spacer(),
+                  _langCapsule(context, source.lang),
+                ],
               ],
-              selected: {
-                _mode == _BrowseMode.search ? _BrowseMode.popular : _mode,
-              },
-              onSelectionChanged: (selection) {
-                _mode = selection.first;
-                _reset();
-              },
             ),
           ),
           const SizedBox(height: 8),
           Expanded(child: _body(scope, s)),
         ],
+      ),
+    );
+  }
+
+  Widget _modeChip(
+    String label,
+    PacIconName icon,
+    bool selected,
+    VoidCallback onTap,
+  ) {
+    final t = context.soft;
+    final fg = selected ? t.onAccent : t.textPrimary;
+    return PressScale(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
+          color: selected ? t.accent : t.base,
+          borderRadius: BorderRadius.circular(999),
+          boxShadow: selected ? const [] : t.raised(2.5),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            PacIcon(icon, size: 17, color: fg, filled: selected),
+            const SizedBox(width: 7),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w800,
+                color: fg,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1225,7 +1530,10 @@ class _SourceBrowseScreenState extends State<SourceBrowseScreen> {
     }
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = (constraints.maxWidth / 128).floor().clamp(3, 6);
+        final settingCols = scope.controller.settings.libraryColumns;
+        final columns = settingCols >= 2 && settingCols <= 5
+            ? settingCols
+            : (constraints.maxWidth / 128).floor().clamp(3, 6);
         return GridView.builder(
           controller: _scroll,
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
@@ -1242,11 +1550,24 @@ class _SourceBrowseScreenState extends State<SourceBrowseScreen> {
             }
             final manga = _items[index];
             final stored = scope.controller.mangaById[manga.id];
+            final chapters = stored == null
+                ? const <ChapterItem>[]
+                : scope.controller.chaptersFor(stored.id);
             return MangaCard(
               manga: stored ?? manga,
-              unread: stored == null
+              unread:
+                  stored == null || !scope.controller.settings.showUnreadBadge
                   ? 0
                   : scope.controller.unreadCount(stored.id),
+              downloaded:
+                  stored == null || !scope.controller.settings.showDownloadBadge
+                  ? 0
+                  : scope.controller.downloadedCount(stored.id),
+              progress:
+                  scope.controller.settings.showProgressBar &&
+                      chapters.isNotEmpty
+                  ? chapters.where((c) => c.read).length / chapters.length
+                  : null,
             );
           },
         );
@@ -1305,18 +1626,20 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
     final s = scope.strings(context);
     final sources = scope.controller.visibleSources;
     return Scaffold(
-      appBar: AppBar(title: Text(s.globalSearch)),
+      appBar: AppBar(
+        title: Text(
+          s.globalSearch,
+          style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
+        ),
+      ),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
             child: TextField(
               autofocus: true,
               onSubmitted: _search,
-              decoration: InputDecoration(
-                hintText: s.searchHint,
-                prefixIcon: const Icon(Icons.search_rounded),
-              ),
+              decoration: _capsuleSearch(context, s.searchHint),
             ),
           ),
           if (_searching) const LinearProgressIndicator(),
@@ -1333,7 +1656,13 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                     padding: const EdgeInsets.only(bottom: 40),
                     children: [
                       for (final source in sources) ...[
-                        SectionTitle(source.name),
+                        _section(
+                          context,
+                          source.name,
+                          count: (_results[source.id] ?? const []).isEmpty
+                              ? null
+                              : _results[source.id]!.length,
+                        ),
                         if (_errors.containsKey(source.id))
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -1437,16 +1766,17 @@ class _HiddenTab extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
             child: SoftCard(
-              depth: 4,
-              padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+              radius: 22,
+              depth: 2.5,
+              padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
               child: Row(
                 children: [
                   SoftSurface(
                     style: SoftStyle.inset,
                     radius: 16,
                     padding: const EdgeInsets.all(11),
-                    child: Icon(
-                      Icons.visibility_off_rounded,
+                    child: PacIcon(
+                      PacIconName.eyeOff,
                       size: 22,
                       color: context.soft.accentInk,
                     ),
@@ -1477,7 +1807,17 @@ class _HiddenTab extends StatelessWidget {
                       ],
                     ),
                   ),
-                  FilledButton(onPressed: onRestore, child: Text(s.restore)),
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(0, 42),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                    ),
+                    onPressed: onRestore,
+                    child: Text(s.restore),
+                  ),
                 ],
               ),
             ),
@@ -1510,7 +1850,7 @@ class _HiddenTab extends StatelessWidget {
             ),
           ),
           if (hiddenSources.isNotEmpty) ...[
-            SectionTitle(s.sources),
+            _section(context, s.sources, count: hiddenSources.length),
             for (final src in hiddenSources)
               tile(
                 title: src.name,
@@ -1519,7 +1859,7 @@ class _HiddenTab extends StatelessWidget {
               ),
           ],
           if (hiddenExtKeys.isNotEmpty) ...[
-            SectionTitle(s.extensions),
+            _section(context, s.extensions, count: hiddenExtKeys.length),
             for (final key in hiddenExtKeys)
               tile(
                 title:
@@ -1533,7 +1873,11 @@ class _HiddenTab extends StatelessWidget {
               ),
           ],
           if (controller.settings.removedBundledPkgs.isNotEmpty) ...[
-            SectionTitle(s.t('مدمجة أزلتها', 'Removed bundled')),
+            _section(
+              context,
+              s.t('مدمجة أزلتها', 'Removed bundled'),
+              count: controller.settings.removedBundledPkgs.length,
+            ),
             for (final pkg in controller.settings.removedBundledPkgs)
               tile(
                 title: controller.bundledNames[pkg] ?? pkg,
@@ -1561,7 +1905,11 @@ class _HiddenTab extends StatelessWidget {
               ),
           ],
           if (blocked.isNotEmpty) ...[
-            SectionTitle(s.t('محجوبة في الفحص', 'Blocked during health check')),
+            _section(
+              context,
+              s.t('محجوبة في الفحص', 'Blocked during health check'),
+              count: blocked.length,
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
               child: Text(

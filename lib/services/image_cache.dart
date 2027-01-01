@@ -86,29 +86,66 @@ class PriorityQueue {
   }
 }
 
+/// Thrown by [ImageCacheService.fileFor] in cache-only mode when the
+/// image is not already on disk. Callers show a placeholder; no
+/// network request was made.
+class ImageCacheMissException implements Exception {
+  const ImageCacheMissException(this.url);
+  final String url;
+  @override
+  String toString() => 'ImageCacheMissException($url)';
+}
+
 /// Disk + in-flight image cache. Covers/pages survive scrolling and
 /// app restarts (previously Image.network memory-only, refetched all).
 class ImageCacheService {
-  ImageCacheService({this._dir, this.maxConcurrent = 6});
+  ImageCacheService({this.dir, this.maxConcurrent = 6});
 
+  /// Injected cache directory (tests); null uses the app cache dir.
+  final Directory? dir;
   final int maxConcurrent;
-  Directory? _dir;
+  Directory? _resolvedDir;
   late final PriorityQueue _queue = PriorityQueue(maxConcurrent);
   final Map<String, Future<File>> _inFlight = {};
 
   Future<Directory> _cacheDir() async {
-    if (_dir != null) return _dir!;
+    if (dir != null) {
+      await dir!.create(recursive: true);
+      return dir!;
+    }
+    if (_resolvedDir != null) return _resolvedDir!;
     final base = await getApplicationCacheDirectory();
-    _dir = Directory('${base.path}/image-cache');
-    await _dir!.create(recursive: true);
-    return _dir!;
+    _resolvedDir = Directory('${base.path}/image-cache');
+    await _resolvedDir!.create(recursive: true);
+    return _resolvedDir!;
   }
 
+  /// The cached file for [url], or null when it is not on disk.
+  /// Never touches the network.
+  Future<File?> cachedFile(
+    String url, {
+    Map<String, String> headers = const {},
+  }) async {
+    final dir = await _cacheDir();
+    final key = imageCacheKey(url, imageHeadersFor(url, headers));
+    final file = File('${dir.path}/$key.img');
+    return await file.exists() && await file.length() > 0 ? file : null;
+  }
+
+  /// Cached-or-fetched image file. With [cacheOnly] (data saver) a
+  /// cache miss throws [ImageCacheMissException] immediately and no
+  /// network request is made; the caller shows a placeholder.
   Future<File> fileFor(
     String url, {
     Map<String, String> headers = const {},
     int priority = 0,
-  }) {
+    bool cacheOnly = false,
+  }) async {
+    if (cacheOnly) {
+      final cached = await cachedFile(url, headers: headers);
+      if (cached != null) return cached;
+      throw ImageCacheMissException(url);
+    }
     final merged = imageHeadersFor(url, headers);
     final key = imageCacheKey(url, merged);
     return _inFlight.putIfAbsent(
@@ -117,6 +154,26 @@ class ImageCacheService {
           _queue.add(() => _fetch(url, merged, key), priority: priority)
             ..whenComplete(() => _inFlight.remove(key)),
     );
+  }
+
+  /// Total bytes currently held in the image cache.
+  Future<int> cacheSizeBytes() async {
+    final dir = await _cacheDir();
+    if (!await dir.exists()) return 0;
+    var total = 0;
+    await for (final entity in dir.list(recursive: true)) {
+      if (entity is File) total += await entity.length();
+    }
+    return total;
+  }
+
+  /// Deletes every cached image (the cache directory itself stays).
+  Future<void> clearCache() async {
+    final dir = await _cacheDir();
+    if (!await dir.exists()) return;
+    await for (final entity in dir.list()) {
+      await entity.delete(recursive: true);
+    }
   }
 
   Future<File> _fetch(

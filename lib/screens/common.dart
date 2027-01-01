@@ -42,6 +42,40 @@ String statusLabel(S s, MangaStatus status) => switch (status) {
   MangaStatus.unknown => s.unknown,
 };
 
+/// Settings for card/grid rendering, or defaults when pumped without
+/// an AppScope (widget tests, previews). Hide-covers/data-saver are
+/// also mirrored into CoverImage globals by main.dart; passing them
+/// explicitly here keeps cards correct even before that runs.
+AppSettings settingsOf(BuildContext context) =>
+    context
+        .dependOnInheritedWidgetOfExactType<AppScope>()
+        ?.controller
+        .settings ??
+    AppSettings();
+
+/// Capsule reading-progress bar shown under a manga title.
+class MangaProgressBar extends StatelessWidget {
+  const MangaProgressBar({super.key, required this.progress});
+
+  /// 0..1 read fraction.
+  final double progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.soft;
+    return Padding(
+      padding: const EdgeInsets.only(top: 5),
+      child: LinearProgressIndicator(
+        value: progress.clamp(0.0, 1.0),
+        minHeight: 5,
+        borderRadius: BorderRadius.circular(999),
+        backgroundColor: t.inset,
+        color: t.accentInk,
+      ),
+    );
+  }
+}
+
 Future<void> openManga(BuildContext context, MangaItem manga) {
   final scope = AppScope.of(context);
   final stored = scope.controller.upsertManga(manga);
@@ -62,6 +96,7 @@ class MangaCard extends StatelessWidget {
     this.selected = false,
     this.onTap,
     this.onLongPress,
+    this.progress,
   });
 
   final MangaItem manga;
@@ -71,9 +106,14 @@ class MangaCard extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
 
+  /// Read fraction 0..1 when known (library passes read/total);
+  /// null hides the progress bar regardless of settings.
+  final double? progress;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final settings = settingsOf(context);
     return PressScale(
       onTap: onTap ?? () => openManga(context, manga),
       onLongPress: onLongPress,
@@ -84,12 +124,17 @@ class MangaCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                CoverImage(manga: manga),
+                CoverImage(
+                  manga: manga,
+                  radius: 22,
+                  hideCover: settings.hideCovers,
+                  dataSaver: settings.dataSaver,
+                ),
                 if (selected)
                   Container(
                     decoration: BoxDecoration(
                       color: scheme.primary.withValues(alpha: 0.35),
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(22),
                       border: Border.all(color: scheme.primary, width: 2.5),
                     ),
                     child: Align(
@@ -113,9 +158,10 @@ class MangaCard extends StatelessWidget {
                   start: 6,
                   child: Row(
                     children: [
-                      CountBadge(count: unread),
-                      if (downloaded > 0) ...[
-                        const SizedBox(width: 4),
+                      if (settings.showUnreadBadge) CountBadge(count: unread),
+                      if (settings.showDownloadBadge && downloaded > 0) ...[
+                        if (settings.showUnreadBadge && unread > 0)
+                          const SizedBox(width: 4),
                         CountBadge(
                           count: downloaded,
                           icon: Icons.download_done_rounded,
@@ -138,6 +184,8 @@ class MangaCard extends StatelessWidget {
               height: 1.3,
             ),
           ),
+          if (settings.showProgressBar && progress != null)
+            MangaProgressBar(progress: progress!),
         ],
       ),
     );
@@ -155,6 +203,7 @@ class MangaListTile extends StatelessWidget {
     this.onTap,
     this.onLongPress,
     this.trailing,
+    this.progress,
   });
 
   final MangaItem manga;
@@ -166,9 +215,13 @@ class MangaListTile extends StatelessWidget {
   final VoidCallback? onLongPress;
   final Widget? trailing;
 
+  /// Read fraction 0..1 when known; null hides the progress bar.
+  final double? progress;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final settings = settingsOf(context);
     return PressScale(
       onTap: onTap ?? () => openManga(context, manga),
       onLongPress: onLongPress,
@@ -179,7 +232,7 @@ class MangaListTile extends StatelessWidget {
           color: selected
               ? scheme.primary.withValues(alpha: 0.14)
               : cardColor(context),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(24),
           boxShadow: softShadow(context, 4),
         ),
         child: Row(
@@ -187,7 +240,12 @@ class MangaListTile extends StatelessWidget {
             SizedBox(
               width: 52,
               height: 74,
-              child: CoverImage(manga: manga, radius: 12),
+              child: CoverImage(
+                manga: manga,
+                radius: 16,
+                hideCover: settings.hideCovers,
+                dataSaver: settings.dataSaver,
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -216,12 +274,15 @@ class MangaListTile extends StatelessWidget {
                       ),
                     ),
                   ],
+                  if (settings.showProgressBar && progress != null)
+                    MangaProgressBar(progress: progress!),
                 ],
               ),
             ),
-            CountBadge(count: unread),
-            if (downloaded > 0) ...[
-              const SizedBox(width: 4),
+            if (settings.showUnreadBadge) CountBadge(count: unread),
+            if (settings.showDownloadBadge && downloaded > 0) ...[
+              if (settings.showUnreadBadge && unread > 0)
+                const SizedBox(width: 4),
               CountBadge(count: downloaded, icon: Icons.download_done_rounded),
             ],
             ?trailing,
@@ -232,18 +293,31 @@ class MangaListTile extends StatelessWidget {
   }
 }
 
-/// Responsive manga grid (3 columns on phones, more on wide screens).
+/// Responsive manga grid. Column count: explicit [columns] wins,
+/// else `settings.libraryColumns` (2–5), else auto — 3 on phones,
+/// more on wide screens.
 class MangaGrid extends StatelessWidget {
-  const MangaGrid({super.key, required this.children, this.padding});
+  const MangaGrid({
+    super.key,
+    required this.children,
+    this.padding,
+    this.columns,
+  });
 
   final List<Widget> children;
   final EdgeInsets? padding;
+  final int? columns;
 
   @override
   Widget build(BuildContext context) {
+    final settingColumns = settingsOf(context).libraryColumns;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = (constraints.maxWidth / 128).floor().clamp(3, 6);
+        final auto = (constraints.maxWidth / 128).floor().clamp(3, 6);
+        final columns =
+            (this.columns ??
+                    (settingColumns == 0 ? auto : settingColumns.clamp(2, 5)))
+                .clamp(1, 6);
         return GridView.count(
           crossAxisCount: columns,
           padding:
@@ -272,7 +346,7 @@ void showMessage(BuildContext context, String message) {
           16,
           96 + MediaQuery.viewPaddingOf(context).bottom,
         ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
       ),
     );
 }

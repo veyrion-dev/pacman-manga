@@ -19,6 +19,7 @@ import 'screens/browse.dart';
 import 'screens/library.dart';
 import 'screens/more_settings.dart';
 import 'screens/updates_history.dart';
+import 'services/app_update.dart';
 import 'services/bundled_extensions.dart';
 import 'services/downloads.dart';
 import 'services/extension_bridge.dart';
@@ -138,6 +139,11 @@ class PacManMangaApp extends StatelessWidget {
       listenable: controller,
       builder: (context, _) {
         final settings = controller.settings;
+        // Mirror cover settings into CoverImage globals so every
+        // cover (details, history, …) honours them without threading
+        // settings through each screen.
+        CoverImage.hideCoversGlobal = settings.hideCovers;
+        CoverImage.dataSaverGlobal = settings.dataSaver;
         final locale = switch (settings.language) {
           'ar' => const Locale('ar'),
           'en' => const Locale('en'),
@@ -167,6 +173,9 @@ class PacManMangaApp extends StatelessWidget {
               shapeStyle: settings.shapeStyle,
               liquidGlass: settings.liquidGlass,
               glassQuality: settings.glassQuality,
+              amoled: settings.amoledBlack,
+              reduceMotion: settings.reduceMotion,
+              haptics: settings.haptics,
             ),
             darkTheme: buildTheme(
               dark: true,
@@ -174,6 +183,9 @@ class PacManMangaApp extends StatelessWidget {
               shapeStyle: settings.shapeStyle,
               liquidGlass: settings.liquidGlass,
               glassQuality: settings.glassQuality,
+              amoled: settings.amoledBlack,
+              reduceMotion: settings.reduceMotion,
+              haptics: settings.haptics,
             ),
             builder: (context, child) => AppScope(
               controller: controller,
@@ -200,6 +212,52 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // Opt-in launch update check: notify only, never auto-install.
+    // Runs once, after the first frame; every failure is silent.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkUpdate());
+  }
+
+  Future<void> _checkUpdate() async {
+    if (!mounted) return;
+    final scope = AppScope.of(context);
+    if (!scope.controller.settings.checkUpdateOnLaunch) return;
+    try {
+      final check = await const RealUpdateActions().check();
+      if (!mounted || check.plan.kind == UpdatePlanKind.upToDate) return;
+      final s = AppScope.of(context).strings(context);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            s.t(
+              'يتوفر تحديث جديد ${check.manifest.versionName}',
+              'Update ${check.manifest.versionName} is available',
+            ),
+          ),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 8),
+          margin: EdgeInsets.fromLTRB(
+            16,
+            0,
+            16,
+            96 + MediaQuery.viewPaddingOf(context).bottom,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(999),
+          ),
+          action: SnackBarAction(
+            label: s.t('عرض', 'View'),
+            onPressed: () => setState(() => _index = 4),
+          ),
+        ),
+      );
+    } catch (_) {
+      // Offline / no release yet / platform unavailable: silent.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -8,6 +8,7 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
         GlassTab,
         GlassTabBar,
         LiquidRoundedSuperellipse;
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:material_ui/material_ui.dart';
 
 import '../services/image_cache.dart';
@@ -35,6 +36,9 @@ class SoftTokens extends ThemeExtension<SoftTokens> {
     this.radiusScale = 1,
     this.glass = true,
     this.glassQuality = 'auto',
+    this.amoled = false,
+    this.reduceMotion = false,
+    this.haptics = true,
   });
 
   final Color base;
@@ -55,8 +59,19 @@ class SoftTokens extends ThemeExtension<SoftTokens> {
   final bool glass;
   final String glassQuality;
 
+  /// AMOLED pure-black dark base (only affects dark themes).
+  final bool amoled;
+
+  /// User asked for reduced motion (Settings toggle).
+  final bool reduceMotion;
+
+  /// Light haptic feedback on taps (Settings toggle).
+  final bool haptics;
+
   double radius(double r) => math.min(r * radiusScale, 999);
-  double get buttonRadius => radiusScale >= 1.8 ? 999 : 20 * radiusScale;
+
+  /// Capsule buttons, except the sharp shape style stays angular.
+  double get buttonRadius => radiusScale < 1 ? 20 * radiusScale : 999;
 
   static const light = SoftTokens(
     base: Color(0xFFE7EBF2),
@@ -72,28 +87,29 @@ class SoftTokens extends ThemeExtension<SoftTokens> {
   );
 
   static const dark = SoftTokens(
-    base: Color(0xFF21242D),
-    shadowDark: Color(0xFF14161C),
-    shadowLight: Color(0xFF2E333F),
-    inset: Color(0xFF1A1D24),
+    base: Color(0xFF101218),
+    shadowDark: Color(0xFF05070A),
+    shadowLight: Color(0xFF1E222D),
+    inset: Color(0xFF0A0C11),
     textPrimary: Color(0xFFF2F4F8),
     textSecondary: Color(0xFFB9C2D2),
     accent: Color(0xFFFFC21C),
     onAccent: Color(0xFF201600),
     accentInk: Color(0xFFFFD34D),
-    navy: Color(0xFF12172B),
+    navy: Color(0xFF0A0E1E),
   );
 
   List<BoxShadow> raised([double depth = 6]) => depth <= 0
       ? const []
       : [
           BoxShadow(
-            color: shadowDark,
+            // AMOLED: shadows stay subtle on the pure-black base.
+            color: amoled ? shadowDark.withValues(alpha: 0.55) : shadowDark,
             offset: Offset(depth, depth),
             blurRadius: depth * 2.2,
           ),
           BoxShadow(
-            color: shadowLight,
+            color: amoled ? shadowLight.withValues(alpha: 0.5) : shadowLight,
             offset: Offset(-depth, -depth),
             blurRadius: depth * 2.2,
           ),
@@ -114,6 +130,9 @@ class SoftTokens extends ThemeExtension<SoftTokens> {
     double? radiusScale,
     bool? glass,
     String? glassQuality,
+    bool? amoled,
+    bool? reduceMotion,
+    bool? haptics,
   }) => SoftTokens(
     base: base ?? this.base,
     shadowDark: shadowDark ?? this.shadowDark,
@@ -128,6 +147,9 @@ class SoftTokens extends ThemeExtension<SoftTokens> {
     radiusScale: radiusScale ?? this.radiusScale,
     glass: glass ?? this.glass,
     glassQuality: glassQuality ?? this.glassQuality,
+    amoled: amoled ?? this.amoled,
+    reduceMotion: reduceMotion ?? this.reduceMotion,
+    haptics: haptics ?? this.haptics,
   );
 
   @override
@@ -148,6 +170,9 @@ class SoftTokens extends ThemeExtension<SoftTokens> {
       radiusScale: radiusScale + (other.radiusScale - radiusScale) * t,
       glass: t < 0.5 ? glass : other.glass,
       glassQuality: t < 0.5 ? glassQuality : other.glassQuality,
+      amoled: t < 0.5 ? amoled : other.amoled,
+      reduceMotion: t < 0.5 ? reduceMotion : other.reduceMotion,
+      haptics: t < 0.5 ? haptics : other.haptics,
     );
   }
 }
@@ -233,7 +258,7 @@ final List<AppThemeDef> appThemes = [
     ),
     dark: _tokens(
       dark: true,
-      base: const Color(0xFF161D2E),
+      base: const Color(0xFF0C1322),
       accent: const Color(0xFF4D84FF),
       onAccent: const Color(0xFF0B1224),
       accentInk: const Color(0xFF9DBDFF),
@@ -254,7 +279,7 @@ final List<AppThemeDef> appThemes = [
     ),
     dark: _tokens(
       dark: true,
-      base: const Color(0xFF2A1D24),
+      base: const Color(0xFF190F15),
       accent: const Color(0xFFFF7BAC),
       onAccent: const Color(0xFF2B0A16),
       accentInk: const Color(0xFFFFB3CC),
@@ -275,7 +300,7 @@ final List<AppThemeDef> appThemes = [
     ),
     dark: _tokens(
       dark: true,
-      base: const Color(0xFF17241D),
+      base: const Color(0xFF0D1912),
       accent: const Color(0xFF17B978),
       onAccent: const Color(0xFF04240F),
       accentInk: const Color(0xFF5FD68F),
@@ -296,7 +321,7 @@ final List<AppThemeDef> appThemes = [
     ),
     dark: _tokens(
       dark: true,
-      base: const Color(0xFF2A1B1E),
+      base: const Color(0xFF190E11),
       accent: const Color(0xFFD92D3A),
       onAccent: Colors.white,
       accentInk: const Color(0xFFFF9AA2),
@@ -317,7 +342,7 @@ final List<AppThemeDef> appThemes = [
     ),
     dark: _tokens(
       dark: true,
-      base: const Color(0xFF211D30),
+      base: const Color(0xFF130F20),
       accent: const Color(0xFF8B6FFF),
       onAccent: const Color(0xFF150F28),
       accentInk: const Color(0xFFB9A7FF),
@@ -341,13 +366,30 @@ ThemeData buildTheme({
   String shapeStyle = 'soft',
   bool liquidGlass = true,
   String glassQuality = 'auto',
+  bool amoled = false,
+  bool reduceMotion = false,
+  bool haptics = true,
 }) {
   final def = themeById(themeId);
-  final t = (dark ? def.dark : def.light).copyWith(
+  var t = (dark ? def.dark : def.light).copyWith(
     radiusScale: shapeRadiusScale(shapeStyle),
     glass: liquidGlass,
     glassQuality: glassQuality,
+    amoled: amoled,
+    reduceMotion: reduceMotion,
+    haptics: haptics,
   );
+  if (dark && amoled) {
+    // AMOLED: pure-black base, near-black inset, subtle shadows.
+    // Accent/text colours keep the chosen theme's identity.
+    t = t.copyWith(
+      base: const Color(0xFF000000),
+      inset: const Color(0xFF0A0A0C),
+      shadowDark: const Color(0xFF000000),
+      shadowLight: const Color(0xFF1C1C20),
+      navy: const Color(0xFF050507),
+    );
+  }
   final scheme = ColorScheme(
     brightness: dark ? Brightness.dark : Brightness.light,
     primary: t.accent,
@@ -423,7 +465,7 @@ ThemeData buildTheme({
       titleTextStyle: TextStyle(
         fontFamily: _font,
         fontFamilyFallback: _fontFallback,
-        fontSize: 21,
+        fontSize: 28,
         fontWeight: FontWeight.w800,
         color: t.textPrimary,
       ),
@@ -504,15 +546,15 @@ ThemeData buildTheme({
       prefixIconColor: t.accentInk,
       suffixIconColor: t.textSecondary,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(t.radius(18)),
+        borderRadius: BorderRadius.circular(t.buttonRadius),
         borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(t.radius(18)),
+        borderRadius: BorderRadius.circular(t.buttonRadius),
         borderSide: BorderSide.none,
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(t.radius(18)),
+        borderRadius: BorderRadius.circular(t.buttonRadius),
         borderSide: BorderSide(color: t.accentInk, width: 1.6),
       ),
     ),
@@ -548,7 +590,7 @@ ThemeData buildTheme({
       backgroundColor: t.base,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(t.radius(28)),
+        borderRadius: BorderRadius.circular(t.radius(32)),
       ),
       titleTextStyle: TextStyle(
         fontFamily: _font,
@@ -567,6 +609,8 @@ ThemeData buildTheme({
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: t.glass ? t.base.withValues(alpha: 0.88) : t.base,
       surfaceTintColor: Colors.transparent,
+      showDragHandle: true,
+      dragHandleColor: t.shadowLight,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
       ),
@@ -627,17 +671,26 @@ class _PressScaleState extends State<PressScale> {
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final tokens = context.soft;
+    final reduceMotion =
+        tokens.reduceMotion || MediaQuery.disableAnimationsOf(context);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTapDown: (_) => setState(() => _down = true),
       onTapCancel: () => setState(() => _down = false),
       onTapUp: (_) => setState(() => _down = false),
-      onTap: widget.onTap,
+      onTap: widget.onTap == null
+          ? null
+          : () {
+              if (tokens.haptics) HapticFeedback.lightImpact();
+              widget.onTap!();
+            },
       onLongPress: widget.onLongPress,
       child: AnimatedScale(
         scale: _down && !reduceMotion ? 0.97 : 1,
-        duration: const Duration(milliseconds: 180),
+        duration: reduceMotion
+            ? Duration.zero
+            : const Duration(milliseconds: 180),
         curve: const Cubic(0.34, 1.4, 0.64, 1),
         child: widget.child,
       ),
@@ -869,7 +922,7 @@ class SoftCard extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(16),
-    this.radius = 28,
+    this.radius = 24,
     this.depth = 4,
     this.style = SoftStyle.raised,
   });
@@ -957,7 +1010,7 @@ class SectionTitle extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
             ),
           ),
           ?trailing,
@@ -1059,22 +1112,51 @@ class ErrorState extends StatelessWidget {
 
 /// Manga cover: disk-cached (survives scroll/restart), source headers,
 /// bounded concurrency; placeholder only while loading, distinct error.
+///
+/// [hideCoversGlobal] / [dataSaverGlobal] mirror the user's settings
+/// (set from main.dart's builder on every settings change) so every
+/// cover honours them without threading settings through each screen
+/// or creating an import cycle. A widget may override either per
+/// instance via [CoverImage.hideCover] / [CoverImage.dataSaver].
+///
+/// Data saver has no connectivity plugin behind it: while it is on,
+/// covers are cache-only on ANY connection (a cache miss shows the
+/// generated title cover instead of fetching) and reader preload
+/// drops to 1 (AppSettings.effectivePreload).
 class CoverImage extends StatefulWidget {
   const CoverImage({
     super.key,
     required this.manga,
-    this.radius = 16,
+    this.radius = 22,
     this.headers = const {},
+    this.hideCover,
+    this.dataSaver,
   });
   final MangaItem manga;
   final double radius;
   final Map<String, String> headers;
+
+  /// Per-instance override; null follows [hideCoversGlobal].
+  final bool? hideCover;
+
+  /// Per-instance override; null follows [dataSaverGlobal].
+  final bool? dataSaver;
+
+  static bool hideCoversGlobal = false;
+  static bool dataSaverGlobal = false;
+
+  bool get hideEffective => hideCover ?? hideCoversGlobal;
+  bool get dataSaverEffective => dataSaver ?? dataSaverGlobal;
+
   @override
   State<CoverImage> createState() => _CoverImageState();
 }
 
 class _CoverImageState extends State<CoverImage> {
   Future<File>? _future;
+  bool _loadedHide = false;
+  bool _loadedDataSaver = false;
+
   @override
   void initState() {
     super.initState();
@@ -1084,87 +1166,125 @@ class _CoverImageState extends State<CoverImage> {
   @override
   void didUpdateWidget(CoverImage old) {
     super.didUpdateWidget(old);
-    if (old.manga.coverUrl != widget.manga.coverUrl) _load();
+    // Globals may have flipped with a settings change even when this
+    // widget's own parameters are unchanged.
+    if (old.manga.coverUrl != widget.manga.coverUrl ||
+        _loadedHide != widget.hideEffective ||
+        _loadedDataSaver != widget.dataSaverEffective) {
+      _load();
+    }
   }
 
   void _load() {
+    _loadedHide = widget.hideEffective;
+    _loadedDataSaver = widget.dataSaverEffective;
     final url = widget.manga.coverUrl;
-    _future = url.isEmpty
+    _future = url.isEmpty || _loadedHide
         ? null
-        : appImageCache.fileFor(url, headers: widget.headers);
+        : appImageCache.fileFor(
+            url,
+            headers: widget.headers,
+            cacheOnly: _loadedDataSaver,
+          );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final t = context.soft;
+  /// Generated title cover: deterministic gradient from the title hash,
+  /// big title text and the PacMark. Used for hide-covers, missing
+  /// covers, data-saver cache misses and load errors alike.
+  Widget _generatedCover() {
     final manga = widget.manga;
-    Widget placeholder({bool error = false}) => Container(
+    const palettes = <(Color, Color)>[
+      (Color(0xFF1D2440), Color(0xFF2E3A6E)),
+      (Color(0xFF3A1030), Color(0xFF6E2E5A)),
+      (Color(0xFF0C2B1C), Color(0xFF1E5C3D)),
+      (Color(0xFF33140A), Color(0xFF7A3A14)),
+      (Color(0xFF101A33), Color(0xFF2456A6)),
+      (Color(0xFF2A0E12), Color(0xFF7A1E2B)),
+      (Color(0xFF1D1438), Color(0xFF4B2FBF)),
+      (Color(0xFF0A2A33), Color(0xFF146E7A)),
+    ];
+    var hash = 0;
+    for (final unit in manga.title.codeUnits) {
+      hash = (hash * 31 + unit) & 0x7fffffff;
+    }
+    final (from, to) = palettes[hash % palettes.length];
+    return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [t.navy, const Color(0xFF2E3A6E)],
+          colors: [from, to],
         ),
       ),
       child: LayoutBuilder(
-        builder: (context, constraints) => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: constraints.maxWidth < 76
-                ? Icon(
-                    error ? Icons.broken_image_outlined : Icons.image_outlined,
-                    color: Colors.white54,
-                    size: 22,
-                  )
-                : Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const PacMark(size: 30),
-                      const SizedBox(height: 8),
-                      Flexible(
-                        child: Text(
-                          manga.title,
-                          textAlign: TextAlign.center,
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 12.5,
-                            height: 1.4,
-                          ),
-                        ),
+        builder: (context, constraints) {
+          final w = constraints.maxWidth;
+          if (w < 64) {
+            return const Center(child: PacMark(size: 20));
+          }
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(10),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  PacMark(size: w > 150 ? 40 : 30),
+                  const SizedBox(height: 10),
+                  Flexible(
+                    child: Text(
+                      manga.title,
+                      textAlign: TextAlign.center,
+                      maxLines: 4,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: w > 150 ? 20 : (w > 100 ? 16 : 13),
+                        height: 1.4,
                       ),
-                    ],
+                    ),
                   ),
-          ),
-        ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final manga = widget.manga;
     Widget image;
-    if (manga.coverPath.isNotEmpty && File(manga.coverPath).existsSync()) {
+    if (widget.hideEffective) {
+      image = _generatedCover();
+    } else if (manga.coverPath.isNotEmpty &&
+        File(manga.coverPath).existsSync()) {
       image = Image.file(
         File(manga.coverPath),
         fit: BoxFit.cover,
         cacheWidth: 360,
-        errorBuilder: (_, _, _) => placeholder(error: true),
+        errorBuilder: (_, _, _) => _generatedCover(),
       );
     } else if (_future != null) {
       image = FutureBuilder<File>(
         future: _future,
         builder: (context, snap) {
-          if (snap.hasError) return placeholder(error: true);
-          if (!snap.hasData) return placeholder();
+          // Cache miss under data saver and load errors both land on
+          // the generated cover; loading shows it too (no spinner
+          // flash in grids).
+          if (snap.hasError || !snap.hasData) return _generatedCover();
           return Image.file(
             snap.data!,
             fit: BoxFit.cover,
             cacheWidth: 360,
-            errorBuilder: (_, _, _) => placeholder(error: true),
+            errorBuilder: (_, _, _) => _generatedCover(),
           );
         },
       );
     } else {
-      image = placeholder();
+      image = _generatedCover();
     }
     return ClipRRect(
       borderRadius: BorderRadius.circular(widget.radius),

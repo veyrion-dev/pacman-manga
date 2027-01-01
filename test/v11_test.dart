@@ -362,6 +362,33 @@ void main() {
       });
     }
 
+    // More/Settings rows are text rows below the fold (PacIcons
+    // replaced the Material icons): scroll the title into view
+    // inside its own screen, then tap it.
+    Future<void> tapRowIn(
+      WidgetTester tester,
+      Type screen,
+      String title,
+    ) async {
+      final finder = find.descendant(
+        of: find.byType(screen),
+        matching: find.text(title),
+      );
+      await tester.scrollUntilVisible(
+        finder,
+        300,
+        scrollable: find
+            .descendant(
+              of: find.byType(screen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
     testWidgets('profile header + stats donut + bundled sources (ar dark)', (
       tester,
     ) async {
@@ -393,14 +420,12 @@ void main() {
       expect(find.text('أحمد'), findsOneWidget);
       expect(find.textContaining('المستوى'), findsOneWidget);
       expect(find.text('انضم قبل سنة واحدة'), findsOneWidget);
-      expect(find.text('وقت القراءة'), findsOneWidget);
+      // Stat card label + the mini donut's centre label.
+      expect(find.text('وقت القراءة'), findsNWidgets(2));
       expect(find.text('فصل مقروء'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await capture(tester, key, 'profile-ar-dark');
-      await tester.ensureVisible(find.byIcon(Icons.bar_chart_rounded));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.byIcon(Icons.bar_chart_rounded));
-      await tester.pumpAndSettle();
+      await tapRowIn(tester, MoreScreen, 'الإحصائيات');
       expect(find.byType(StatsScreen), findsOneWidget);
       expect(find.byType(ReadingDonut), findsOneWidget);
       expect(find.text('ون بيس'), findsOneWidget);
@@ -439,15 +464,16 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       await tester.tap(find.text('المزيد').last);
       await tester.pump(const Duration(milliseconds: 500));
-      await tester.ensureVisible(find.byIcon(Icons.settings_rounded));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.byIcon(Icons.settings_rounded));
-      await tester.pumpAndSettle();
+      await tapRowIn(tester, MoreScreen, 'الإعدادات');
+      // Theme picker lives inside the Appearance section page.
+      await tapRowIn(tester, SettingsScreen, 'المظهر');
       await tester.scrollUntilVisible(find.text('ألوان الثيم'), 300);
       await tester.pumpAndSettle();
       for (final def in appThemes) {
         expect(find.text(def.nameAr), findsWidgets);
       }
+      await tester.scrollUntilVisible(find.text('كبسولة'), 300);
+      await tester.pumpAndSettle();
       expect(find.text('كبسولة'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await capture(tester, key, 'themes-ar-dark');

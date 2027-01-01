@@ -414,7 +414,45 @@ class AppSettings {
     this.removedBundledPkgs = const [],
     this.liquidGlass = true,
     this.glassQuality = 'auto',
-  });
+    this.amoledBlack = false,
+    this.reduceMotion = false,
+    this.haptics = true,
+    int libraryColumns = 0,
+    this.showUnreadBadge = true,
+    this.showDownloadBadge = true,
+    this.showProgressBar = true,
+    this.showContinueCard = true,
+    this.hideCovers = false,
+    String readerPageFit = 'screen',
+    int readerPreload = 3,
+    this.showPageNumber = true,
+    this.keepScreenAwake = false,
+    int keepAwakeMinutes = 0,
+    this.volumeKeys = false,
+    this.volumeKeysInvert = false,
+    double doubleTapZoom = 2.0,
+    Map<String, String>? perMangaDirection,
+    this.dataSaver = false,
+    int parallelDownloads = 1,
+    this.deleteAfterRead = false,
+    this.checkUpdateOnLaunch = false,
+  }) : libraryColumns = libraryColumns == 0 ? 0 : libraryColumns.clamp(2, 5),
+       readerPageFit =
+           const {
+             'screen',
+             'width',
+             'height',
+             'original',
+           }.contains(readerPageFit)
+           ? readerPageFit
+           : 'screen',
+       readerPreload = readerPreload.clamp(1, 3),
+       keepAwakeMinutes = keepAwakeMinutes.clamp(0, 240),
+       doubleTapZoom = doubleTapZoom.clamp(1.5, 4.0),
+       perMangaDirection = Map<String, String>.of(
+         perMangaDirection ?? const {},
+       ),
+       parallelDownloads = parallelDownloads.clamp(1, 4);
 
   /// auto | ar | en
   String language;
@@ -460,6 +498,68 @@ class AppSettings {
   /// auto | premium | standard | minimal
   String glassQuality;
 
+  /// Pure-black (#000000) base in dark mode.
+  bool amoledBlack;
+
+  /// Disable press-scale / decorative motion app-wide.
+  bool reduceMotion;
+
+  /// Light haptic feedback on taps.
+  bool haptics;
+
+  /// Library grid columns: 0 = auto (responsive), else 2–5.
+  int libraryColumns;
+  bool showUnreadBadge;
+  bool showDownloadBadge;
+
+  /// Reading-progress bar under manga titles in the library.
+  bool showProgressBar;
+
+  /// "Continue reading" card on the library screen.
+  bool showContinueCard;
+
+  /// Replace every cover with a generated title cover.
+  bool hideCovers;
+
+  /// Reader page fit: screen | width | height | original.
+  String readerPageFit;
+
+  /// Reader pages preloaded ahead (1–3).
+  int readerPreload;
+  bool showPageNumber;
+  bool keepScreenAwake;
+
+  /// Auto-release keep-awake after this many minutes (0 = until exit).
+  int keepAwakeMinutes;
+
+  /// Volume keys turn reader pages.
+  bool volumeKeys;
+  bool volumeKeysInvert;
+
+  /// Double-tap zoom target scale (1.5–4).
+  double doubleTapZoom;
+
+  /// Per-manga reader direction override: mangaId -> ReaderMode name.
+  Map<String, String> perMangaDirection;
+
+  /// Data saver: covers are cache-only (no cover network fetches) and
+  /// reader preload drops to 1. There is no connectivity plugin, so
+  /// this applies whenever the toggle is on, on any connection.
+  bool dataSaver;
+
+  /// Chapters downloading at once (1–4).
+  int parallelDownloads;
+
+  /// Delete a chapter's download after it is read.
+  bool deleteAfterRead;
+
+  /// Check the update manifest once after launch (notify only,
+  /// never auto-install).
+  bool checkUpdateOnLaunch;
+
+  /// Pages actually preloaded: data saver pins it to 1.
+  int get effectivePreload => dataSaver ? 1 : readerPreload.clamp(1, 3);
+
   Map<String, dynamic> toJson() => {
     'language': language,
     'themeMode': themeMode,
@@ -481,6 +581,33 @@ class AppSettings {
     'removedBundledPkgs': removedBundledPkgs,
     'liquidGlass': liquidGlass,
     'glassQuality': glassQuality,
+    'amoledBlack': amoledBlack,
+    'reduceMotion': reduceMotion,
+    'haptics': haptics,
+    // Clamped on the way out too: fields are mutated directly by the
+    // settings UI, so an out-of-range value must never persist.
+    'libraryColumns': libraryColumns == 0 ? 0 : libraryColumns.clamp(2, 5),
+    'showUnreadBadge': showUnreadBadge,
+    'showDownloadBadge': showDownloadBadge,
+    'showProgressBar': showProgressBar,
+    'showContinueCard': showContinueCard,
+    'hideCovers': hideCovers,
+    'readerPageFit':
+        const {'screen', 'width', 'height', 'original'}.contains(readerPageFit)
+        ? readerPageFit
+        : 'screen',
+    'readerPreload': readerPreload.clamp(1, 3),
+    'showPageNumber': showPageNumber,
+    'keepScreenAwake': keepScreenAwake,
+    'keepAwakeMinutes': keepAwakeMinutes.clamp(0, 240),
+    'volumeKeys': volumeKeys,
+    'volumeKeysInvert': volumeKeysInvert,
+    'doubleTapZoom': doubleTapZoom.clamp(1.5, 4.0),
+    'perMangaDirection': Map<String, String>.of(perMangaDirection),
+    'dataSaver': dataSaver,
+    'parallelDownloads': parallelDownloads.clamp(1, 4),
+    'deleteAfterRead': deleteAfterRead,
+    'checkUpdateOnLaunch': checkUpdateOnLaunch,
   };
 
   factory AppSettings.fromJson(Map<String, dynamic> j) => AppSettings(
@@ -524,6 +651,33 @@ class AppSettings {
         .toList(),
     liquidGlass: j['liquidGlass'] as bool? ?? true,
     glassQuality: j['glassQuality'] as String? ?? 'auto',
+    amoledBlack: j['amoledBlack'] as bool? ?? false,
+    reduceMotion: j['reduceMotion'] as bool? ?? false,
+    haptics: j['haptics'] as bool? ?? true,
+    libraryColumns: (j['libraryColumns'] as num?)?.toInt() ?? 0,
+    showUnreadBadge: j['showUnreadBadge'] as bool? ?? true,
+    showDownloadBadge: j['showDownloadBadge'] as bool? ?? true,
+    showProgressBar: j['showProgressBar'] as bool? ?? true,
+    showContinueCard: j['showContinueCard'] as bool? ?? true,
+    hideCovers: j['hideCovers'] as bool? ?? false,
+    readerPageFit: j['readerPageFit'] as String? ?? 'screen',
+    readerPreload: (j['readerPreload'] as num?)?.toInt() ?? 3,
+    showPageNumber: j['showPageNumber'] as bool? ?? true,
+    keepScreenAwake: j['keepScreenAwake'] as bool? ?? false,
+    keepAwakeMinutes: (j['keepAwakeMinutes'] as num?)?.toInt() ?? 0,
+    volumeKeys: j['volumeKeys'] as bool? ?? false,
+    volumeKeysInvert: j['volumeKeysInvert'] as bool? ?? false,
+    doubleTapZoom: (j['doubleTapZoom'] as num?)?.toDouble() ?? 2.0,
+    perMangaDirection: j['perMangaDirection'] is Map
+        ? {
+            for (final e in (j['perMangaDirection'] as Map).entries)
+              '${e.key}': '${e.value}',
+          }
+        : const {},
+    dataSaver: j['dataSaver'] as bool? ?? false,
+    parallelDownloads: (j['parallelDownloads'] as num?)?.toInt() ?? 1,
+    deleteAfterRead: j['deleteAfterRead'] as bool? ?? false,
+    checkUpdateOnLaunch: j['checkUpdateOnLaunch'] as bool? ?? false,
   );
 }
 

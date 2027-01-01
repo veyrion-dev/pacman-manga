@@ -33,11 +33,20 @@
 - **ملف شخصي محلي**: صورة وغلاف واسم عرض، مستوى وشارة رتبة، تاريخ
   الانضمام، ووقت القراءة والفصول المقروءة — دون أي حساب.
 - **إحصائيات** برسم دائري لوقت القراءة لكل عمل.
-- **واجهة Soft UI بزجاج سائل** على طريقة آيفون في كل منحنيات التطبيق
-  (قابل للإيقاف من الإعدادات)، **6 ثيمات ألوان** و**3 أشكال** (ناعم،
-  حاد، كبسولة)، وضع فاتح وداكن بتباين نص واضح، عربي RTL وإنجليزي LTR،
-  وشريط سفلي يحترم منطقة تنقّل النظام، ورسائل خطأ مفهومة بالعربية
-  والإنجليزية عند فشل الشبكة أو المصدر.
+- **واجهة زجاجية كبسولية** داكنة عميقة بأسطح شفافة وعناوين كبيرة
+  وأيقونات خطية مرسومة خصيصًا، مع زجاج سائل على طريقة آيفون (قابل
+  للإيقاف)، **6 ثيمات ألوان** و**3 أشكال** (ناعم، حاد، كبسولة)،
+  أسود AMOLED نقي اختياري، وضع فاتح وداكن بتباين نص واضح، عربي RTL
+  وإنجليزي LTR، وشريط سفلي عائم يحترم منطقة تنقّل النظام، ورسائل
+  خطأ مفهومة بالعربية والإنجليزية عند فشل الشبكة أو المصدر.
+- **إعدادات قابلة للبحث** بأقسام منظمة: أعمدة شبكة المكتبة وشاراتها
+  وبطاقة أكمل القراءة وإخفاء الأغلفة للخصوصية، ملاءمة صفحة القارئ
+  والتحميل المسبق (1–3) ورقم الصفحة وإبقاء الشاشة مضيئة وأزرار
+  الصوت للتقليب وتكبير النقر المزدوج واتجاه قراءة لكل مانجا، وضع
+  توفير البيانات (أغلفة من الكاش فقط وتحميل مسبق صفحة واحدة)،
+  تنزيلات متوازية وحذف الفصل بعد قراءته ومسح كاش الصور، تقليل
+  الحركة والاهتزاز اللمسي، وفحص تحديث التطبيق عند الفتح (تنبيه
+  فقط، التثبيت يدوي دائمًا).
 - **تحديثات داخل التطبيق**: فحص تلقائي لإصدارات جديدة، وتنزيل باتش
   صغير لكل معمارية (bsdiff) مع تحقق SHA-256 والتوقيع قبل
   التثبيت، ورجوع تلقائي للملف الكامل عند أي فشل. لا يُثبَّت أي تحديث
@@ -141,12 +150,21 @@ stay on your device.
 - **Local profile**: avatar, cover, display name, level with rank
   badge, joined date, reading time and chapters read — no account.
 - **Statistics** with a donut chart of reading time per title.
-- **Soft UI with iPhone-style Liquid Glass** on every app shape (can be
-  turned off in Settings), **6 colour themes** and **3 shape styles**
-  (soft, sharp, pill), light and dark with clear text contrast, Arabic
-  RTL and English LTR, a bottom bar that respects the system
-  navigation area, and friendly Arabic/English error messages when the
-  network or a source fails.
+- **Capsule glass interface**: deep near-black dark, translucent
+  surfaces, large titles and custom-drawn line icons, with iPhone-style
+  Liquid Glass (can be turned off), **6 colour themes** and **3 shape
+  styles** (soft, sharp, pill), optional pure-black AMOLED, light and
+  dark with clear text contrast, Arabic RTL and English LTR, a floating
+  bottom bar that respects the system navigation area, and friendly
+  Arabic/English error messages when the network or a source fails.
+- **Searchable settings** in organised sections: library grid columns,
+  badges, continue-reading card and hide-covers privacy mode; reader
+  page fit, preload (1–3), page number, keep-screen-awake, volume-key
+  page turns, double-tap zoom and per-manga reading direction; data
+  saver (cache-only covers, one-page preload), parallel downloads,
+  delete-chapter-after-read and image-cache clearing; reduce motion,
+  haptics, and check-for-app-update on launch (notify only, install is
+  always manual).
 - **In-app updates**: automatic checks for new releases, small
   per-architecture delta patches (bsdiff) with SHA-256 and
   signature verification before install, and automatic fallback to the

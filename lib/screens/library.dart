@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_scope.dart';
+import '../core/icons.dart';
 import '../core/models.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import 'common.dart';
+import 'reader.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
@@ -108,6 +110,158 @@ class _LibraryScreenState extends State<LibraryScreen> {
     );
   }
 
+  double? _progress(AppScope scope, String mangaId) {
+    if (!scope.controller.settings.showProgressBar) return null;
+    final chapters = scope.controller.chaptersFor(mangaId);
+    if (chapters.isEmpty) return null;
+    return chapters.where((c) => c.read).length / chapters.length;
+  }
+
+  Widget _glassBtn(
+    PacIconName icon, {
+    required String tooltip,
+    required VoidCallback? onTap,
+    bool filled = false,
+  }) {
+    final t = context.soft;
+    return Tooltip(
+      message: tooltip,
+      child: PressScale(
+        onTap: onTap,
+        child: SoftSurface(
+          radius: 999,
+          depth: 3,
+          padding: const EdgeInsets.all(14),
+          child: PacIcon(
+            icon,
+            size: 20,
+            color: filled ? t.accentInk : t.textPrimary,
+            filled: filled,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _continueCard(AppScope scope, S s) {
+    final controller = scope.controller;
+    HistoryEntry? entry;
+    for (final h in controller.history) {
+      if (controller.mangaById.containsKey(h.mangaId) &&
+          controller.chapterById.containsKey(h.chapterId)) {
+        entry = h;
+        break;
+      }
+    }
+    if (entry == null) return const SizedBox.shrink();
+    final manga = controller.mangaById[entry.mangaId]!;
+    final chapter = controller.chapterById[entry.chapterId]!;
+    final progress = _progress(scope, manga.id);
+    final t = context.soft;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
+      child: PressScale(
+        onTap: () => openManga(context, manga),
+        child: SoftSurface(
+          radius: 24,
+          depth: 4,
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 64,
+                height: 92,
+                child: CoverImage(manga: manga, radius: 16),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      s.continueReading,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                        color: t.accentInk,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      manga.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(
+                      chapter.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12.5, color: t.textSecondary),
+                    ),
+                    if (progress != null) ...[
+                      const SizedBox(height: 9),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(999),
+                              child: LinearProgressIndicator(
+                                value: progress,
+                                minHeight: 5,
+                                backgroundColor: t.inset,
+                                color: t.accent,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '${(progress * 100).round()}%',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                              color: t.accentInk,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(0, 44),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                ),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        ReaderScreen(mangaId: manga.id, chapterId: chapter.id),
+                  ),
+                ),
+                icon: PacIcon(
+                  PacIconName.play,
+                  size: 17,
+                  color: t.onAccent,
+                  filled: true,
+                ),
+                label: Text(s.t('تابع', 'Continue')),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
@@ -118,215 +272,398 @@ class _LibraryScreenState extends State<LibraryScreen> {
       builder: (context, _) {
         final items = _visible(scope);
         final selecting = _selected.isNotEmpty;
+        final settings = controller.settings;
         return Scaffold(
-          appBar: AppBar(
-            title: Text(
-              selecting
-                  ? s.t(
-                      '${_selected.length} محدد',
-                      '${_selected.length} selected',
-                    )
-                  : s.library,
-            ),
-            actions: selecting
-                ? [
-                    IconButton(
-                      icon: const Icon(Icons.label_outline_rounded),
-                      tooltip: s.categories,
-                      onPressed: () => _assignCategories(scope, s),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.delete_outline_rounded),
-                      tooltip: s.removeFromLibrary,
-                      onPressed: () {
-                        for (final id in _selected) {
-                          final manga = controller.mangaById[id];
-                          if (manga != null) {
-                            controller.setInLibrary(manga, false);
-                          }
-                        }
-                        setState(_selected.clear);
-                      },
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.close_rounded),
-                      tooltip: s.cancel,
-                      onPressed: () => setState(_selected.clear),
-                    ),
-                  ]
-                : [
-                    IconButton(
-                      icon: _checking
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.refresh_rounded),
-                      tooltip: s.checkForUpdates,
-                      onPressed: () => _checkUpdates(scope, s),
-                    ),
-                    IconButton(
-                      icon: Icon(
-                        controller.settings.libraryGrid
-                            ? Icons.view_list_rounded
-                            : Icons.grid_view_rounded,
+          body: SafeArea(
+            bottom: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 16, 6),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            selecting
+                                ? s.t(
+                                    '${_selected.length} محدد',
+                                    '${_selected.length} selected',
+                                  )
+                                : s.library,
+                            maxLines: 1,
+                            softWrap: false,
+                            style: const TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.w800,
+                              height: 1.2,
+                            ),
+                          ),
+                        ),
                       ),
-                      tooltip: s.t('تبديل العرض', 'Toggle view'),
-                      onPressed: () => controller.updateSettings(
-                        (st) => st.libraryGrid = !st.libraryGrid,
-                      ),
-                    ),
-                    PopupMenuButton<String>(
-                      icon: const Icon(Icons.sort_rounded),
-                      tooltip: s.sort,
-                      onSelected: (value) {
-                        if (value == 'unreadOnly') {
-                          setState(() => _unreadOnly = !_unreadOnly);
-                        } else if (value == 'completedOnly') {
-                          setState(() => _completedOnly = !_completedOnly);
-                        } else if (value == 'downloadedOnly') {
-                          controller.updateSettings(
-                            (st) => st.downloadedOnly = !st.downloadedOnly,
-                          );
-                        } else {
-                          controller.updateSettings(
-                            (st) => st.librarySort = LibrarySort.values
-                                .firstWhere((e) => e.name == value),
-                          );
-                        }
-                      },
-                      itemBuilder: (context) => [
-                        CheckedPopupMenuItem(
-                          value: 'title',
-                          checked:
-                              controller.settings.librarySort ==
-                              LibrarySort.title,
-                          child: Text(s.t('العنوان', 'Title')),
+                      if (selecting) ...[
+                        _glassBtn(
+                          PacIconName.layers,
+                          tooltip: s.categories,
+                          onTap: () => _assignCategories(scope, s),
                         ),
-                        CheckedPopupMenuItem(
-                          value: 'lastRead',
-                          checked:
-                              controller.settings.librarySort ==
-                              LibrarySort.lastRead,
-                          child: Text(s.t('آخر قراءة', 'Last read')),
+                        const SizedBox(width: 8),
+                        _glassBtn(
+                          PacIconName.trash,
+                          tooltip: s.removeFromLibrary,
+                          onTap: () {
+                            for (final id in _selected) {
+                              final manga = controller.mangaById[id];
+                              if (manga != null) {
+                                controller.setInLibrary(manga, false);
+                              }
+                            }
+                            setState(_selected.clear);
+                          },
                         ),
-                        CheckedPopupMenuItem(
-                          value: 'dateAdded',
-                          checked:
-                              controller.settings.librarySort ==
-                              LibrarySort.dateAdded,
-                          child: Text(s.t('تاريخ الإضافة', 'Date added')),
+                        const SizedBox(width: 8),
+                        _glassBtn(
+                          PacIconName.close,
+                          tooltip: s.cancel,
+                          onTap: () => setState(_selected.clear),
                         ),
-                        CheckedPopupMenuItem(
-                          value: 'unreadCount',
-                          checked:
-                              controller.settings.librarySort ==
-                              LibrarySort.unreadCount,
-                          child: Text(s.t('عدد غير المقروء', 'Unread count')),
+                      ] else ...[
+                        Tooltip(
+                          message: s.checkForUpdates,
+                          child: PressScale(
+                            onTap: () => _checkUpdates(scope, s),
+                            child: SoftSurface(
+                              radius: 999,
+                              depth: 3,
+                              padding: const EdgeInsets.all(14),
+                              child: _checking
+                                  ? const SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
+                                    )
+                                  : PacIcon(
+                                      PacIconName.refresh,
+                                      size: 20,
+                                      color: context.soft.textPrimary,
+                                    ),
+                            ),
+                          ),
                         ),
-                        const PopupMenuDivider(),
-                        CheckedPopupMenuItem(
-                          value: 'unreadOnly',
-                          checked: _unreadOnly,
-                          child: Text(s.t('غير المقروء فقط', 'Unread only')),
+                        const SizedBox(width: 8),
+                        _glassBtn(
+                          settings.libraryGrid
+                              ? PacIconName.list
+                              : PacIconName.grid,
+                          tooltip: s.t('تبديل العرض', 'Toggle view'),
+                          onTap: () => controller.updateSettings(
+                            (st) => st.libraryGrid = !st.libraryGrid,
+                          ),
                         ),
-                        CheckedPopupMenuItem(
-                          value: 'downloadedOnly',
-                          checked: controller.settings.downloadedOnly,
-                          child: Text(s.t('المنزّل فقط', 'Downloaded only')),
+                        const SizedBox(width: 8),
+                        PopupMenuButton<String>(
+                          tooltip: s.sort,
+                          onSelected: (value) {
+                            controller.updateSettings(
+                              (st) => st.librarySort = LibrarySort.values
+                                  .firstWhere((e) => e.name == value),
+                            );
+                          },
+                          itemBuilder: (context) => [
+                            for (final (value, ar, en) in const [
+                              ('title', 'العنوان', 'Title'),
+                              ('lastRead', 'آخر قراءة', 'Last read'),
+                              ('dateAdded', 'تاريخ الإضافة', 'Date added'),
+                              (
+                                'unreadCount',
+                                'عدد غير المقروء',
+                                'Unread count',
+                              ),
+                            ])
+                              CheckedPopupMenuItem(
+                                value: value,
+                                checked: settings.librarySort.name == value,
+                                child: Text(s.t(ar, en)),
+                              ),
+                          ],
+                          child: SoftSurface(
+                            radius: 999,
+                            depth: 3,
+                            padding: const EdgeInsets.all(14),
+                            child: PacIcon(
+                              PacIconName.sort,
+                              size: 20,
+                              color: context.soft.textPrimary,
+                            ),
+                          ),
                         ),
-                        CheckedPopupMenuItem(
-                          value: 'completedOnly',
-                          checked: _completedOnly,
-                          child: Text(s.t('المكتملة فقط', 'Completed only')),
+                        const SizedBox(width: 8),
+                        PopupMenuButton<String>(
+                          tooltip: s.filter,
+                          onSelected: (value) {
+                            if (value == 'unreadOnly') {
+                              setState(() => _unreadOnly = !_unreadOnly);
+                            } else if (value == 'completedOnly') {
+                              setState(() => _completedOnly = !_completedOnly);
+                            } else if (value == 'downloadedOnly') {
+                              controller.updateSettings(
+                                (st) => st.downloadedOnly = !st.downloadedOnly,
+                              );
+                            }
+                          },
+                          itemBuilder: (context) => [
+                            CheckedPopupMenuItem(
+                              value: 'unreadOnly',
+                              checked: _unreadOnly,
+                              child: Text(
+                                s.t('غير المقروء فقط', 'Unread only'),
+                              ),
+                            ),
+                            CheckedPopupMenuItem(
+                              value: 'downloadedOnly',
+                              checked: settings.downloadedOnly,
+                              child: Text(
+                                s.t('المنزّل فقط', 'Downloaded only'),
+                              ),
+                            ),
+                            CheckedPopupMenuItem(
+                              value: 'completedOnly',
+                              checked: _completedOnly,
+                              child: Text(
+                                s.t('المكتملة فقط', 'Completed only'),
+                              ),
+                            ),
+                          ],
+                          child: SoftSurface(
+                            radius: 999,
+                            depth: 3,
+                            padding: const EdgeInsets.all(14),
+                            child: PacIcon(
+                              PacIconName.filter,
+                              size: 20,
+                              color:
+                                  (_unreadOnly ||
+                                      _completedOnly ||
+                                      settings.downloadedOnly)
+                                  ? context.soft.accentInk
+                                  : context.soft.textPrimary,
+                              filled:
+                                  _unreadOnly ||
+                                  _completedOnly ||
+                                  settings.downloadedOnly,
+                            ),
+                          ),
                         ),
                       ],
-                    ),
-                  ],
-          ),
-          body: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                child: TextField(
-                  onChanged: (v) => setState(() => _query = v),
-                  decoration: InputDecoration(
-                    hintText: s.searchHint,
-                    prefixIcon: const Icon(Icons.search_rounded),
+                    ],
                   ),
                 ),
-              ),
-              SizedBox(
-                height: 44,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  children: [
-                    _categoryChip(s.all, null, s),
-                    _categoryChip(s.defaultCategory, '', s),
-                    for (final cat in controller.categories)
-                      _categoryChip(cat.name, cat.id, s),
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(start: 4),
-                      child: ActionChip(
-                        avatar: const Icon(Icons.tune_rounded, size: 17),
-                        label: Text(s.t('إدارة', 'Manage')),
-                        onPressed: () => _manageCategories(scope, s),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+                  child: TextField(
+                    onChanged: (v) => setState(() => _query = v),
+                    decoration: InputDecoration(
+                      hintText: s.searchHint,
+                      prefixIcon: Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          start: 16,
+                          end: 8,
+                        ),
+                        child: PacIcon(
+                          PacIconName.search,
+                          size: 20,
+                          color: context.soft.accentInk,
+                        ),
+                      ),
+                      prefixIconConstraints: const BoxConstraints(),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(999),
+                        borderSide: BorderSide.none,
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(999),
+                        borderSide: BorderSide.none,
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(999),
+                        borderSide: BorderSide(
+                          color: context.soft.accentInk,
+                          width: 1.6,
+                        ),
                       ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
-              Expanded(
-                child: items.isEmpty
-                    ? EmptyState(
-                        icon: Icons.collections_bookmark_outlined,
-                        message: controller.libraryManga.isEmpty
-                            ? s.emptyLibrary
-                            : s.noResults,
-                      )
-                    : controller.settings.libraryGrid
-                    ? MangaGrid(
-                        children: [
-                          for (final manga in items)
-                            MangaCard(
-                              manga: manga,
-                              unread: controller.unreadCount(manga.id),
-                              downloaded: controller.downloadedCount(manga.id),
-                              selected: _selected.contains(manga.id),
-                              onTap: selecting
-                                  ? () => _toggleSelect(manga.id)
-                                  : null,
-                              onLongPress: () => _toggleSelect(manga.id),
-                            ),
-                        ],
-                      )
-                    : ListView(
-                        padding: EdgeInsets.only(
-                          top: 6,
-                          bottom: bottomBarClearance(context),
-                        ),
-                        children: [
-                          for (final manga in items)
-                            MangaListTile(
-                              manga: manga,
-                              subtitle: statusLabel(s, manga.status),
-                              unread: controller.unreadCount(manga.id),
-                              downloaded: controller.downloadedCount(manga.id),
-                              selected: _selected.contains(manga.id),
-                              onTap: selecting
-                                  ? () => _toggleSelect(manga.id)
-                                  : null,
-                              onLongPress: () => _toggleSelect(manga.id),
-                            ),
-                        ],
+                SizedBox(
+                  height: 42,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    children: [
+                      _categoryChip(
+                        s.all,
+                        null,
+                        controller.libraryManga.length,
                       ),
-              ),
-            ],
+                      _categoryChip(
+                        s.defaultCategory,
+                        '',
+                        controller.libraryManga
+                            .where((m) => m.categoryIds.isEmpty)
+                            .length,
+                      ),
+                      for (final cat in controller.categories)
+                        _categoryChip(
+                          cat.name,
+                          cat.id,
+                          controller.libraryManga
+                              .where((m) => m.categoryIds.contains(cat.id))
+                              .length,
+                        ),
+                      _capsule(
+                        label: s.t('إدارة', 'Manage'),
+                        icon: PacIconName.filter,
+                        selected: false,
+                        onTap: () => _manageCategories(scope, s),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                if (settings.showContinueCard &&
+                    !selecting &&
+                    _query.trim().isEmpty)
+                  _continueCard(scope, s),
+                Expanded(
+                  child: items.isEmpty
+                      ? EmptyState(
+                          icon: Icons.collections_bookmark_outlined,
+                          message: controller.libraryManga.isEmpty
+                              ? s.emptyLibrary
+                              : s.noResults,
+                        )
+                      : settings.libraryGrid
+                      ? MangaGrid(
+                          children: [
+                            for (final manga in items)
+                              MangaCard(
+                                manga: manga,
+                                unread: settings.showUnreadBadge
+                                    ? controller.unreadCount(manga.id)
+                                    : 0,
+                                downloaded: settings.showDownloadBadge
+                                    ? controller.downloadedCount(manga.id)
+                                    : 0,
+                                progress: _progress(scope, manga.id),
+                                selected: _selected.contains(manga.id),
+                                onTap: selecting
+                                    ? () => _toggleSelect(manga.id)
+                                    : null,
+                                onLongPress: () => _toggleSelect(manga.id),
+                              ),
+                          ],
+                        )
+                      : ListView(
+                          padding: EdgeInsets.only(
+                            top: 2,
+                            bottom: bottomBarClearance(context),
+                          ),
+                          children: [
+                            for (final manga in items)
+                              MangaListTile(
+                                manga: manga,
+                                subtitle: statusLabel(s, manga.status),
+                                unread: settings.showUnreadBadge
+                                    ? controller.unreadCount(manga.id)
+                                    : 0,
+                                downloaded: settings.showDownloadBadge
+                                    ? controller.downloadedCount(manga.id)
+                                    : 0,
+                                progress: _progress(scope, manga.id),
+                                selected: _selected.contains(manga.id),
+                                onTap: selecting
+                                    ? () => _toggleSelect(manga.id)
+                                    : null,
+                                onLongPress: () => _toggleSelect(manga.id),
+                              ),
+                          ],
+                        ),
+                ),
+              ],
+            ),
           ),
         );
       },
+    );
+  }
+
+  Widget _capsule({
+    required String label,
+    PacIconName? icon,
+    int? count,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    final t = context.soft;
+    final fg = selected ? t.onAccent : t.textPrimary;
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: 8),
+      child: PressScale(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          decoration: BoxDecoration(
+            color: selected ? t.accent : t.base,
+            borderRadius: BorderRadius.circular(999),
+            boxShadow: selected ? const [] : t.raised(2.5),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[
+                PacIcon(icon, size: 16, color: fg),
+                const SizedBox(width: 6),
+              ],
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w800,
+                  color: fg,
+                ),
+              ),
+              if (count != null) ...[
+                const SizedBox(width: 7),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 1,
+                  ),
+                  decoration: BoxDecoration(
+                    color: selected
+                        ? t.onAccent.withValues(alpha: 0.16)
+                        : t.inset,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    '$count',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w800,
+                      color: selected ? t.onAccent : t.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -334,17 +671,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
     _selected.contains(id) ? _selected.remove(id) : _selected.add(id);
   });
 
-  Widget _categoryChip(String label, String? id, S s) {
-    final selected = _categoryId == id;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 8),
-      child: ChoiceChip(
-        label: Text(label),
-        selected: selected,
-        onSelected: (_) => setState(() => _categoryId = id),
-      ),
-    );
-  }
+  Widget _categoryChip(String label, String? id, int count) => _capsule(
+    label: label,
+    count: count,
+    selected: _categoryId == id,
+    onTap: () => setState(() => _categoryId = id),
+  );
 
   Future<void> _assignCategories(AppScope scope, S s) async {
     final controller = scope.controller;
@@ -415,8 +747,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 Text(
                   s.categories,
                   style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -438,7 +770,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       for (final cat in controller.categories)
                         ListTile(
                           key: ValueKey(cat.id),
-                          leading: const Icon(Icons.label_outline_rounded),
+                          leading: PacIcon(
+                            PacIconName.layers,
+                            size: 20,
+                            color: context.soft.accentInk,
+                          ),
                           title: Text(cat.name),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -458,7 +794,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                 },
                               ),
                               IconButton(
-                                icon: const Icon(Icons.delete_outline_rounded),
+                                icon: PacIcon(
+                                  PacIconName.trash,
+                                  size: 20,
+                                  color: context.soft.textPrimary,
+                                ),
                                 tooltip: s.delete,
                                 onPressed: () {
                                   controller.deleteCategory(cat.id);
@@ -477,7 +817,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 ),
                 const SizedBox(height: 14),
                 FilledButton.icon(
-                  icon: const Icon(Icons.add_rounded),
+                  icon: PacIcon(
+                    PacIconName.plus,
+                    size: 19,
+                    color: context.soft.onAccent,
+                  ),
                   label: Text(s.t('تصنيف جديد', 'New category')),
                   onPressed: () async {
                     final name = await _promptName(s);

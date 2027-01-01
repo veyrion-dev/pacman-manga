@@ -320,6 +320,29 @@ void main() {
     });
   }
 
+  // More/Settings rows are text rows (PacIcons replaced the Material
+  // icons) and sit below the fold in a lazy ListView: scroll the row
+  // into view inside its own screen, then tap its title.
+  Future<void> tapRowIn(WidgetTester tester, Type screen, String title) async {
+    final finder = find.descendant(
+      of: find.byType(screen),
+      matching: find.text(title),
+    );
+    await tester.scrollUntilVisible(
+      finder,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byType(screen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
   for (final language in ['ar', 'en']) {
     testWidgets('library renders in $language', (tester) async {
       final key = GlobalKey();
@@ -353,6 +376,18 @@ void main() {
       await tester.tap(find.byType(MangaCard).first);
       await tester.pumpAndSettle();
       expect(find.byType(MangaDetailsScreen), findsOneWidget);
+      // Chapter list sits below the fold; scroll it into the viewport.
+      await tester.scrollUntilVisible(
+        find.text('Chapter 3'),
+        300,
+        scrollable: find
+            .descendant(
+              of: find.byType(MangaDetailsScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
       expect(find.text('Chapter 3'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await capture(tester, key, 'details-$language');
@@ -364,7 +399,9 @@ void main() {
       await tester.tap(find.byType(MangaCard).first);
       await tester.pumpAndSettle();
       await tester.tap(
-        find.text(language == 'ar' ? 'ابدأ القراءة' : 'Start reading'),
+        find.textContaining(
+          language == 'ar' ? 'ابدأ القراءة' : 'Start reading',
+        ),
       );
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 100));
@@ -378,7 +415,10 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(find.byType(ReaderScreen), findsOneWidget);
-      expect(find.textContaining('/ 5'), findsOneWidget);
+      expect(
+        find.text(language == 'ar' ? 'صفحة 1 من 5' : 'Page 1 of 5'),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
       await capture(tester, key, 'reader-$language');
     });
@@ -388,13 +428,20 @@ void main() {
       await pumpApp(tester, language: language, boundaryKey: key);
       await tester.tap(find.text(language == 'ar' ? 'المزيد' : 'More').last);
       await tester.pump(const Duration(milliseconds: 500));
-      await tester.ensureVisible(find.byIcon(Icons.settings_rounded));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.byIcon(Icons.settings_rounded));
-      await tester.pumpAndSettle();
+      await tapRowIn(
+        tester,
+        MoreScreen,
+        language == 'ar' ? 'الإعدادات' : 'Settings',
+      );
       expect(find.byType(SettingsScreen), findsOneWidget);
       expect(tester.takeException(), isNull);
       await capture(tester, key, 'settings-$language');
+      // Check-for-updates lives inside the Updates section page.
+      await tapRowIn(
+        tester,
+        SettingsScreen,
+        language == 'ar' ? 'التحديثات' : 'Updates',
+      );
       await tester.scrollUntilVisible(
         find.text(
           language == 'ar' ? 'التحقق من التحديثات' : 'Check for updates',
@@ -433,26 +480,29 @@ void main() {
       }
       expect(find.byType(ProfileHeader), findsOneWidget);
       await capture(tester, key, 'more-$language');
-      await tester.ensureVisible(find.byIcon(Icons.download_rounded));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.byIcon(Icons.download_rounded));
-      await tester.pumpAndSettle();
+      await tapRowIn(
+        tester,
+        MoreScreen,
+        language == 'ar' ? 'التنزيلات' : 'Downloads',
+      );
       expect(find.byType(DownloadsScreen), findsOneWidget);
       await capture(tester, key, 'downloads-$language');
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byIcon(Icons.bar_chart_rounded));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.byIcon(Icons.bar_chart_rounded));
-      await tester.pumpAndSettle();
+      await tapRowIn(
+        tester,
+        MoreScreen,
+        language == 'ar' ? 'الإحصائيات' : 'Statistics',
+      );
       expect(find.byType(StatsScreen), findsOneWidget);
       await capture(tester, key, 'stats-$language');
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byIcon(Icons.info_outline_rounded));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.byIcon(Icons.info_outline_rounded));
-      await tester.pumpAndSettle();
+      await tapRowIn(
+        tester,
+        MoreScreen,
+        language == 'ar' ? 'حول التطبيق' : 'About',
+      );
       expect(find.byType(AboutScreen), findsOneWidget);
       expect(tester.takeException(), isNull);
       await capture(tester, key, 'about-$language');
@@ -502,10 +552,7 @@ void main() {
     await capture(tester, key, 'browse-dark-ar');
     await tester.tap(find.text('المزيد').last);
     await tester.pump(const Duration(milliseconds: 500));
-    await tester.ensureVisible(find.byIcon(Icons.settings_rounded));
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.byIcon(Icons.settings_rounded));
-    await tester.pumpAndSettle();
+    await tapRowIn(tester, MoreScreen, 'الإعدادات');
     expect(find.byType(SettingsScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
     await capture(tester, key, 'settings-dark-ar');

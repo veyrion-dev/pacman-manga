@@ -21,6 +21,8 @@ class DownloadTask {
   int pagesDone = 0;
   int pagesTotal = 0;
   String error = '';
+  bool _pauseRequested = false;
+  bool _cancelRequested = false;
 
   String get id => chapter.id;
   double get progress =>
@@ -31,23 +33,38 @@ class DownloadTask {
 ///
 /// Pages land in `root/downloads/<manga>/<chapter>/NNN.<ext>` with a
 /// meta.json; partial downloads keep finished pages so resume continues
-/// where it stopped. One chapter downloads at a time (upstream default
-/// behaviour for a single source), the rest wait in the queue.
+/// where it stopped. Up to `settings.parallelDownloads` chapters (1–4,
+/// default 1) download at once; the rest wait in the queue. Pause and
+/// cancel are per task, so parallel tasks never disturb each other.
 class DownloadManager extends ChangeNotifier {
   DownloadManager({
     required this.controller,
     required this.root,
     http.Client? client,
-  }) : _client = client ?? http.Client();
+  }) : _client = client ?? http.Client() {
+    // Raising the parallel cap in Settings starts queued chapters
+    // immediately instead of waiting for the next enqueue.
+    controller.addListener(_pump);
+  }
 
   final AppController controller;
   final Directory root;
   final http.Client _client;
 
   final List<DownloadTask> tasks = [];
-  DownloadTask? _active;
-  bool _pauseRequested = false;
-  bool _cancelRequested = false;
+  final Set<DownloadTask> _active = {};
+
+  /// Chapters downloading right now.
+  int get activeCount => _active.length;
+
+  /// Current parallel cap from settings (clamped 1–4).
+  int get maxParallel => controller.settings.parallelDownloads.clamp(1, 4);
+
+  @override
+  void dispose() {
+    controller.removeListener(_pump);
+    super.dispose();
+  }
 
   Directory get _downloadsDir => Directory('${root.path}/downloads');
 
@@ -69,14 +86,14 @@ class DownloadManager extends ChangeNotifier {
     if (chapter.downloaded || isQueued(chapter.id)) return;
     tasks.add(DownloadTask(manga: manga, chapter: chapter));
     notifyListeners();
-    unawaited(_pump());
+    _pump();
   }
 
   void pause(String chapterId) {
     final task = taskFor(chapterId);
     if (task == null) return;
-    if (identical(task, _active)) {
-      _pauseRequested = true;
+    if (_active.contains(task)) {
+      task._pauseRequested = true;
     } else {
       task.status = DownloadStatus.paused;
       notifyListeners();
@@ -91,7 +108,7 @@ class DownloadManager extends ChangeNotifier {
       task.status = DownloadStatus.queued;
       task.error = '';
       notifyListeners();
-      unawaited(_pump());
+      _pump();
     }
   }
 
@@ -100,8 +117,8 @@ class DownloadManager extends ChangeNotifier {
   Future<void> cancel(String chapterId) async {
     final task = taskFor(chapterId);
     if (task == null) return;
-    if (identical(task, _active)) {
-      _cancelRequested = true;
+    if (_active.contains(task)) {
+      task._cancelRequested = true;
       return;
     }
     tasks.remove(task);
@@ -114,38 +131,48 @@ class DownloadManager extends ChangeNotifier {
     if (await dir.exists()) await dir.delete(recursive: true);
   }
 
-  Future<void> _pump() async {
-    if (_active != null) return;
-    DownloadTask? next;
-    for (final t in tasks) {
-      if (t.status == DownloadStatus.queued) {
-        next = t;
-        break;
+  /// Starts queued chapters until the parallel cap is reached.
+  /// Synchronous slot reservation: a task counts as active before its
+  /// first await, so the cap can never be overshot.
+  void _pump() {
+    var started = false;
+    while (_active.length < maxParallel) {
+      DownloadTask? next;
+      for (final t in tasks) {
+        if (t.status == DownloadStatus.queued && !_active.contains(t)) {
+          next = t;
+          break;
+        }
       }
+      if (next == null) break;
+      _active.add(next);
+      next._pauseRequested = false;
+      next._cancelRequested = false;
+      next.status = DownloadStatus.downloading;
+      next.error = '';
+      started = true;
+      unawaited(_runTask(next));
     }
-    if (next == null) return;
-    _active = next;
-    _pauseRequested = false;
-    _cancelRequested = false;
-    next.status = DownloadStatus.downloading;
-    next.error = '';
-    notifyListeners();
+    if (started) notifyListeners();
+  }
+
+  Future<void> _runTask(DownloadTask task) async {
     try {
-      await _download(next);
+      await _download(task);
     } catch (e) {
-      if (_cancelRequested) {
-        tasks.remove(next);
-        await _deletePartial(next);
-      } else if (_pauseRequested) {
-        next.status = DownloadStatus.paused;
+      if (task._cancelRequested) {
+        tasks.remove(task);
+        await _deletePartial(task);
+      } else if (task._pauseRequested) {
+        task.status = DownloadStatus.paused;
       } else {
-        next.status = DownloadStatus.failed;
-        next.error = e is SourceException ? e.detail : '$e';
+        task.status = DownloadStatus.failed;
+        task.error = e is SourceException ? e.detail : '$e';
       }
     } finally {
-      _active = null;
+      _active.remove(task);
       notifyListeners();
-      unawaited(_pump());
+      _pump();
     }
   }
 
@@ -178,7 +205,7 @@ class DownloadManager extends ChangeNotifier {
     );
     task.pagesDone = 0;
     for (final page in pages) {
-      if (_pauseRequested || _cancelRequested) {
+      if (task._pauseRequested || task._cancelRequested) {
         throw const SourceException(SourceErrorKind.unknown, 'interrupted');
       }
       final ext = _extensionFor(page);
@@ -267,6 +294,23 @@ class DownloadManager extends ChangeNotifier {
     chapter.downloaded = false;
     controller.touch();
     notifyListeners();
+  }
+
+  /// Public name for delete-after-read (reader calls this when
+  /// `settings.deleteAfterRead` is on and a chapter finishes).
+  Future<void> deleteChapterDownload(MangaItem manga, ChapterItem chapter) =>
+      deleteDownload(manga, chapter);
+
+  /// Total bytes used by chapter downloads only (excludes local
+  /// imports; see [storageUsageBytes] for the combined figure).
+  Future<int> downloadsSizeBytes() async {
+    final dir = _downloadsDir;
+    if (!await dir.exists()) return 0;
+    var total = 0;
+    await for (final entity in dir.list(recursive: true)) {
+      if (entity is File) total += await entity.length();
+    }
+    return total;
   }
 
   /// Total bytes used by downloads + local imports.
