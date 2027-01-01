@@ -1,7 +1,7 @@
 name: pacman_manga
 description: "noun Manga | ناون مانجا — قارئ مانجا بفلاتر: مكتبة وقارئ ومصادر عربية وإنجليزية وتنزيلات ونسخ احتياطي."
 publish_to: 'none'
-version: 1.5.0+8
+version: 1.6.0+9
 
 environment:
   sdk: ^3.14.4
@@ -23,6 +23,9 @@ dependencies:
   crypto: ^3.0.7
   ffi: ^2.2.0
   liquid_glass_widgets: 1.35.0
+  just_audio: ^0.10.6
+  audio_service: ^0.18.19
+  flutter_secure_storage: ^11.2.0
 
 dev_dependencies:
   flutter_test:

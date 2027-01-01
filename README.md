@@ -55,6 +55,18 @@
   صغير لكل معمارية (bsdiff) مع تحقق SHA-256 والتوقيع قبل
   التثبيت، ورجوع تلقائي للملف الكامل عند أي فشل. لا يُثبَّت أي تحديث
   دون تأكيدك في مثبّت النظام.
+- **كتب صوتية** (قسم مستقل في «تصفح» و«المكتبة»: مانجا | كتب صوتية | روايات قادمة، دون خلط بين الأنواع؛ وأيضًا من «المزيد»): كتالوج
+  Archive.org بفلتر لغة حقيقي (عربي/إنجليزي/الكل) وبحث بالعنوان، وبحث
+  LibriVox كمصدر ثانٍ موسوم، وبودكاست برابط RSS تضيفه بنفسك، وملفات
+  صوتية من جهازك. مشغّل كامل: تشغيل في الخلفية مع إشعار وسائط، شريط
+  تقدّم، ‎-15/+30 ثانية، سرعة 0.5–2×، مؤقت نوم، قائمة فصول، تنزيل
+  الفصول للاستماع دون اتصال (يفضّل نسخة 64kb الصغيرة)، حفظ موضع
+  الاستماع لكل كتاب وقسم «أكمل الاستماع» بنسبة تقدّم، وحفظ الكتاب في مكتبة الكتب الصوتية وتشغيله منها مباشرة، ومشغّل مصغّر فوق
+  الشريط السفلي، ولون مميز من غلاف الكتاب. **مصادر بحساب**: عرب كاست
+  من موقعه الرسمي داخل التطبيق مع نافذة حفظ بيانات دخول مشفّرة على
+  جهازك فقط، وStorytel وAudible واقرأ لي روابط لمشغّلاتها الرسمية
+  فقط — منصات محمية (DRM) لا ينزّل التطبيق منها شيئًا ولا يتجاوز
+  حمايتها. إثبات المصادر في `docs/audio-sources-proof.md`.
 - **نواة راست**: تطبيق باتشات التحديث وحساب SHA-256 يعملان بنواة
   راست أصلية (`rust/pacman_core`) أسرع من دارت، مع رجوع تلقائي
   لدارت عند غيابها. المصادر والأغلفة لا تتأثر بها (شبكة وإضافات).
@@ -75,7 +87,7 @@
 - لا حساب، لا إعلانات، لا تتبع.
 - المكتبة والتقدم والإعدادات والتنزيلات على جهازك فقط، ولا تغادره إلا
   إذا صدّرت نسخة احتياطية بنفسك.
-- الاتصالات الشبكية تكون مع مواقع المصادر التي تفتحها، ومستودع
+- الاتصالات الشبكية تكون مع مواقع المصادر التي تفتحها، وArchive.org وLibriVox وروابط البودكاست عند استخدام الكتب الصوتية، ومستودع
   الإضافات عند تصفح الإضافات، وصفحة إصدارات هذا المستودع عند فحص
   التحديثات.
 
@@ -176,6 +188,20 @@ stay on your device.
   signature verification before install, and automatic fallback to the
   full APK on any failure. Nothing installs without your confirmation
   in the system installer.
+- **Audiobooks** (its own section in Browse and Library: Manga | Audiobooks | Novels coming, types never mix; also from More):
+  an Archive.org catalogue with a real language filter
+  (Arabic/English/all) and title search, LibriVox title search as a
+  labelled secondary source, podcasts by RSS link you add, and audio
+  files from your device. Full player: background playback with a
+  media notification, seek bar, -15/+30s, 0.5-2x speed, sleep timer,
+  chapter list, chapter downloads for offline listening (preferring
+  the small 64kb file), saved position per book with a Continue
+  listening section and progress %, save-to-library with direct play from the audiobook library, a mini-player above the bottom
+  bar, and a cover-colour accent. **Account sources**: Arabcast via
+  its official site in-app with a credential window encrypted on your
+  device only; Storytel, Audible and Iqraaly are links to their
+  official players only - DRM platforms the app downloads nothing
+  from and does not bypass. Source proof: `docs/audio-sources-proof.md`.
 - **Rust core**: update-patch application and SHA-256 run in a native
   Rust core (`rust/pacman_core`), faster than Dart, with automatic
   Dart fallback if it is missing. Sources and covers are unaffected
@@ -197,7 +223,7 @@ Later updates arrive inside the app. Requires Android 8.0 or newer.
 - No account, no ads, no tracking.
 - Library, progress, settings, and downloads live only on your device
   and leave it only if you export a backup yourself.
-- Network connections go to the source sites you open, the extension
+- Network connections go to the source sites you open, Archive.org, LibriVox and your podcast feeds when you use audiobooks, the extension
   repository when you browse extensions, and this repository's releases
   when checking for updates.
 

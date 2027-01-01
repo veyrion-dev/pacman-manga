@@ -19,6 +19,7 @@ import '../services/app_update.dart';
 import '../services/downloads.dart';
 import '../services/image_cache.dart';
 import '../services/rust_core.dart';
+import 'audiobooks.dart';
 import 'common.dart';
 import 'reader.dart';
 import 'update_card.dart';
@@ -147,6 +148,17 @@ class MoreScreen extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
+                      _groupRow(
+                        context,
+                        icon: PacIconName.headphones,
+                        title: s.audiobooks,
+                        subtitle: s.audiobooksSubtitle,
+                        badge: controller.continueListening.isEmpty
+                            ? null
+                            : '${controller.continueListening.length}',
+                        onTap: () => _push(context, const AudiobooksScreen()),
+                      ),
+                      _divider(context),
                       _groupRow(
                         context,
                         icon: PacIconName.download,

@@ -10,7 +10,7 @@ import android.provider.Settings
 import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.core.content.FileProvider
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
@@ -24,7 +24,10 @@ import java.util.concurrent.Executors
  * installer intent. Same pattern as Sahabti. Nothing installs
  * silently; the system installer always asks Ahmed to confirm.
  */
-class MainActivity : FlutterActivity() {
+// AudioServiceActivity (audio_service) links this activity to the
+// shared FlutterEngine that the background audio service runs in;
+// it is a FlutterActivity subclass, so the bridges below are unchanged.
+class MainActivity : AudioServiceActivity() {
 
     private val patchExecutor = Executors.newSingleThreadExecutor()
 

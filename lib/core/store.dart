@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'audio_models.dart';
 import 'models.dart';
 import 'profile.dart';
 import 'source.dart';
@@ -86,6 +87,15 @@ class AppController extends ChangeNotifier {
   /// Persisted reading time per manga id, in seconds (reader sessions).
   final Map<String, int> readingSecondsByManga = {};
 
+  /// Audiobooks (v1.6.0): known/saved books, saved listening position
+  /// per book, user podcast feeds, downloaded chapter paths
+  /// (`<bookId>|<chapterId>` -> local file). Account credentials are
+  /// NEVER stored here; they live in flutter_secure_storage only.
+  final Map<String, AudioBook> audioBooks = {};
+  final Map<String, AudioProgress> audioProgress = {};
+  final List<PodcastFeed> podcastFeeds = [];
+  final Map<String, String> audioDownloads = {};
+
   /// Bundled dated source-health verdicts (broken / blocked-here).
   SourceHealth sourceHealth = SourceHealth.empty;
 
@@ -124,6 +134,10 @@ class AppController extends ChangeNotifier {
     extensionRepos.clear();
     installedExtensions.clear();
     readingSecondsByManga.clear();
+    audioBooks.clear();
+    audioProgress.clear();
+    podcastFeeds.clear();
+    audioDownloads.clear();
     profile = UserProfile(joinedAt: DateTime.now().millisecondsSinceEpoch);
     settings = AppSettings();
     loadError = null;
@@ -143,6 +157,10 @@ class AppController extends ChangeNotifier {
     'settings': settings.toJson(),
     'profile': profile.toJson(),
     'readingSecondsByManga': readingSecondsByManga,
+    'audioBooks': audioBooks.values.map((b) => b.toJson()).toList(),
+    'audioProgress': audioProgress.values.map((p) => p.toJson()).toList(),
+    'podcastFeeds': podcastFeeds.map((f) => f.toJson()).toList(),
+    'audioDownloads': audioDownloads,
   };
 
   /// Throws [StoreCorruptException] on invalid data without mutating state
@@ -175,6 +193,20 @@ class AppController extends ChangeNotifier {
     final parsedProfile = rawProfile is Map
         ? UserProfile.fromJson(Map<String, dynamic>.from(rawProfile))
         : UserProfile();
+    final parsedAudioBooks = rows('audioBooks')
+        .map(AudioBook.fromJson)
+        .toList();
+    final parsedAudioProgress = rows('audioProgress')
+        .map(AudioProgress.fromJson)
+        .toList();
+    final parsedPodcastFeeds = rows('podcastFeeds')
+        .map(PodcastFeed.fromJson)
+        .toList();
+    final rawAudioDownloads = data['audioDownloads'];
+    final parsedAudioDownloads = <String, String>{
+      if (rawAudioDownloads is Map)
+        for (final e in rawAudioDownloads.entries) '${e.key}': '${e.value}',
+    };
     final rawReading = data['readingSecondsByManga'];
     final parsedReading = <String, int>{
       if (rawReading is Map)
@@ -216,6 +248,25 @@ class AppController extends ChangeNotifier {
     readingSecondsByManga
       ..clear()
       ..addAll(parsedReading);
+    audioBooks
+      ..clear()
+      ..addEntries(parsedAudioBooks.map((b) => MapEntry(b.id, b)));
+    audioProgress
+      ..clear()
+      ..addEntries(parsedAudioProgress.map((p) => MapEntry(p.bookId, p)));
+    podcastFeeds
+      ..clear()
+      ..addAll(parsedPodcastFeeds);
+    audioDownloads
+      ..clear()
+      ..addAll(parsedAudioDownloads);
+    // Re-attach downloaded chapter paths to their chapters.
+    for (final book in audioBooks.values) {
+      for (final chapter in book.chapters) {
+        final path = audioDownloads['${book.id}|${chapter.id}'];
+        if (path != null && path.isNotEmpty) chapter.localPath = path;
+      }
+    }
   }
 
   Future<void> _persist() async {
@@ -537,6 +588,126 @@ class AppController extends ChangeNotifier {
   }
 
   void touch() => _changed();
+
+  // ---- Audiobooks (v1.6.0) --------------------------------------------------
+
+  /// Inserts or merges a book, keeping saved flag, known chapters and
+  /// downloaded paths when the fresh copy is thinner.
+  AudioBook upsertAudioBook(AudioBook book, {bool notify = true}) {
+    final existing = audioBooks[book.id];
+    if (existing == null) {
+      audioBooks[book.id] = book;
+      if (notify) _changed();
+      return book;
+    }
+    existing
+      ..title = book.title.isNotEmpty ? book.title : existing.title
+      ..author = book.author.isNotEmpty ? book.author : existing.author
+      ..narrator = book.narrator.isNotEmpty ? book.narrator : existing.narrator
+      ..description = book.description.isNotEmpty
+          ? book.description
+          : existing.description
+      ..coverUrl = book.coverUrl.isNotEmpty ? book.coverUrl : existing.coverUrl
+      ..language = book.language.isNotEmpty ? book.language : existing.language
+      ..sourceLabel = book.sourceLabel.isNotEmpty
+          ? book.sourceLabel
+          : existing.sourceLabel;
+    if (book.chapters.isNotEmpty) {
+      final downloaded = {
+        for (final c in existing.chapters)
+          if (c.localPath.isNotEmpty) c.id: c.localPath,
+      };
+      for (final c in book.chapters) {
+        final path = downloaded[c.id] ?? audioDownloads['${book.id}|${c.id}'];
+        if (path != null && path.isNotEmpty) c.localPath = path;
+      }
+      existing.chapters = book.chapters;
+    }
+    if (notify) _changed();
+    return existing;
+  }
+
+  void setAudioBookSaved(AudioBook book, bool saved) {
+    final stored = upsertAudioBook(book, notify: false);
+    stored.saved = saved;
+    if (saved && stored.dateAdded == 0) {
+      stored.dateAdded = DateTime.now().millisecondsSinceEpoch;
+    }
+    _changed();
+  }
+
+  List<AudioBook> get savedAudioBooks =>
+      audioBooks.values.where((b) => b.saved).toList()
+        ..sort((a, b) => b.dateAdded.compareTo(a.dateAdded));
+
+  /// Persists the listening position (called throttled by the player,
+  /// and on pause / chapter change / stop).
+  void saveAudioProgress(
+    String bookId, {
+    required int chapterIndex,
+    required int positionSeconds,
+    bool finished = false,
+  }) {
+    if (settings.incognito) return;
+    final progress = audioProgress[bookId] ?? AudioProgress(bookId: bookId);
+    progress
+      ..chapterIndex = chapterIndex
+      ..positionSeconds = positionSeconds
+      ..finished = finished
+      ..updatedAt = DateTime.now().millisecondsSinceEpoch;
+    audioProgress[bookId] = progress;
+    _changed();
+  }
+
+  /// Books with a saved position, most recent first (continue listening).
+  List<AudioBook> get continueListening {
+    final entries =
+        audioProgress.values
+            .where((p) => !p.finished && audioBooks.containsKey(p.bookId))
+            .toList()
+          ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    return [for (final p in entries) audioBooks[p.bookId]!];
+  }
+
+  double audioBookProgressFraction(AudioBook book) {
+    final progress = audioProgress[book.id];
+    if (progress == null || book.chapters.isEmpty) return 0;
+    if (progress.finished) return 1;
+    return audioProgressFraction(
+      book.chapters,
+      progress.chapterIndex,
+      Duration(seconds: progress.positionSeconds),
+    );
+  }
+
+  bool addPodcastFeed(PodcastFeed feed) {
+    if (podcastFeeds.any((f) => f.url == feed.url)) return false;
+    podcastFeeds.add(feed);
+    _changed();
+    return true;
+  }
+
+  void removePodcastFeed(String url) {
+    podcastFeeds.removeWhere((f) => f.url == url);
+    _changed();
+  }
+
+  void setAudioDownload(AudioBook book, AudioChapter chapter, String path) {
+    audioDownloads['${book.id}|${chapter.id}'] = path;
+    chapter.localPath = path;
+    upsertAudioBook(book, notify: false);
+    _changed();
+  }
+
+  void removeAudioDownload(AudioBook book, AudioChapter chapter) {
+    audioDownloads.remove('${book.id}|${chapter.id}');
+    chapter.localPath = '';
+    _changed();
+  }
+
+  bool isAudioChapterDownloaded(AudioBook book, AudioChapter chapter) =>
+      chapter.localPath.isNotEmpty ||
+      (audioDownloads['${book.id}|${chapter.id}'] ?? '').isNotEmpty;
 
   // ---- Stats ---------------------------------------------------------------
 

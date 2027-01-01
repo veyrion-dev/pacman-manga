@@ -46,6 +46,15 @@ enum NounIconName {
   sun,
   sparkles,
   compass,
+  headphones,
+  pause,
+  skipBack,
+  skipForward,
+  moon,
+  rss,
+  key,
+  external,
+  folder,
 }
 
 class NounIcon extends StatelessWidget {
@@ -427,6 +436,90 @@ class _NounIconPainter extends CustomPainter {
           ], close: true),
           fillable: true,
         );
+      case NounIconName.headphones:
+        path(
+          Path()
+            ..moveTo(5, 16)
+            ..lineTo(5, 12)
+            ..arcToPoint(const Offset(19, 12), radius: const Radius.circular(7))
+            ..lineTo(19, 16),
+        );
+        for (final x in [3.5, 16.5]) {
+          final rrect = RRect.fromRectAndRadius(
+            Rect.fromLTWH(x, 13.5, 4, 7),
+            const Radius.circular(2),
+          );
+          if (filled) canvas.drawRRect(rrect, fill);
+          canvas.drawRRect(rrect, stroke);
+        }
+        path(poly([(19, 20.5), (19, 21.5), (15, 21.5)]));
+      case NounIconName.pause:
+        for (final x in [6.5, 14.0]) {
+          final rrect = RRect.fromRectAndRadius(
+            Rect.fromLTWH(x, 5, 3.5, 14),
+            const Radius.circular(1.6),
+          );
+          if (filled) canvas.drawRRect(rrect, fill);
+          canvas.drawRRect(rrect, stroke);
+        }
+      case NounIconName.skipBack:
+        path(
+          poly([(19, 5.5), (9, 12), (19, 18.5)], close: true),
+          fillable: true,
+        );
+        line(5.5, 5.5, 5.5, 18.5);
+      case NounIconName.skipForward:
+        path(
+          poly([(5, 5.5), (15, 12), (5, 18.5)], close: true),
+          fillable: true,
+        );
+        line(18.5, 5.5, 18.5, 18.5);
+      case NounIconName.moon:
+        final p = Path()
+          ..moveTo(19.5, 15.5)
+          ..arcToPoint(
+            const Offset(8.5, 4.5),
+            radius: const Radius.circular(8.5),
+            clockwise: false,
+          )
+          ..arcToPoint(
+            const Offset(19.5, 15.5),
+            radius: const Radius.circular(6.8),
+            clockwise: false,
+          )
+          ..close();
+        path(p, fillable: true);
+      case NounIconName.rss:
+        dot(6, 18, 1.8);
+        for (final r in [6.0, 10.5]) {
+          canvas.drawArc(
+            Rect.fromCircle(center: const Offset(5, 19), radius: r),
+            -math.pi / 2,
+            math.pi / 2,
+            false,
+            stroke,
+          );
+        }
+      case NounIconName.key:
+        circle(8, 15, 4.5, fillable: true);
+        line(11.2, 11.8, 19.5, 3.5);
+        line(15.5, 7.5, 18.5, 10.5);
+        line(18, 5, 20.5, 7.5);
+      case NounIconName.external:
+        path(poly([(10, 5), (5, 5), (5, 19), (19, 19), (19, 14)]));
+        line(13.5, 4.5, 19.5, 4.5);
+        line(19.5, 4.5, 19.5, 10.5);
+        line(19.5, 4.5, 11, 13);
+      case NounIconName.folder:
+        final p = Path()
+          ..moveTo(3.5, 7)
+          ..lineTo(9.5, 7)
+          ..lineTo(11.5, 9.5)
+          ..lineTo(20.5, 9.5)
+          ..lineTo(20.5, 18.5)
+          ..lineTo(3.5, 18.5)
+          ..close();
+        path(p, fillable: true);
       case NounIconName.sun:
         circle(12, 12, 4.2, fillable: true);
         for (var i = 0; i < 8; i++) {

@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../core/app_scope.dart';
 import '../core/icons.dart';
+import '../core/audio_models.dart';
 import '../core/models.dart';
 import '../core/source.dart';
 import '../core/source_filter.dart';
@@ -16,7 +17,9 @@ import '../services/bundled_extensions.dart';
 import '../services/extension_bridge.dart';
 import '../services/local_source.dart';
 import '../services/repo_index.dart';
+import 'audiobooks.dart';
 import 'common.dart';
+import 'content_type_tabs.dart';
 
 // ---- shared Yomu-inspired chrome (original, local to Browse) ----
 
@@ -138,7 +141,15 @@ InputDecoration _capsuleSearch(BuildContext context, String hint) {
 /// sources), extension repositories with install/uninstall, hidden items
 /// with restore, global search, and local import.
 class BrowseScreen extends StatefulWidget {
-  const BrowseScreen({super.key});
+  const BrowseScreen({
+    super.key,
+    this.previewArabicAudio,
+    this.previewEnglishAudio,
+  });
+
+  /// Injected audio catalogue rows (tests/screenshots).
+  final List<AudioBook>? previewArabicAudio;
+  final List<AudioBook>? previewEnglishAudio;
 
   @override
   State<BrowseScreen> createState() => _BrowseScreenState();
@@ -146,6 +157,7 @@ class BrowseScreen extends StatefulWidget {
 
 class _BrowseScreenState extends State<BrowseScreen>
     with SingleTickerProviderStateMixin {
+  ContentType _contentType = ContentType.manga;
   late final TabController _tabs = TabController(length: 3, vsync: this)
     ..addListener(() {
       if (mounted) setState(() {});
@@ -185,6 +197,15 @@ class _BrowseScreenState extends State<BrowseScreen>
                   ),
                   _glassBtn(
                     context,
+                    PacIconName.headphones,
+                    tooltip: s.audiobooks,
+                    filled: _contentType == ContentType.audiobooks,
+                    onTap: () =>
+                        setState(() => _contentType = ContentType.audiobooks),
+                  ),
+                  const SizedBox(width: 10),
+                  _glassBtn(
+                    context,
                     PacIconName.search,
                     tooltip: s.globalSearch,
                     onTap: () => Navigator.of(context).push(
@@ -196,59 +217,79 @@ class _BrowseScreenState extends State<BrowseScreen>
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 2),
-              // English labels at 20pt overflow a 360dp screen; scale
-              // the whole tab row down a touch instead of clipping.
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (var i = 0; i < labels.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 22),
-                      PressScale(
-                        onTap: () => _tabs.animateTo(i),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              labels[i],
-                              style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w800,
-                                color: _tabs.index == i
-                                    ? t.textPrimary
-                                    : t.textSecondary.withValues(alpha: 0.55),
+            ContentTypeTabs(
+              selected: _contentType,
+              onChanged: (type) => setState(() => _contentType = type),
+            ),
+            if (_contentType == ContentType.audiobooks)
+              Expanded(
+                child: AudiobooksScreen(
+                  embedded: true,
+                  previewArabic: widget.previewArabicAudio,
+                  previewEnglish: widget.previewEnglishAudio,
+                ),
+              )
+            else if (_contentType == ContentType.novels)
+              const Expanded(child: NovelsPlaceholder())
+            else ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 2),
+                // English labels at 20pt overflow a 360dp screen; scale
+                // the whole tab row down a touch instead of clipping.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var i = 0; i < labels.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 22),
+                        PressScale(
+                          onTap: () => _tabs.animateTo(i),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                labels[i],
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w800,
+                                  color: _tabs.index == i
+                                      ? t.textPrimary
+                                      : t.textSecondary.withValues(alpha: 0.55),
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 5),
-                            AnimatedContainer(
-                              duration: const Duration(milliseconds: 240),
-                              curve: const Cubic(0.34, 1.4, 0.64, 1),
-                              width: _tabs.index == i ? 26 : 0,
-                              height: 4,
-                              decoration: BoxDecoration(
-                                color: t.accent,
-                                borderRadius: BorderRadius.circular(999),
+                              const SizedBox(height: 5),
+                              AnimatedContainer(
+                                duration: const Duration(milliseconds: 240),
+                                curve: const Cubic(0.34, 1.4, 0.64, 1),
+                                width: _tabs.index == i ? 26 : 0,
+                                height: 4,
+                                decoration: BoxDecoration(
+                                  color: t.accent,
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
+                      ],
                     ],
+                  ),
+                ),
+              ),
+              Expanded(
+                child: TabBarView(
+                  controller: _tabs,
+                  children: const [
+                    _SourcesTab(),
+                    _ExtensionsTab(),
+                    _HiddenTab(),
                   ],
                 ),
               ),
-            ),
-            Expanded(
-              child: TabBarView(
-                controller: _tabs,
-                children: const [_SourcesTab(), _ExtensionsTab(), _HiddenTab()],
-              ),
-            ),
+            ],
           ],
         ),
       ),
