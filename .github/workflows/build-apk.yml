@@ -188,7 +188,13 @@ jobs:
               echo "libpacman_core.so (Rust core) missing in $apk" >&2; exit 1; }
             # Extension host classes must keep exact FQCNs (R8 renaming
             # broke every install in v1.0.0); minify is off, prove it.
-            unzip -p "$apk" classes.dex | strings | grep -q "eu/kanade/tachiyomi/source/online/HttpSource" || {
+            host_ok=0
+          for dex in $(unzip -Z1 "$apk" 'classes*.dex'); do
+            if unzip -p "$apk" "$dex" | strings | grep -q "eu/kanade/tachiyomi/source/online/HttpSource"; then
+              host_ok=1; break
+            fi
+          done
+          [ "$host_ok" -eq 1 ] || {
               echo "host classes renamed/missing in $apk" >&2; exit 1; }
             bundled=$(unzip -l "$apk" | grep -c "assets/flutter_assets/assets/bundled/.*\.apk" || true)
             echo "$apk bundled extensions: $bundled"
