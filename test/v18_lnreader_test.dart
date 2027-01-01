@@ -17,8 +17,8 @@ void main() {
       expect(plugins, hasLength(2));
       expect(plugins.first.lang, 'ar');
       expect(plugins.last.lang, 'en');
-      expect(plugins.first.sourceName, plugins.first.name);
-      expect(plugins.first.baseUrl, 'https://mknov.com');
+      expect(plugins.first.name, 'مملكه الروايات');
+      expect(plugins.first.site, 'https://mknov.com');
     });
 
     test('pornographic-by-name excluded', () {

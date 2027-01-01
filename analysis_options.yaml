@@ -17,6 +17,8 @@ analyzer:
   exclude:
     - build/**
     - android/**
+    # Vendored upstream plugin (flutter_js); not our code to lint.
+    - third_party/**
 
 linter:
   # The lint rules applied to this project can be customized in the
