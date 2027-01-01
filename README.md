@@ -46,7 +46,9 @@
   توفير البيانات (أغلفة من الكاش فقط وتحميل مسبق صفحة واحدة)،
   تنزيلات متوازية وحذف الفصل بعد قراءته ومسح كاش الصور، تقليل
   الحركة والاهتزاز اللمسي، وفحص تحديث التطبيق عند الفتح (تنبيه
-  فقط، التثبيت يدوي دائمًا).
+  فقط، التثبيت يدوي دائمًا)، و**ألوان غلاف ديناميكية** تلوّن شاشة
+  التفاصيل وزر القراءة وبطاقة أكمل القراءة من ألوان غلاف العمل
+  نفسه مع حماية تباين النص (قابلة للإيقاف).
 - **تحديثات داخل التطبيق**: فحص تلقائي لإصدارات جديدة، وتنزيل باتش
   صغير لكل معمارية (bsdiff) مع تحقق SHA-256 والتوقيع قبل
   التثبيت، ورجوع تلقائي للملف الكامل عند أي فشل. لا يُثبَّت أي تحديث
@@ -164,7 +166,9 @@ stay on your device.
   saver (cache-only covers, one-page preload), parallel downloads,
   delete-chapter-after-read and image-cache clearing; reduce motion,
   haptics, and check-for-app-update on launch (notify only, install is
-  always manual).
+  always manual), and **dynamic cover colours** tinting the details
+  screen, Read button and continue-reading card from each title's
+  cover art with a text-contrast guard (can be turned off).
 - **In-app updates**: automatic checks for new releases, small
   per-architecture delta patches (bsdiff) with SHA-256 and
   signature verification before install, and automatic fallback to the

@@ -1396,6 +1396,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           _switch(
             scope,
+            title: s.t('ألوان الغلاف الديناميكية', 'Dynamic cover colors'),
+            subtitle: s.t(
+              'تتلون شاشة التفاصيل وزر القراءة من ألوان غلاف العمل',
+              'Details screen and Read button tint from the cover art',
+            ),
+            value: settings.dynamicCoverColors,
+            apply: (st, v) => st.dynamicCoverColors = v,
+          ),
+          _switch(
+            scope,
             title: s.t('تقليل الحركة', 'Reduce motion'),
             subtitle: s.t(
               'حركات أهدأ وأقصر في كل التطبيق',

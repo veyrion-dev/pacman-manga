@@ -436,6 +436,7 @@ class AppSettings {
     int parallelDownloads = 1,
     this.deleteAfterRead = false,
     this.checkUpdateOnLaunch = false,
+    this.dynamicCoverColors = true,
   }) : libraryColumns = libraryColumns == 0 ? 0 : libraryColumns.clamp(2, 5),
        readerPageFit =
            const {
@@ -557,6 +558,9 @@ class AppSettings {
   /// never auto-install).
   bool checkUpdateOnLaunch;
 
+  /// Tint details/continue surfaces from the manga cover colour.
+  bool dynamicCoverColors;
+
   /// Pages actually preloaded: data saver pins it to 1.
   int get effectivePreload => dataSaver ? 1 : readerPreload.clamp(1, 3);
 
@@ -608,6 +612,7 @@ class AppSettings {
     'parallelDownloads': parallelDownloads.clamp(1, 4),
     'deleteAfterRead': deleteAfterRead,
     'checkUpdateOnLaunch': checkUpdateOnLaunch,
+    'dynamicCoverColors': dynamicCoverColors,
   };
 
   factory AppSettings.fromJson(Map<String, dynamic> j) => AppSettings(
@@ -678,6 +683,7 @@ class AppSettings {
     parallelDownloads: (j['parallelDownloads'] as num?)?.toInt() ?? 1,
     deleteAfterRead: j['deleteAfterRead'] as bool? ?? false,
     checkUpdateOnLaunch: j['checkUpdateOnLaunch'] as bool? ?? false,
+    dynamicCoverColors: j['dynamicCoverColors'] as bool? ?? true,
   );
 }
 

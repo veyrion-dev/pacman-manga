@@ -33,8 +33,8 @@ const String kUpdateManifestUrl =
     'https://github.com/veyrion-dev/pacman-manga/releases/latest/download/update.json';
 
 /// Current release identity; keep in step with pubspec.yaml.
-const String kCurrentVersionName = '1.4.0';
-const int kCurrentVersionCode = 6;
+const String kCurrentVersionName = '1.4.1';
+const int kCurrentVersionCode = 7;
 
 class UpdateArtifact {
   const UpdateArtifact({

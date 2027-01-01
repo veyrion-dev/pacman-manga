@@ -5,6 +5,7 @@ import '../core/icons.dart';
 import '../core/models.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
+import '../services/cover_palette.dart';
 import 'common.dart';
 import 'reader.dart';
 
@@ -158,107 +159,133 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final chapter = controller.chapterById[entry.chapterId]!;
     final progress = _progress(scope, manga.id);
     final t = context.soft;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
-      child: PressScale(
-        onTap: () => openManga(context, manga),
-        child: SoftSurface(
-          radius: 24,
-          depth: 4,
-          padding: const EdgeInsets.all(14),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 64,
-                height: 92,
-                child: CoverImage(manga: manga, radius: 16),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      s.continueReading,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: t.accentInk,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      manga.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    Text(
-                      chapter.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12.5, color: t.textSecondary),
-                    ),
-                    if (progress != null) ...[
-                      const SizedBox(height: 9),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(999),
-                              child: LinearProgressIndicator(
-                                value: progress,
-                                minHeight: 5,
-                                backgroundColor: t.inset,
-                                color: t.accent,
-                              ),
-                            ),
+    return CoverAccentBuilder(
+      coverUrl: manga.coverUrl,
+      coverPath: manga.coverPath,
+      enabled:
+          controller.settings.dynamicCoverColors &&
+          !controller.settings.hideCovers,
+      cacheOnly: controller.settings.dataSaver,
+      fallback: CoverPalette(
+        seed: t.accent,
+        accent: t.accent,
+        onAccent: t.onAccent,
+        ink: t.accentInk,
+      ),
+      builder: (context, palette) {
+        final accent = palette?.accent ?? t.accent;
+        final onAccent = palette?.onAccent ?? t.onAccent;
+        final ink = palette?.ink ?? t.accentInk;
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
+          child: PressScale(
+            onTap: () => openManga(context, manga),
+            child: SoftSurface(
+              radius: 24,
+              depth: 4,
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 64,
+                    height: 92,
+                    child: CoverImage(manga: manga, radius: 16),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          s.continueReading,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: ink,
                           ),
-                          const SizedBox(width: 8),
-                          Text(
-                            '${(progress * 100).round()}%',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                              color: t.accentInk,
-                            ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          manga.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        Text(
+                          chapter.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: t.textSecondary,
+                          ),
+                        ),
+                        if (progress != null) ...[
+                          const SizedBox(height: 9),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(999),
+                                  child: LinearProgressIndicator(
+                                    value: progress,
+                                    minHeight: 5,
+                                    backgroundColor: t.inset,
+                                    color: accent,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                '${(progress * 100).round()}%',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: ink,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: accent,
+                      foregroundColor: onAccent,
+                      minimumSize: const Size(0, 44),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(999),
                       ),
-                    ],
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(0, 44),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                    ),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ReaderScreen(
+                          mangaId: manga.id,
+                          chapterId: chapter.id,
+                        ),
+                      ),
+                    ),
+                    icon: PacIcon(
+                      PacIconName.play,
+                      size: 17,
+                      color: onAccent,
+                      filled: true,
+                    ),
+                    label: Text(s.t('تابع', 'Continue')),
                   ),
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                ),
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) =>
-                        ReaderScreen(mangaId: manga.id, chapterId: chapter.id),
-                  ),
-                ),
-                icon: PacIcon(
-                  PacIconName.play,
-                  size: 17,
-                  color: t.onAccent,
-                  filled: true,
-                ),
-                label: Text(s.t('تابع', 'Continue')),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
