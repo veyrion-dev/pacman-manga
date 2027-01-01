@@ -193,21 +193,19 @@ jobs:
       # Patches are per ABI, previous release APK of the same ABI ->
       # this release APK of the same ABI, verified by reconstructing
       # with ZipPatch and byte-comparing before publishing.
-      - name: Normalize, re-sign, generate delta patches and update.json
+      - name: Generate delta patches and update.json
         if: github.event_name == 'workflow_dispatch' && steps.signing.outputs.present == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PREVIOUS_TAG: ${{ inputs.previous_tag }}
           NOTES_AR: ${{ inputs.release_notes_ar }}
           NOTES_EN: ${{ inputs.release_notes_en }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           VERSION="$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)"
           TAG="v${VERSION}-build.${{ github.run_number }}"
           BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          sudo apt-get update -qq && sudo apt-get install -y -qq bsdiff
           mkdir -p prev dist
           if [ -n "$PREVIOUS_TAG" ]; then
             gh release download "$PREVIOUS_TAG" --dir prev --pattern 'pacman-manga-*.apk' || true
@@ -215,41 +213,20 @@ jobs:
           MANIFEST_ARGS=()
           for abi in arm64-v8a armeabi-v7a x86_64; do
             APK="dist/pacman-manga-v${VERSION}-${abi}.apk"
-            if third_party/ApkDiffPatch/ApkNormalized "$APK" "dist/normalized-${abi}.apk" \
-               && "$BUILD_TOOLS/zipalign" -p -f 4 "dist/normalized-${abi}.apk" "dist/aligned-${abi}.apk" \
-               && python3 tools/strip_signing_block.py "dist/aligned-${abi}.apk" \
-               && "$BUILD_TOOLS/apksigner" sign \
-                    --v1-signing-enabled true --v2-signing-enabled true \
-                    --v3-signing-enabled true --v4-signing-enabled false \
-                    --alignment-preserved true \
-                    --ks android/app/upload-keystore.p12 \
-                    --ks-pass "pass:$KEYSTORE_PASSWORD" \
-                    --ks-key-alias "$KEY_ALIAS" \
-                    --key-pass "pass:$KEY_PASSWORD" \
-                    --in "dist/aligned-${abi}.apk" \
-                    --out "dist/signed-${abi}.apk" \
-               && "$BUILD_TOOLS/apksigner" verify "dist/signed-${abi}.apk"; then
-              mv "dist/signed-${abi}.apk" "$APK"
-              echo "$abi: normalized + re-signed"
-            else
-              echo "::warning::$abi normalize/re-sign failed; publishing Gradle-signed APK as-is"
-              rm -f "dist/signed-${abi}.apk"
-              "$BUILD_TOOLS/apksigner" verify "$APK"
-            fi
-            rm -f "dist/normalized-${abi}.apk" "dist/aligned-${abi}.apk" "$APK.idsig"
+            "$BUILD_TOOLS/apksigner" verify "$APK"
             VC="$("$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -oE "versionCode='[0-9]+'" | grep -oE '[0-9]+')"
             SPEC="${abi}:${VC}:${APK}"
             PREV_APK="$(ls prev/pacman-manga-*-"${abi}".apk 2>/dev/null | head -1 || true)"
             if [ -n "$PREV_APK" ]; then
               PREV_VC="$("$BUILD_TOOLS/aapt2" dump badging "$PREV_APK" | grep -oE "versionCode='[0-9]+'" | grep -oE '[0-9]+')"
               PATCH="dist/pacman-manga-v${VERSION}-${abi}.patch"
-              if third_party/ApkDiffPatch/ZipDiff "$PREV_APK" "$APK" "$PATCH" \
-                 && third_party/ApkDiffPatch/ZipPatch "$PREV_APK" "$PATCH" "dist/reconstructed-${abi}.apk" \
+              if bsdiff "$PREV_APK" "$APK" "$PATCH" \
+                 && bspatch "$PREV_APK" "dist/reconstructed-${abi}.apk" "$PATCH" \
                  && cmp "$APK" "dist/reconstructed-${abi}.apk"; then
                 echo "patch $abi: $(stat -c%s "$PATCH") bytes vs full $(stat -c%s "$APK") bytes (from versionCode $PREV_VC)"
-                SPEC="${SPEC}:${PATCH}:${PREV_VC}"
+                SPEC="${SPEC}:${PATCH}:${PREV_VC}:bsdiff"
               else
-                echo "::warning::$abi delta patch not byte-reconstructable; full APK only in update.json"
+                echo "::warning::$abi bsdiff patch not byte-reconstructable; full APK only in update.json"
                 rm -f "$PATCH"
               fi
               rm -f "dist/reconstructed-${abi}.apk"
