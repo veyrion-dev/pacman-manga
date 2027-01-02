@@ -26,11 +26,7 @@ void main() {
       expect(File(path).existsSync(), isFalse, reason: path);
     }
     final pubspec = File('pubspec.yaml').readAsStringSync();
-    for (final dep in [
-      'just_audio',
-      'audio_service',
-      'video_player',
-    ]) {
+    for (final dep in ['just_audio', 'audio_service', 'video_player']) {
       expect(pubspec.contains(dep), isFalse, reason: dep);
     }
     expect(pubspec, contains('version: 2.2.0+20'));
