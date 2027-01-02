@@ -15,6 +15,7 @@ import '../services/novel_catalog.dart';
 import 'common.dart';
 import 'cover_zoom.dart';
 import 'lnreader_screens.dart';
+import 'translation_ui.dart';
 import '../services/lnreader_host.dart';
 
 /// Novels (v1.7.0): Gutenberg (en), Safahat/Hindawi (ar), Archive.org
@@ -779,6 +780,11 @@ class NovelReaderScreen extends StatefulWidget {
 
 class _NovelReaderScreenState extends State<NovelReaderScreen> {
   int _chapter = 0;
+
+  /// Translation (v2.2.0): original | both | translation.
+  String _translationView = 'original';
+  final Map<String, String> _translatedParagraphs = {};
+  bool _translatingChapter = false;
   final _scroll = ScrollController();
   Timer? _saveDebounce;
 
@@ -836,12 +842,85 @@ class _NovelReaderScreenState extends State<NovelReaderScreen> {
     setState(() {
       _chapter = index.clamp(0, widget.parsed.chapters.length - 1);
     });
+    _maybeAutoTranslateChapter();
     if (_scroll.hasClients) _scroll.jumpTo(0);
     AppScope.of(context).controller.saveNovelProgress(
       widget.book.id,
       chapterIndex: _chapter,
       paragraphIndex: 0,
     );
+  }
+
+  String _paragraphKey(int chapter, int index) => '$chapter:$index';
+
+  void _maybeAutoTranslateChapter() {
+    final settings = AppScope.of(context).controller.settings;
+    if (settings.translationMode != 'auto') return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_translateChapter());
+    });
+  }
+
+  Future<void> _translateParagraph(int index) async {
+    final paragraph = widget.parsed.chapters[_chapter].paragraphs[index];
+    final key = _paragraphKey(_chapter, index);
+    if (_translatedParagraphs.containsKey(key)) {
+      setState(() => _translationView = 'both');
+      return;
+    }
+    try {
+      final engine = await buildTranslationEngine(
+        AppScope.of(context).controller,
+      );
+      final result = await engine.translate(
+        paragraph,
+        workId: widget.book.id,
+        context: widget.parsed.chapters[_chapter].title,
+      );
+      if (!mounted) return;
+      setState(() {
+        _translatedParagraphs[key] = result.text;
+        _translationView = 'both';
+      });
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('$e')));
+      }
+    }
+  }
+
+  Future<void> _translateChapter() async {
+    if (_translatingChapter) return;
+    final chapterIndex = _chapter;
+    final paragraphs = widget.parsed.chapters[chapterIndex].paragraphs;
+    setState(() => _translatingChapter = true);
+    try {
+      final engine = await buildTranslationEngine(
+        AppScope.of(context).controller,
+      );
+      for (var i = 0; i < paragraphs.length; i++) {
+        final key = _paragraphKey(chapterIndex, i);
+        if (_translatedParagraphs.containsKey(key)) continue;
+        final result = await engine.translate(
+          paragraphs[i],
+          workId: widget.book.id,
+          context: widget.parsed.chapters[chapterIndex].title,
+        );
+        if (!mounted) return;
+        setState(() {
+          _translatedParagraphs[key] = result.text;
+          _translationView = 'both';
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('$e')));
+      }
+    } finally {
+      if (mounted) setState(() => _translatingChapter = false);
+    }
   }
 
   (Color, Color) _themeColors(NovelReaderTheme theme) => switch (theme) {
@@ -1031,6 +1110,25 @@ class _NovelReaderScreenState extends State<NovelReaderScreen> {
           style: TextStyle(color: fg, fontSize: 16),
         ),
         actions: [
+          if (scope.controller.settings.translationMode != 'off')
+            IconButton(
+              tooltip: _translatingChapter
+                  ? s.t('يترجم الفصل...', 'Translating chapter...')
+                  : s.t('ترجمة الفصل', 'Translate chapter'),
+              icon: _translatingChapter
+                  ? SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: fg,
+                      ),
+                    )
+                  : PacIcon(PacIconName.sparkles, size: 20, color: fg),
+              onPressed: _translatingChapter
+                  ? null
+                  : () => unawaited(_translateChapter()),
+            ),
           IconButton(
             tooltip: s.t('علامة', 'Bookmark'),
             icon: PacIcon(PacIconName.bookmark, size: 20, color: fg),
@@ -1063,48 +1161,144 @@ class _NovelReaderScreenState extends State<NovelReaderScreen> {
           ),
         ],
       ),
-      body: Directionality(
-        textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-        child: ListView.builder(
-          controller: _scroll,
-          padding: EdgeInsets.fromLTRB(
-            settings.margin,
-            12,
-            settings.margin,
-            40,
-          ),
-          itemCount: chapter.paragraphs.length + 1,
-          itemBuilder: (context, i) {
-            if (i == 0) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 18),
-                child: Text(
-                  chapter.title,
-                  style: TextStyle(
-                    color: fg,
-                    fontSize: settings.fontSize + 6,
-                    fontWeight: FontWeight.w800,
-                    fontFamily: settings.flutterFontFamily,
-                    height: settings.lineSpacing,
-                  ),
-                ),
-              );
-            }
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: Text(
-                chapter.paragraphs[i - 1],
-                textAlign: TextAlign.justify,
-                style: TextStyle(
-                  color: fg,
-                  fontSize: settings.fontSize,
-                  fontFamily: settings.flutterFontFamily,
-                  height: settings.lineSpacing,
-                ),
+      body: Column(
+        children: [
+          if (scope.controller.settings.translationMode != 'off' &&
+              _translatedParagraphs.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Wrap(
+                spacing: 8,
+                children: [
+                  for (final (value, label) in [
+                    ('original', s.t('الأصل', 'Original')),
+                    ('both', s.t('الأصل والترجمة', 'Both')),
+                    ('translation', s.t('الترجمة', 'Translation')),
+                  ])
+                    ChoiceChip(
+                      label: Text(label),
+                      selected: _translationView == value,
+                      onSelected: (_) =>
+                          setState(() => _translationView = value),
+                    ),
+                ],
               ),
-            );
-          },
-        ),
+            ),
+          Expanded(
+            child: Directionality(
+              textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+              child: ListView.builder(
+                controller: _scroll,
+                padding: EdgeInsets.fromLTRB(
+                  settings.margin,
+                  12,
+                  settings.margin,
+                  40,
+                ),
+                itemCount: chapter.paragraphs.length + 1,
+                itemBuilder: (context, i) {
+                  if (i == 0) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 18),
+                      child: Text(
+                        chapter.title,
+                        style: TextStyle(
+                          color: fg,
+                          fontSize: settings.fontSize + 6,
+                          fontWeight: FontWeight.w800,
+                          fontFamily: settings.flutterFontFamily,
+                          height: settings.lineSpacing,
+                        ),
+                      ),
+                    );
+                  }
+                  final paragraphIndex = i - 1;
+                  final original = chapter.paragraphs[paragraphIndex];
+                  final translated =
+                      _translatedParagraphs[_paragraphKey(
+                        _chapter,
+                        paragraphIndex,
+                      )];
+                  final showOriginal = _translationView != 'translation';
+                  final showTranslation =
+                      translated != null && _translationView != 'original';
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: GestureDetector(
+                      onLongPress:
+                          scope.controller.settings.translationMode == 'off'
+                          ? null
+                          : () =>
+                                unawaited(_translateParagraph(paragraphIndex)),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (showOriginal)
+                            Text(
+                              original,
+                              textAlign: TextAlign.justify,
+                              style: TextStyle(
+                                color: fg,
+                                fontSize: settings.fontSize,
+                                fontFamily: settings.flutterFontFamily,
+                                height: settings.lineSpacing,
+                              ),
+                            ),
+                          if (showTranslation) ...[
+                            const SizedBox(height: 6),
+                            Directionality(
+                              textDirection: TextDirection.rtl,
+                              child: GestureDetector(
+                                onTap: () async {
+                                  await showCorrectionDialog(
+                                    context,
+                                    source: original,
+                                    current: translated,
+                                    workId: widget.book.id,
+                                  );
+                                  if (!mounted) return;
+                                  setState(() {
+                                    _translatedParagraphs[_paragraphKey(
+                                          _chapter,
+                                          paragraphIndex,
+                                        )] =
+                                        scope.controller.translationMemory
+                                            .lookup(
+                                              original,
+                                              workId: widget.book.id,
+                                            ) ??
+                                        translated;
+                                  });
+                                },
+                                child: Text(
+                                  translated,
+                                  textAlign: TextAlign.justify,
+                                  style: TextStyle(
+                                    color: fg.withValues(alpha: 0.92),
+                                    fontSize: scope
+                                        .controller
+                                        .settings
+                                        .translationFontSize
+                                        .clamp(11, 24),
+                                    fontFamily: 'NotoNaskhArabic',
+                                    fontFamilyFallback: const [
+                                      'NotoKufiArabic',
+                                    ],
+                                    height: settings.lineSpacing,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(

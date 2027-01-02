@@ -30,11 +30,10 @@ void main() {
       'just_audio',
       'audio_service',
       'video_player',
-      'flutter_secure_storage',
     ]) {
       expect(pubspec.contains(dep), isFalse, reason: dep);
     }
-    expect(pubspec, contains('version: 2.1.0+19'));
+    expect(pubspec, contains('version: 2.2.0+20'));
     final manifest = File('android/app/src/main/AndroidManifest.xml')
         .readAsStringSync();
     expect(manifest.contains('AudioService'), isFalse);

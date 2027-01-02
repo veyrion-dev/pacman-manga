@@ -22,6 +22,7 @@ import '../services/rust_core.dart';
 import '../services/tachibk_import.dart';
 import 'common.dart';
 import 'reader.dart';
+import 'translation_ui.dart';
 import 'update_card.dart';
 
 /// Icons from lib/core/icons.dart (part A): PacIcon / CapsuleBadge.
@@ -1161,6 +1162,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
             'updates check on launch version التحديثات فحص عند التشغيل '
             'الإصدار',
         body: _updatesBody,
+      ),
+      _SettingsSection(
+        icon: PacIconName.sparkles,
+        title: s.t('الترجمة', 'Translation'),
+        summary: s.t(
+          'إنجليزي لعربي • ${switch (settings.translationMode) {
+            'off' => 'إيقاف',
+            'auto' => 'تلقائي',
+            _ => 'عند الطلب',
+          }}',
+          'English to Arabic • ${settings.translationMode}',
+        ),
+        keywords:
+            'translation translate arabic ocr ml kit model offline api '
+            'memory glossary correction font size الترجمة ترجمة عربي '
+            'نموذج بدون نت ملف الترجمة قاموس تصحيح حجم الخط',
+        body: (context, scope, s) => [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 6, 16, 6),
+            child: TranslationSettingsBody(),
+          ),
+        ],
       ),
       _SettingsSection(
         icon: PacIconName.globe,

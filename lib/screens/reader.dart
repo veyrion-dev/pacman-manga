@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -13,7 +14,9 @@ import '../core/theme.dart';
 import '../services/downloads.dart';
 import '../services/image_cache.dart';
 import '../services/reader_page_loader.dart';
+import '../services/translation.dart';
 import 'common.dart';
+import 'translation_ui.dart';
 
 /// Icons from lib/core/icons.dart (part A): PacIcon / GlassCircleButton
 /// / CapsuleBadge.
@@ -92,6 +95,12 @@ class _ReaderScreenState extends State<ReaderScreen> {
   final DecodedPageCache _decodedPages = DecodedPageCache();
   final Map<int, File> _pageFiles = {};
   final Map<int, Object> _pageErrors = {};
+
+  /// Translation overlay (v2.2.0): OCR bubbles per page index.
+  final Map<int, List<OcrBubble>> _bubbles = {};
+  final Map<int, Size> _pageSizes = {};
+  bool _showTranslation = false;
+  bool _translating = false;
 
   Timer? _keepAwakeTimer;
   String _deviceSyncKey = '';
@@ -330,6 +339,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
         _loading = false;
         _pageFiles.clear();
         _pageErrors.clear();
+        _bubbles.clear();
+        _pageSizes.clear();
       });
       _pageController?.dispose();
       _pageController = PageController(initialPage: startPage);
@@ -339,6 +350,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
         _scope.controller.saveProgress(chapter, startPage, pages.length);
         _maybeMarkDeleteAfterRead(chapter, startPage);
         _scheduleWindow();
+        _maybeAutoTranslate();
       }
     } catch (e) {
       if (!mounted) return;
@@ -389,6 +401,139 @@ class _ReaderScreenState extends State<ReaderScreen> {
     }
     _armKeepAwake();
     _scheduleWindow();
+    _maybeAutoTranslate();
+  }
+
+  void _maybeAutoTranslate() {
+    if (_settings.translationMode != 'auto') return;
+    if (_bubbles.containsKey(_page) || _translating) return;
+    // Wait briefly for the page file to land in the window.
+    Future<void>.delayed(const Duration(milliseconds: 600), () {
+      if (mounted && _settings.translationMode == 'auto') {
+        unawaited(_translatePage(_page, silent: true));
+      }
+    });
+  }
+
+  Future<void> _toggleTranslation() async {
+    if (_settings.translationMode == 'off') return;
+    if (_showTranslation) {
+      setState(() => _showTranslation = false);
+      return;
+    }
+    await _translatePage(_page);
+  }
+
+  Future<void> _translatePage(int index, {bool silent = false}) async {
+    if (index < 0 || index >= _pages.length || _translating) return;
+    if (_bubbles.containsKey(index)) {
+      if (mounted) setState(() => _showTranslation = true);
+      return;
+    }
+    final page = _pages[index];
+    final file = page.isLocal ? File(page.filePath) : _pageFiles[index];
+    if (file == null || !await file.exists()) {
+      if (!silent && mounted) {
+        final s = _scope.strings(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              s.t('انتظر تحميل الصفحة أولًا', 'Wait for the page to load'),
+            ),
+          ),
+        );
+      }
+      return;
+    }
+    setState(() => _translating = true);
+    try {
+      final bytes = await file.readAsBytes();
+      final codec = await ui.instantiateImageCodec(bytes);
+      final frame = await codec.getNextFrame();
+      final size = Size(
+        frame.image.width.toDouble(),
+        frame.image.height.toDouble(),
+      );
+      frame.image.dispose();
+      codec.dispose();
+      final bubbles = await sharedMangaOcr.recognize(file, size);
+      final engine = await buildTranslationEngine(_scope.controller);
+      final translated = <OcrBubble>[];
+      for (final bubble in bubbles) {
+        final result = await engine.translate(
+          bubble.text,
+          workId: widget.mangaId,
+          context: _chapter?.name ?? '',
+        );
+        translated.add(bubble.withTranslation(result.text));
+      }
+      if (!mounted) return;
+      setState(() {
+        _bubbles[index] = translated;
+        _pageSizes[index] = size;
+        _showTranslation = true;
+      });
+      if (translated.isEmpty && !silent) {
+        final s = _scope.strings(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              s.t('لا نص إنجليزي في الصفحة', 'No English text on this page'),
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      if (!silent && mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('$e')));
+      }
+    } finally {
+      if (mounted) setState(() => _translating = false);
+    }
+  }
+
+  Widget _withOverlay(int index, Widget child) {
+    final bubbles = _bubbles[index];
+    final size = _pageSizes[index];
+    if (!_showTranslation || bubbles == null || size == null) return child;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        child,
+        Positioned.fill(
+          child: BubbleOverlay(
+            bubbles: bubbles,
+            imageSize: size,
+            fontSize: _settings.translationFontSize,
+            onTapBubble: (bubble) async {
+              await showCorrectionDialog(
+                context,
+                source: bubble.text,
+                current: bubble.translation,
+                workId: widget.mangaId,
+              );
+              // Refresh this page from memory after a correction.
+              if (!mounted) return;
+              setState(() {
+                _bubbles[index] = [
+                  for (final b in _bubbles[index]!)
+                    b.text == bubble.text
+                        ? b.withTranslation(
+                            _scope.controller.translationMemory.lookup(
+                                  b.text,
+                                  workId: widget.mangaId,
+                                ) ??
+                                b.translation,
+                          )
+                        : b,
+                ];
+              });
+            },
+          ),
+        ),
+      ],
+    );
   }
 
   void _goToPage(int page) {
@@ -607,16 +752,19 @@ class _ReaderScreenState extends State<ReaderScreen> {
           : Axis.horizontal,
       itemCount: _pages.length,
       onPageChanged: _onPageChanged,
-      itemBuilder: (context, index) => _ZoomablePage(
-        page: _pages[index],
-        file: _pageFiles[index],
-        error: _pageErrors[index],
-        // One loading circle only: the visible page. Neighbours load
-        // silently in the window or wait unbuilt.
-        showSpinner: index == _page,
-        onRetry: () => _retryPage(index),
-        fit: readerPageFitBoxFit(settings.readerPageFit),
-        doubleTapZoom: settings.doubleTapZoom,
+      itemBuilder: (context, index) => _withOverlay(
+        index,
+        _ZoomablePage(
+          page: _pages[index],
+          file: _pageFiles[index],
+          error: _pageErrors[index],
+          // One loading circle only: the visible page. Neighbours load
+          // silently in the window or wait unbuilt.
+          showSpinner: index == _page,
+          onRetry: () => _retryPage(index),
+          fit: readerPageFitBoxFit(settings.readerPageFit),
+          doubleTapZoom: settings.doubleTapZoom,
+        ),
       ),
     );
   }
@@ -643,13 +791,16 @@ class _ReaderScreenState extends State<ReaderScreen> {
         // loads or show loading circles (Ahmed's screenshot bug).
         scrollCacheExtent: const ScrollCacheExtent.pixels(0),
         itemCount: _pages.length,
-        itemBuilder: (context, index) => _PageImage(
-          page: _pages[index],
-          file: _pageFiles[index],
-          error: _pageErrors[index],
-          showSpinner: index == _page,
-          onRetry: () => _retryPage(index),
-          fit: fit,
+        itemBuilder: (context, index) => _withOverlay(
+          index,
+          _PageImage(
+            page: _pages[index],
+            file: _pageFiles[index],
+            error: _pageErrors[index],
+            showSpinner: index == _page,
+            onRetry: () => _retryPage(index),
+            fit: fit,
+          ),
         ),
       ),
     );
@@ -860,6 +1011,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     s.search,
                     () => _goToPageDialog(s),
                   ),
+                  if (_settings.translationMode != 'off')
+                    _toolbarButton(
+                      PacIconName.sparkles,
+                      _translating
+                          ? s.t('يترجم...', 'Translating...')
+                          : s.t('ترجمة', 'Translate'),
+                      () => unawaited(_toggleTranslation()),
+                    ),
                   _toolbarButton(
                     PacIconName.settings,
                     s.settings,

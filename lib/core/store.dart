@@ -10,6 +10,7 @@ import 'models.dart';
 import 'profile.dart';
 import 'source.dart';
 import 'source_filter.dart';
+import '../services/translation.dart';
 
 class StoreCorruptException implements Exception {
   const StoreCorruptException(this.message);
@@ -95,6 +96,10 @@ class AppController extends ChangeNotifier {
 
   /// LNReader (v1.8.0): hidden bundled plugin ids (restorable) and
   /// downloaded chapter text files keyed `<bookId>|<chapterPath>`.
+  /// Translation memory file (v2.2.0): accumulated words, phrases,
+  /// names and corrections, per-work and global.
+  TranslationMemory translationMemory = TranslationMemory();
+
   final Set<String> lnHiddenPlugins = {};
   final Map<String, String> lnChapterDownloads = {};
 
@@ -141,6 +146,7 @@ class AppController extends ChangeNotifier {
     novelReaderSettings = NovelReaderSettings();
     lnHiddenPlugins.clear();
     lnChapterDownloads.clear();
+    translationMemory = TranslationMemory();
     profile = UserProfile(joinedAt: DateTime.now().millisecondsSinceEpoch);
     settings = AppSettings();
     loadError = null;
@@ -165,6 +171,7 @@ class AppController extends ChangeNotifier {
     'novelReaderSettings': novelReaderSettings.toJson(),
     'lnHiddenPlugins': lnHiddenPlugins.toList(),
     'lnChapterDownloads': lnChapterDownloads,
+    'translationMemory': translationMemory.toJsonList(),
   };
 
   /// Throws [StoreCorruptException] on invalid data without mutating state
@@ -262,6 +269,9 @@ class AppController extends ChangeNotifier {
       ..addAll([
         for (final v in (data['lnHiddenPlugins'] as List? ?? const [])) '$v',
       ]);
+    translationMemory = TranslationMemory.fromJsonList(
+      data['translationMemory'] as List? ?? const [],
+    );
     lnChapterDownloads
       ..clear()
       ..addAll({
@@ -470,6 +480,9 @@ class AppController extends ChangeNotifier {
   }
 
   // ---- Settings / repos / pins -------------------------------------------
+
+  /// Persist after the translation memory grew or was corrected.
+  void translationMemoryChanged() => _changed();
 
   void updateSettings(void Function(AppSettings s) fn) {
     fn(settings);

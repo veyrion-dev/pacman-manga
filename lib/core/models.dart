@@ -438,6 +438,12 @@ class AppSettings {
     this.deleteAfterRead = false,
     this.checkUpdateOnLaunch = false,
     this.dynamicCoverColors = true,
+    String translationMode = 'ondemand',
+    double translationFontSize = 14,
+    this.aiApiEnabled = false,
+    this.aiApiEndpoint = 'https://api.openai.com/v1',
+    this.aiApiModel = '',
+    this.aiApiConsented = false,
   }) : libraryColumns = libraryColumns == 0 ? 0 : libraryColumns.clamp(2, 5),
        readerPageFit =
            const {
@@ -454,7 +460,12 @@ class AppSettings {
        perMangaDirection = Map<String, String>.of(
          perMangaDirection ?? const {},
        ),
-       parallelDownloads = parallelDownloads.clamp(1, 4);
+       parallelDownloads = parallelDownloads.clamp(1, 4),
+       translationMode =
+           const {'off', 'ondemand', 'auto'}.contains(translationMode)
+           ? translationMode
+           : 'ondemand',
+       translationFontSize = translationFontSize.clamp(11, 24);
 
   /// auto | ar | en
   String language;
@@ -566,6 +577,21 @@ class AppSettings {
   /// Tint details/continue surfaces from the manga cover colour.
   bool dynamicCoverColors;
 
+  /// Translation (v2.2.0): off | ondemand | auto.
+  String translationMode;
+
+  /// Arabic overlay/paragraph font size (11-24).
+  double translationFontSize;
+
+  /// Optional user-linked AI API (OpenAI-compatible). The key itself
+  /// lives only in secure storage, never here or in backups.
+  bool aiApiEnabled;
+  String aiApiEndpoint;
+  String aiApiModel;
+
+  /// Explicit consent to send hard/new text to the user's API.
+  bool aiApiConsented;
+
   /// Pages actually preloaded: data saver pins it to 1.
   int get effectivePreload => dataSaver ? 1 : readerPreload.clamp(1, 3);
 
@@ -619,6 +645,15 @@ class AppSettings {
     'deleteAfterRead': deleteAfterRead,
     'checkUpdateOnLaunch': checkUpdateOnLaunch,
     'dynamicCoverColors': dynamicCoverColors,
+    'translationMode':
+        const {'off', 'ondemand', 'auto'}.contains(translationMode)
+        ? translationMode
+        : 'ondemand',
+    'translationFontSize': translationFontSize.clamp(11, 24),
+    'aiApiEnabled': aiApiEnabled,
+    'aiApiEndpoint': aiApiEndpoint,
+    'aiApiModel': aiApiModel,
+    'aiApiConsented': aiApiConsented,
   };
 
   factory AppSettings.fromJson(Map<String, dynamic> j) => AppSettings(
@@ -699,6 +734,12 @@ class AppSettings {
     deleteAfterRead: j['deleteAfterRead'] as bool? ?? false,
     checkUpdateOnLaunch: j['checkUpdateOnLaunch'] as bool? ?? false,
     dynamicCoverColors: j['dynamicCoverColors'] as bool? ?? true,
+    translationMode: j['translationMode'] as String? ?? 'ondemand',
+    translationFontSize: (j['translationFontSize'] as num?)?.toDouble() ?? 14,
+    aiApiEnabled: j['aiApiEnabled'] as bool? ?? false,
+    aiApiEndpoint: j['aiApiEndpoint'] as String? ?? 'https://api.openai.com/v1',
+    aiApiModel: j['aiApiModel'] as String? ?? '',
+    aiApiConsented: j['aiApiConsented'] as bool? ?? false,
   );
 }
 

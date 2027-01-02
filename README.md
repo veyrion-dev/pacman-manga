@@ -35,6 +35,13 @@
   تاتشيومي/ميهون** (`.tachibk`): معاينة بالأعداد والمصادر غير
   الموجودة قبل الدمج، وينقل المكتبة والتصنيفات والفصول المقروءة
   والمحفوظة والسجل دون حذف مكتبتك الحالية.
+- **ترجمة إنجليزي لعربي**: تعرّف على نص فقاعات المانجا وترجمة عربية
+  فوقها، وترجمة فقرات وفصول الروايات مع الأصل أو بدونه، بنموذج
+  ML Kit على الجهاز ينزّل مرة واحدة (حوالي 30 ميجا) ثم يعمل دون نت،
+  وربط اختياري لAPI ذكاء اصطناعي بمفتاحك داخل التطبيق للنصوص
+  الصعبة فقط. **ملف ترجمة متراكم** يحفظ الكلمات والعبارات والأسماء
+  والتصحيحات بسياقها لكل عمل وللكل، ويصدّر ويستورد، فتثبت الترجمة
+  وتقل الحاجة للAPI مع الوقت. أوضاع إيقاف/عند الطلب/تلقائي وحجم خط.
 - **ملف شخصي محلي**: صورة وغلاف واسم عرض، مستوى وشارة رتبة، تاريخ
   الانضمام، ووقت القراءة والفصول المقروءة — دون أي حساب.
 - **إحصائيات** برسم دائري لوقت القراءة لكل عمل.
@@ -174,6 +181,15 @@ stay on your device.
   counts and unmatched sources before merging library, categories,
   read/bookmarked chapters and history without wiping your library.
   with export/import and file validation.
+- **English-to-Arabic translation**: manga speech-bubble OCR with
+  Arabic overlay, novel paragraph/chapter translation with original,
+  both or translation views, ML Kit on-device model downloaded once
+  (~30 MB) then fully offline, and an optional user-linked AI API
+  (key in secure storage only) for hard text. A growing
+  **translation-memory file** keeps words, phrases, names and
+  corrections with context per work and globally, exportable and
+  importable, so translation stabilises and API use shrinks over
+  time. Off / on-demand / auto modes and font size.
 - **Local profile**: avatar, cover, display name, level with rank
   badge, joined date, reading time and chapters read — no account.
 - **Statistics** with a donut chart of reading time per title.
