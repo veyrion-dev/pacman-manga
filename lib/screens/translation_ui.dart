@@ -16,6 +16,34 @@ import '../services/translation.dart';
 /// Shared translation UI (v2.2.0): engine factory, manga bubble
 /// overlay, correction dialog and the translation settings body.
 
+/// Ready provider presets: tapping one fills endpoint + model; the
+/// user only pastes their own key (kept in secure storage only).
+class AiProviderPreset {
+  const AiProviderPreset(this.name, this.endpoint, this.model);
+  final String name;
+  final String endpoint;
+  final String model;
+}
+
+const aiProviderPresets = <AiProviderPreset>[
+  AiProviderPreset(
+    'Gemini',
+    'https://generativelanguage.googleapis.com/v1beta/openai',
+    'gemini-2.5-flash',
+  ),
+  AiProviderPreset(
+    'Groq',
+    'https://api.groq.com/openai/v1',
+    'llama-3.3-70b-versatile',
+  ),
+  AiProviderPreset(
+    'OpenRouter',
+    'https://openrouter.ai/api/v1',
+    'openai/gpt-4o-mini',
+  ),
+  AiProviderPreset('OpenAI', 'https://api.openai.com/v1', 'gpt-4o-mini'),
+];
+
 final MlKitTranslator sharedMlKitTranslator = MlKitTranslator();
 final MangaOcr sharedMangaOcr = MangaOcr();
 final AiKeyStore sharedAiKeyStore = AiKeyStore();
@@ -196,6 +224,8 @@ class _TranslationSettingsBodyState extends State<TranslationSettingsBody> {
   bool? _modelsReady;
   bool _downloading = false;
   bool _hasKey = false;
+  bool _testing = false;
+  bool? _testOk;
   final _endpoint = TextEditingController();
   final _model = TextEditingController();
   final _key = TextEditingController();
@@ -359,6 +389,31 @@ class _TranslationSettingsBodyState extends State<TranslationSettingsBody> {
                 if (settings.aiApiEnabled) ...[
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final preset in aiProviderPresets)
+                          ChoiceChip(
+                            label: Text(preset.name),
+                            selected: _endpoint.text.trim() == preset.endpoint,
+                            onSelected: (_) {
+                              setState(() {
+                                _endpoint.text = preset.endpoint;
+                                _model.text = preset.model;
+                                _testOk = null;
+                              });
+                              controller.updateSettings((st) {
+                                st.aiApiEndpoint = preset.endpoint;
+                                st.aiApiModel = preset.model;
+                              });
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                     child: TextField(
                       controller: _endpoint,
                       decoration: const InputDecoration(
@@ -399,24 +454,65 @@ class _TranslationSettingsBodyState extends State<TranslationSettingsBody> {
                       ),
                     ),
                   ),
+                  if (_hasKey)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                      child: Row(
+                        children: [
+                          const PacIcon(PacIconName.check, size: 18),
+                          const SizedBox(width: 6),
+                          Text(
+                            s.t('المفتاح محفوظ ✓', 'Key saved ✓'),
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          if (_testOk != null) ...[
+                            const SizedBox(width: 10),
+                            Text(
+                              _testOk!
+                                  ? s.t('الاتصال يعمل ✓', 'Connection works ✓')
+                                  : s.t('الاتصال فشل ✗', 'Connection failed ✗'),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                    child: Row(
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
                       children: [
                         FilledButton(
                           onPressed: () async {
                             if (_key.text.trim().isEmpty) return;
                             await sharedAiKeyStore.write(_key.text);
                             _key.clear();
+                            if (mounted) setState(() => _testOk = null);
                             await _refresh();
                           },
                           child: Text(s.t('حفظ المفتاح', 'Save key')),
                         ),
-                        const SizedBox(width: 8),
+                        OutlinedButton(
+                          onPressed: _testing
+                              ? null
+                              : () => _testConnection(context, s),
+                          child: _testing
+                              ? const SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : Text(s.t('اختبار الاتصال', 'Test connection')),
+                        ),
                         TextButton(
                           onPressed: _hasKey
                               ? () async {
                                   await sharedAiKeyStore.delete();
+                                  if (mounted) {
+                                    setState(() => _testOk = null);
+                                  }
                                   await _refresh();
                                 }
                               : null,
@@ -483,6 +579,57 @@ class _TranslationSettingsBodyState extends State<TranslationSettingsBody> {
         ],
       ),
     );
+  }
+
+  /// Explicit user-tapped test: sends only "Hello" to the configured
+  /// endpoint/model with the typed-or-saved key. Never logs the key.
+  Future<void> _testConnection(BuildContext context, S s) async {
+    final typed = _key.text.trim();
+    final key = typed.isNotEmpty ? typed : await sharedAiKeyStore.read();
+    if (!context.mounted) return;
+    if (key == null ||
+        key.isEmpty ||
+        _endpoint.text.trim().isEmpty ||
+        _model.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            s.t(
+              'اختر خدمة وحط النموذج والمفتاح أولًا',
+              'Pick a provider and enter model and key first',
+            ),
+          ),
+        ),
+      );
+      return;
+    }
+    setState(() {
+      _testing = true;
+      _testOk = null;
+    });
+    try {
+      final result = await AiApiTranslator(
+        endpoint: _endpoint.text.trim(),
+        model: _model.text.trim(),
+        apiKey: key,
+      ).translate('Hello');
+      if (!mounted) return;
+      setState(() => _testOk = result.trim().isNotEmpty);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(s.t('الاتصال يعمل ✓', 'Connection works ✓'))),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _testOk = false);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('$e')));
+      }
+    } finally {
+      if (mounted) setState(() => _testing = false);
+    }
   }
 
   Future<void> _exportMemory(BuildContext context, S s) async {

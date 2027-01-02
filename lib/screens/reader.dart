@@ -496,42 +496,93 @@ class _ReaderScreenState extends State<ReaderScreen> {
   Widget _withOverlay(int index, Widget child) {
     final bubbles = _bubbles[index];
     final size = _pageSizes[index];
-    if (!_showTranslation || bubbles == null || size == null) return child;
+    // Always keep the same Stack around the page image. Returning the
+    // bare child before translation and a Stack afterwards recreated
+    // the image element (black flash), and StackFit.expand inside the
+    // webtoon ListView's unbounded height could collapse the tall
+    // page to black once bubbles landed. Loose fit lets the image
+    // size the stack in both pager and webtoon; the overlay itself
+    // is fully transparent except for the bubbles.
     return Stack(
-      fit: StackFit.expand,
+      fit: StackFit.loose,
+      clipBehavior: Clip.none,
       children: [
         child,
-        Positioned.fill(
-          child: BubbleOverlay(
-            bubbles: bubbles,
-            imageSize: size,
-            fontSize: _settings.translationFontSize,
-            onTapBubble: (bubble) async {
-              await showCorrectionDialog(
-                context,
-                source: bubble.text,
-                current: bubble.translation,
-                workId: widget.mangaId,
-              );
-              // Refresh this page from memory after a correction.
-              if (!mounted) return;
-              setState(() {
-                _bubbles[index] = [
-                  for (final b in _bubbles[index]!)
-                    b.text == bubble.text
-                        ? b.withTranslation(
-                            _scope.controller.translationMemory.lookup(
-                                  b.text,
-                                  workId: widget.mangaId,
-                                ) ??
-                                b.translation,
-                          )
-                        : b,
-                ];
-              });
-            },
+        if (_showTranslation && bubbles != null && size != null)
+          Positioned.fill(
+            child: BubbleOverlay(
+              bubbles: bubbles,
+              imageSize: size,
+              fontSize: _settings.translationFontSize,
+              onTapBubble: (bubble) async {
+                await showCorrectionDialog(
+                  context,
+                  source: bubble.text,
+                  current: bubble.translation,
+                  workId: widget.mangaId,
+                );
+                // Refresh this page from memory after a correction.
+                if (!mounted) return;
+                setState(() {
+                  _bubbles[index] = [
+                    for (final b in _bubbles[index]!)
+                      b.text == bubble.text
+                          ? b.withTranslation(
+                              _scope.controller.translationMemory.lookup(
+                                    b.text,
+                                    workId: widget.mangaId,
+                                  ) ??
+                                  b.translation,
+                            )
+                          : b,
+                  ];
+                });
+              },
+            ),
           ),
-        ),
+        // Non-blocking: a small pill only; the page stays visible and
+        // scrollable while OCR/translation runs.
+        if (_translating && index == _page)
+          Positioned(
+            top: 12,
+            left: 0,
+            right: 0,
+            child: IgnorePointer(
+              child: Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.72),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        _scope.strings(context).t('يترجم...', 'Translating...'),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }

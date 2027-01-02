@@ -41,7 +41,7 @@
   وربط اختياري لAPI ذكاء اصطناعي بمفتاحك داخل التطبيق للنصوص
   الصعبة فقط. **ملف ترجمة متراكم** يحفظ الكلمات والعبارات والأسماء
   والتصحيحات بسياقها لكل عمل وللكل، ويصدّر ويستورد، فتثبت الترجمة
-  وتقل الحاجة للAPI مع الوقت. أوضاع إيقاف/عند الطلب/تلقائي وحجم خط.
+  وتقل الحاجة للAPI مع الوقت. أوضاع إيقاف/عند الطلب/تلقائي وحجم خط، واختيارات جاهزة Gemini/Groq/OpenRouter/OpenAI مع علامة حفظ المفتاح واختبار اتصال، وطبقة فقاعات شفافة تبقي الصفحة ظاهرة أثناء الترجمة.
 - **ملف شخصي محلي**: صورة وغلاف واسم عرض، مستوى وشارة رتبة، تاريخ
   الانضمام، ووقت القراءة والفصول المقروءة — دون أي حساب.
 - **إحصائيات** برسم دائري لوقت القراءة لكل عمل.
@@ -189,7 +189,7 @@ stay on your device.
   **translation-memory file** keeps words, phrases, names and
   corrections with context per work and globally, exportable and
   importable, so translation stabilises and API use shrinks over
-  time. Off / on-demand / auto modes and font size.
+  time. Off / on-demand / auto modes and font size, ready Gemini/Groq/OpenRouter/OpenAI presets with a saved-key indicator and connection test, and a transparent bubble overlay that keeps the page visible while translating.
 - **Local profile**: avatar, cover, display name, level with rank
   badge, joined date, reading time and chapters read — no account.
 - **Statistics** with a donut chart of reading time per title.
