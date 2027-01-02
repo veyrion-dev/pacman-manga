@@ -10,7 +10,9 @@
   وشارات للفصول غير المقروءة والتنزيلات، وتحديد متعدد.
 - **قارئ** بصفحات من اليمين لليسار أو العكس، تمرير عمودي ووضع ويبتون،
   تكبير، مناطق لمس للتنقل، شريط تقدم، تنقل بين الفصول، ووضع خفي لا
-  يسجل التقدم.
+  يسجل التقدم. تحميل الصفحات بنافذة صارمة: 3 صفحات كحد أقصى
+  بالتوازي (الحالية ثم التالية)، ودائرة تحميل واحدة للصفحة الظاهرة
+  فقط، والصفحات المفكوكة محفوظة للرجوع الفوري دون إعادة تحميل.
 - **330 مصدرًا مدمجًا جاهزًا**: المصادر العربية والإنجليزية التي ثبت
   بالاختبار أنها تعمل تأتي مثبتة داخل التطبيق وتظهر فورًا دون تثبيت
   يدوي أو اتصال، ويمكن إخفاء أي منها أو إزالته واسترجاعه. مستودع
@@ -29,7 +31,10 @@
 - **تحديثات وسجل**: فحص الفصول الجديدة لمكتبتك، وسجل قراءة بمتابعة
   من حيث توقفت، وإحصائيات قراءة.
 - **نسخ احتياطي** JSON للمكتبة والتقدم والإعدادات والمصادر المخفية،
-  مع تصدير واستيراد والتحقق من سلامة الملف.
+  مع تصدير واستيراد والتحقق من سلامة الملف. و**استيراد نسخ
+  تاتشيومي/ميهون** (`.tachibk`): معاينة بالأعداد والمصادر غير
+  الموجودة قبل الدمج، وينقل المكتبة والتصنيفات والفصول المقروءة
+  والمحفوظة والسجل دون حذف مكتبتك الحالية.
 - **ملف شخصي محلي**: صورة وغلاف واسم عرض، مستوى وشارة رتبة، تاريخ
   الانضمام، ووقت القراءة والفصول المقروءة — دون أي حساب.
 - **إحصائيات** برسم دائري لوقت القراءة لكل عمل.
@@ -165,6 +170,9 @@ stay on your device.
 - **Updates and history**: new-chapter checks for your library, reading
   history with continue-where-you-left-off, and reading statistics.
 - **JSON backup** of library, progress, settings, and hidden sources,
+  plus **Tachiyomi/Mihon backup import** (`.tachibk`): a preview with
+  counts and unmatched sources before merging library, categories,
+  read/bookmarked chapters and history without wiping your library.
   with export/import and file validation.
 - **Local profile**: avatar, cover, display name, level with rank
   badge, joined date, reading time and chapters read — no account.

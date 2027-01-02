@@ -34,7 +34,7 @@ void main() {
     ]) {
       expect(pubspec.contains(dep), isFalse, reason: dep);
     }
-    expect(pubspec, contains('version: 2.0.0+18'));
+    expect(pubspec, contains('version: 2.1.0+19'));
     final manifest = File('android/app/src/main/AndroidManifest.xml')
         .readAsStringSync();
     expect(manifest.contains('AudioService'), isFalse);

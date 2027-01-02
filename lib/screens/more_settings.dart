@@ -19,6 +19,7 @@ import '../services/app_update.dart';
 import '../services/downloads.dart';
 import '../services/image_cache.dart';
 import '../services/rust_core.dart';
+import '../services/tachibk_import.dart';
 import 'common.dart';
 import 'reader.dart';
 import 'update_card.dart';
@@ -2028,6 +2029,132 @@ class BackupScreen extends StatelessWidget {
     }
   }
 
+  /// Tachiyomi/Mihon .tachibk import: parse, preview counts and
+  /// unmatched sources, then merge on confirmation (never a wipe).
+  Future<void> _importTachibk(BuildContext context, AppScope scope, S s) async {
+    final result = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['tachibk', 'gz', 'proto'],
+    );
+    if (result.isEmpty || result.first.path == null) return;
+    final TachibkImportPlan plan;
+    try {
+      final bytes = await File(result.first.path!).readAsBytes();
+      plan = planTachibkImport(scope.controller, parseTachibk(bytes));
+    } catch (e) {
+      if (!context.mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(s.t('تعذر قراءة النسخة', 'Could not read the backup')),
+          content: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  s.t(
+                    'الملف ليس نسخة تاتشيومي/ميهون صالحة، ولم يتغير شيء.',
+                    'The file is not a valid Tachiyomi/Mihon backup; nothing was changed.',
+                  ),
+                ),
+                const SizedBox(height: 12),
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(s.t('تفاصيل الخطأ', 'Error details')),
+                  children: [
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: SelectableText('$e'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(s.t('حسنًا', 'OK')),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+    if (!context.mounted) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(
+          s.t('استيراد نسخة تاتشيومي/ميهون', 'Import Tachiyomi/Mihon backup'),
+        ),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                s.t(
+                  'سيتم الدمج مع مكتبتك الحالية دون حذف أي شيء:\n'
+                      '• ${plan.matchedManga} عملًا مطابقًا (${plan.newManga} جديد، ${plan.existingManga} موجود)\n'
+                      '• ${plan.chapterCount} فصلًا (${plan.readChapterCount} مقروء)\n'
+                      '• ${plan.categoryCount} تصنيفًا و${plan.historyCount} عنصر سجل',
+                  'This merges into your current library without deleting anything:\n'
+                      '• ${plan.matchedManga} matched titles (${plan.newManga} new, ${plan.existingManga} existing)\n'
+                      '• ${plan.chapterCount} chapters (${plan.readChapterCount} read)\n'
+                      '• ${plan.categoryCount} categories and ${plan.historyCount} history entries',
+                ),
+                style: const TextStyle(height: 1.6),
+              ),
+              if (plan.unmatched.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(
+                  s.t(
+                    'مصادر غير موجودة عندنا ستُتخطى (${plan.skippedManga} عملًا):',
+                    'Sources we do not have will be skipped (${plan.skippedManga} titles):',
+                  ),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 6),
+                for (final unmatched in plan.unmatched.take(12))
+                  Text('• ${unmatched.name} (${unmatched.mangaCount})'),
+                if (plan.unmatched.length > 12)
+                  Text(
+                    s.t(
+                      'و${plan.unmatched.length - 12} مصدرًا آخر…',
+                      'and ${plan.unmatched.length - 12} more sources…',
+                    ),
+                  ),
+              ],
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(s.cancel),
+          ),
+          FilledButton(
+            onPressed: plan.matchedManga == 0
+                ? null
+                : () => Navigator.pop(dialogContext, true),
+            child: Text(s.t('استيراد ودمج', 'Import and merge')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final imported = applyTachibkImport(scope.controller, plan);
+    showMessage(
+      context,
+      s.t(
+        'تم الاستيراد: ${imported.importedManga} عملًا جديدًا و${imported.updatedManga} محدّثًا و${imported.importedChapters} فصلًا',
+        'Imported: ${imported.importedManga} new titles, ${imported.updatedManga} updated, ${imported.importedChapters} chapters',
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
@@ -2082,6 +2209,25 @@ class BackupScreen extends StatelessWidget {
                   onPressed: () => _import(context, scope, s),
                   icon: const PacIcon(PacIconName.download, size: 19),
                   label: Text(s.importBackup),
+                ),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: () => _importTachibk(context, scope, s),
+                  icon: const PacIcon(PacIconName.layers, size: 19),
+                  label: Text(
+                    s.t(
+                      'استيراد نسخة تاتشيومي/ميهون (.tachibk)',
+                      'Import Tachiyomi/Mihon backup (.tachibk)',
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  s.t(
+                    'ينقل المكتبة والتصنيفات والفصول المقروءة والسجل من تاتشيومي أو ميهون ويدمجها دون حذف. الفصول المنزّلة نفسها لا تنتقل.',
+                    'Brings your library, categories, read chapters and history from Tachiyomi or Mihon and merges them without deleting. Downloaded chapter files themselves do not transfer.',
+                  ),
+                  style: const TextStyle(height: 1.6, fontSize: 13),
                 ),
               ],
             ),

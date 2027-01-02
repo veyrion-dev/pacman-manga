@@ -12,6 +12,7 @@ import '../core/strings.dart';
 import '../core/theme.dart';
 import '../services/downloads.dart';
 import '../services/image_cache.dart';
+import '../services/reader_page_loader.dart';
 import 'common.dart';
 
 /// Icons from lib/core/icons.dart (part A): PacIcon / GlassCircleButton
@@ -81,11 +82,16 @@ class _ReaderScreenState extends State<ReaderScreen> {
   /// Effective mode: per-manga override wins over the global setting.
   ReaderMode? _mode;
 
-  /// Reader page queue, rebuilt when the preload cap changes. Cap is
-  /// `settings.effectivePreload` (1-3, data saver forces 1): never the
-  /// whole chapter at once.
-  PriorityQueue? _queue;
-  int _queueCap = 0;
+  /// Reader page loading window (v2.1.0): at most 3 pages load in
+  /// parallel — current first, then the next pages — and only that
+  /// window is ever scheduled. Far pending pages are cancelled when
+  /// the reader moves; decoded pages stay alive for instant back
+  /// navigation. Cap follows `settings.effectivePreload` (1-3, data
+  /// saver forces 1).
+  final ReaderPageLoader _pageLoader = ReaderPageLoader();
+  final DecodedPageCache _decodedPages = DecodedPageCache();
+  final Map<int, File> _pageFiles = {};
+  final Map<int, Object> _pageErrors = {};
 
   Timer? _keepAwakeTimer;
   String _deviceSyncKey = '';
@@ -211,6 +217,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
     _controller?.removeListener(_syncDeviceSettings);
     _flushPendingDeletes();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    _pageLoader.cancelAllPending();
+    _decodedPages.clear();
     _pageController?.dispose();
     _scrollController?.dispose();
     super.dispose();
@@ -226,35 +234,65 @@ class _ReaderScreenState extends State<ReaderScreen> {
     ChapterSort.numberAsc,
   );
 
-  PriorityQueue _queueFor(int cap) {
-    final clamped = cap.clamp(1, 3);
-    if (_queue == null || _queueCap != clamped) {
-      _queue = PriorityQueue(clamped);
-      _queueCap = clamped;
-    }
-    return _queue!;
-  }
+  String _pageKey(int index) => '$_chapterId#$index';
 
-  /// Warms the next [AppSettings.effectivePreload] pages through the
-  /// capped queue, nearest first. The image cache dedupes in-flight
-  /// requests, so the page widgets share these fetches.
-  void _preloadAhead() {
-    final preload = _settings.effectivePreload.clamp(1, 3);
-    final queue = _queueFor(preload);
-    for (var delta = 1; delta <= preload; delta++) {
-      final index = _page + delta;
-      if (index >= _pages.length) break;
+  /// Schedules only the visible window: current page, then the next
+  /// pages, at most 3 in parallel. Pending pages outside the window
+  /// are cancelled, so a 4th page never starts until a current load
+  /// completes and the window moves. Already-loaded pages render from
+  /// [_pageFiles] + the decoded cache with no reload or spinner.
+  void _scheduleWindow() {
+    if (_pages.isEmpty) return;
+    final cap = _settings.effectivePreload.clamp(1, 3);
+    _pageLoader.maxConcurrent = cap;
+    final window = readerWindowIndices(_page, _pages.length, cap);
+    _pageLoader.cancelPendingExcept({
+      for (final index in window) _pageKey(index),
+    });
+    for (var delta = 0; delta < window.length; delta++) {
+      final index = window[delta];
       final page = _pages[index];
-      if (page.isLocal || page.imageUrl.isEmpty) continue;
+      if (page.isLocal) {
+        _decodedPages.retain(_pageKey(index), FileImage(File(page.filePath)));
+        continue;
+      }
+      if (page.imageUrl.isEmpty) continue;
+      final loaded = _pageFiles[index];
+      if (loaded != null) {
+        _decodedPages.retain(_pageKey(index), FileImage(loaded));
+        continue;
+      }
+      if (_pageErrors.containsKey(index)) continue;
       unawaited(
-        queue
-            .add(
-              () => appImageCache.fileFor(page.imageUrl, headers: page.headers),
-              priority: delta,
-            )
-            .then((_) {}, onError: (_) {}),
+        _pageLoader
+            .schedule(_pageKey(index), delta, () async {
+              final file = await appImageCache.fileFor(
+                page.imageUrl,
+                headers: page.headers,
+              );
+              if (mounted) {
+                setState(() {
+                  _pageFiles[index] = file;
+                  _pageErrors.remove(index);
+                });
+                _decodedPages.retain(_pageKey(index), FileImage(file));
+              }
+              return file;
+            })
+            .then(
+              (_) {},
+              onError: (Object e) {
+                if (e is ReaderPageCancelled) return;
+                if (mounted) setState(() => _pageErrors[index] = e);
+              },
+            ),
       );
     }
+  }
+
+  void _retryPage(int index) {
+    setState(() => _pageErrors.remove(index));
+    _scheduleWindow();
   }
 
   Future<void> _load() async {
@@ -284,10 +322,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
       final startPage = chapter.read
           ? 0
           : chapter.lastPageRead.clamp(0, pages.isEmpty ? 0 : pages.length - 1);
+      _pageLoader.cancelAllPending();
+      _decodedPages.clear();
       setState(() {
         _pages = pages!;
         _page = startPage;
         _loading = false;
+        _pageFiles.clear();
+        _pageErrors.clear();
       });
       _pageController?.dispose();
       _pageController = PageController(initialPage: startPage);
@@ -296,7 +338,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
       if (pages.isNotEmpty) {
         _scope.controller.saveProgress(chapter, startPage, pages.length);
         _maybeMarkDeleteAfterRead(chapter, startPage);
-        _preloadAhead();
+        _scheduleWindow();
       }
     } catch (e) {
       if (!mounted) return;
@@ -346,7 +388,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
       _maybeMarkDeleteAfterRead(chapter, page);
     }
     _armKeepAwake();
-    _preloadAhead();
+    _scheduleWindow();
   }
 
   void _goToPage(int page) {
@@ -567,8 +609,12 @@ class _ReaderScreenState extends State<ReaderScreen> {
       onPageChanged: _onPageChanged,
       itemBuilder: (context, index) => _ZoomablePage(
         page: _pages[index],
-        priority: (index - _page).abs(),
-        queue: _queueFor(settings.effectivePreload),
+        file: _pageFiles[index],
+        error: _pageErrors[index],
+        // One loading circle only: the visible page. Neighbours load
+        // silently in the window or wait unbuilt.
+        showSpinner: index == _page,
+        onRetry: () => _retryPage(index),
         fit: readerPageFitBoxFit(settings.readerPageFit),
         doubleTapZoom: settings.doubleTapZoom,
       ),
@@ -593,12 +639,17 @@ class _ReaderScreenState extends State<ReaderScreen> {
       },
       child: ListView.builder(
         controller: _scrollController,
+        // Build only what is on screen: far pages must not enqueue
+        // loads or show loading circles (Ahmed's screenshot bug).
+        scrollCacheExtent: const ScrollCacheExtent.pixels(0),
         itemCount: _pages.length,
         itemBuilder: (context, index) => _PageImage(
           page: _pages[index],
+          file: _pageFiles[index],
+          error: _pageErrors[index],
+          showSpinner: index == _page,
+          onRetry: () => _retryPage(index),
           fit: fit,
-          priority: (index - _page).abs(),
-          queue: _queueFor(settings.effectivePreload),
         ),
       ),
     );
@@ -1163,84 +1214,76 @@ class _ReaderScreenState extends State<ReaderScreen> {
   }
 }
 
-class _PageImage extends StatefulWidget {
+/// One reader page. Loading is owned by the reader's window loader,
+/// never by this widget: far pages cannot enqueue themselves or show
+/// loading circles. Only the visible page ([showSpinner]) shows the
+/// single loading circle; loaded pages render instantly from the
+/// file + decoded cache, including on back navigation.
+class _PageImage extends StatelessWidget {
   const _PageImage({
     required this.page,
-    required this.queue,
+    this.file,
+    this.error,
+    this.showSpinner = false,
+    this.onRetry,
     this.fit = BoxFit.contain,
-    this.priority = 0,
   });
   final PageItem page;
+  final File? file;
+  final Object? error;
+  final bool showSpinner;
+  final VoidCallback? onRetry;
   final BoxFit fit;
-
-  /// Capped queue (effectivePreload, max 3 parallel): nearer pages
-  /// load first, never the whole chapter at once.
-  final PriorityQueue queue;
-  final int priority;
-  @override
-  State<_PageImage> createState() => _PageImageState();
-}
-
-class _PageImageState extends State<_PageImage> {
-  Future<File>? _future;
-  bool _cancelled = false;
-  @override
-  void initState() {
-    super.initState();
-    final page = widget.page;
-    if (!page.isLocal && page.imageUrl.isNotEmpty) {
-      _future = widget.queue.add(() async {
-        if (_cancelled) throw StateError('page disposed before load');
-        return appImageCache.fileFor(page.imageUrl, headers: page.headers);
-      }, priority: widget.priority);
-    }
-  }
-
-  @override
-  void dispose() {
-    _cancelled = true;
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
-    Widget error() => Container(
-      color: Colors.black,
-      alignment: Alignment.center,
-      padding: const EdgeInsets.all(24),
-      child: const Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          PacIcon(PacIconName.eyeOff, size: 42, color: Colors.white54),
-          SizedBox(height: 10),
-          Text('Page failed to load', style: TextStyle(color: Colors.white70)),
-        ],
+    Widget errorBox() => GestureDetector(
+      onTap: onRetry,
+      child: Container(
+        color: Colors.black,
+        alignment: Alignment.center,
+        padding: const EdgeInsets.all(24),
+        child: const Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            PacIcon(PacIconName.eyeOff, size: 42, color: Colors.white54),
+            SizedBox(height: 10),
+            Text(
+              'Page failed to load — tap to retry',
+              style: TextStyle(color: Colors.white70),
+            ),
+          ],
+        ),
       ),
     );
-    if (widget.page.isLocal) {
+    if (page.isLocal) {
       return Image.file(
-        File(widget.page.filePath),
-        fit: widget.fit,
-        errorBuilder: (_, _, _) => error(),
+        File(page.filePath),
+        fit: fit,
+        gaplessPlayback: true,
+        errorBuilder: (_, _, _) => errorBox(),
       );
     }
-    return FutureBuilder<File>(
-      future: _future,
-      builder: (context, snap) {
-        if (snap.hasError) return error();
-        if (!snap.hasData) {
-          return Container(
-            color: Colors.black,
-            alignment: Alignment.center,
-            child: const CircularProgressIndicator(),
-          );
-        }
-        return Image.file(
-          snap.data!,
-          fit: widget.fit,
-          errorBuilder: (_, _, _) => error(),
-        );
-      },
+    final loaded = file;
+    if (loaded != null) {
+      return Image.file(
+        loaded,
+        fit: fit,
+        gaplessPlayback: true,
+        errorBuilder: (_, _, _) => errorBox(),
+      );
+    }
+    if (error != null) return errorBox();
+    return Container(
+      color: Colors.black,
+      alignment: Alignment.center,
+      // Exactly one spaced loading circle, on the visible page only.
+      child: showSpinner
+          ? const Padding(
+              padding: EdgeInsets.all(48),
+              child: CircularProgressIndicator(),
+            )
+          : const SizedBox.shrink(),
     );
   }
 }
@@ -1251,17 +1294,21 @@ class _PageImageState extends State<_PageImage> {
 class _ZoomablePage extends StatefulWidget {
   const _ZoomablePage({
     required this.page,
-    required this.queue,
+    this.file,
+    this.error,
+    this.showSpinner = false,
+    this.onRetry,
     required this.fit,
     required this.doubleTapZoom,
-    this.priority = 0,
   });
 
   final PageItem page;
-  final PriorityQueue queue;
+  final File? file;
+  final Object? error;
+  final bool showSpinner;
+  final VoidCallback? onRetry;
   final BoxFit fit;
   final double doubleTapZoom;
-  final int priority;
 
   @override
   State<_ZoomablePage> createState() => _ZoomablePageState();
@@ -1282,9 +1329,11 @@ class _ZoomablePageState extends State<_ZoomablePage> {
     final factor = widget.doubleTapZoom.clamp(1.5, 4.0);
     final image = _PageImage(
       page: widget.page,
+      file: widget.file,
+      error: widget.error,
+      showSpinner: widget.showSpinner,
+      onRetry: widget.onRetry,
       fit: widget.fit,
-      priority: widget.priority,
-      queue: widget.queue,
     );
     return GestureDetector(
       onDoubleTapDown: (d) => _doubleTapDetails = d,
