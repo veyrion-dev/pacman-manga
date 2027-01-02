@@ -560,9 +560,9 @@ class _NovelDetailsScreenState extends State<NovelDetailsScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          Text(
-            book.title,
-            textAlign: TextAlign.center,
+          CopyableTitle(
+            title: book.title,
+            copiedMessage: s.t('تم نسخ العنوان', 'Title copied'),
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
           ),
           if (book.author.isNotEmpty)

@@ -29,11 +29,20 @@ abstract final class Motion {
       reduced(context) ? Duration.zero : d;
 }
 
-/// Page transition: fade + slight rise + scale, spring settle.
-/// Applied globally via PageTransitionsTheme in main.dart, so every
-/// MaterialPageRoute in the app animates the same way.
+/// Page transition (v2.2.2): direction-aware slide + fade.
+/// Entering screens slide in from the forward edge — right in LTR,
+/// left in RTL — and popping reverses the same slide, so back
+/// always travels opposite to forward. The outgoing screen drifts
+/// a short parallax the other way. Applied globally via
+/// PageTransitionsTheme in main.dart; reduce-motion returns the
+/// child untouched (no slowdown, no animation).
 class SpringPageTransitionsBuilder extends PageTransitionsBuilder {
   const SpringPageTransitionsBuilder();
+
+  /// Forward-edge sign: +1 enters from the right (LTR), -1 from
+  /// the left (RTL).
+  static double forwardSign(BuildContext context) =>
+      Directionality.of(context) == TextDirection.rtl ? -1 : 1;
 
   @override
   Widget buildTransitions<T>(
@@ -44,19 +53,24 @@ class SpringPageTransitionsBuilder extends PageTransitionsBuilder {
     Widget child,
   ) {
     if (Motion.reduced(context)) return child;
+    final sign = forwardSign(context);
     final curved = CurvedAnimation(parent: animation, curve: Motion.settle);
     final fade = Tween<double>(begin: 0, end: 1).animate(
       CurvedAnimation(parent: animation, curve: const Interval(0, 0.6)),
     );
-    return FadeTransition(
-      opacity: fade,
-      child: SlideTransition(
-        position: Tween<Offset>(
-          begin: const Offset(0, 0.035),
-          end: Offset.zero,
-        ).animate(curved),
-        child: ScaleTransition(
-          scale: Tween<double>(begin: 0.985, end: 1).animate(curved),
+    final parallax =
+        Tween<Offset>(begin: Offset.zero, end: Offset(-0.12 * sign, 0)).animate(
+          CurvedAnimation(parent: secondaryAnimation, curve: Motion.settle),
+        );
+    return SlideTransition(
+      position: parallax,
+      child: FadeTransition(
+        opacity: fade,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: Offset(0.28 * sign, 0),
+            end: Offset.zero,
+          ).animate(curved),
           child: RepaintBoundary(child: child),
         ),
       ),

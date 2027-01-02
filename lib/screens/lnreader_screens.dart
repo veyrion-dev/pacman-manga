@@ -409,9 +409,9 @@ class _LnNovelDetailsScreenState extends State<LnNovelDetailsScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              Text(
-                book.title,
-                textAlign: TextAlign.center,
+              CopyableTitle(
+                title: book.title,
+                copiedMessage: s.t('تم نسخ العنوان', 'Title copied'),
                 style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,

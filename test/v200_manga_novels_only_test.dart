@@ -29,7 +29,7 @@ void main() {
     for (final dep in ['just_audio', 'audio_service', 'video_player']) {
       expect(pubspec.contains(dep), isFalse, reason: dep);
     }
-    expect(pubspec, contains('version: 2.2.1+21'));
+    expect(pubspec, contains('version: 2.2.2+22'));
     final manifest = File('android/app/src/main/AndroidManifest.xml')
         .readAsStringSync();
     expect(manifest.contains('AudioService'), isFalse);

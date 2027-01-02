@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_scope.dart';
@@ -383,6 +384,34 @@ class MangaGrid extends StatelessWidget {
           children: children,
         );
       },
+    );
+  }
+}
+
+/// Work title in details: long-press copies it to the clipboard
+/// with a localized toast (Ahmed v2.2.2).
+class CopyableTitle extends StatelessWidget {
+  const CopyableTitle({
+    super.key,
+    required this.title,
+    required this.copiedMessage,
+    this.style,
+  });
+
+  final String title;
+  final String copiedMessage;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onLongPress: () async {
+        await Clipboard.setData(ClipboardData(text: title));
+        if (!context.mounted) return;
+        showMessage(context, copiedMessage);
+      },
+      child: Text(title, textAlign: TextAlign.center, style: style),
     );
   }
 }

@@ -281,9 +281,12 @@ class _MangaDetailsScreenState extends State<MangaDetailsScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(
-                            manga.title,
-                            textAlign: TextAlign.center,
+                          CopyableTitle(
+                            title: manga.title,
+                            copiedMessage: s.t(
+                              'تم نسخ العنوان',
+                              'Title copied',
+                            ),
                             style: const TextStyle(
                               fontSize: 27,
                               fontWeight: FontWeight.w800,

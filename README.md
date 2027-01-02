@@ -13,6 +13,9 @@
   يسجل التقدم. تحميل الصفحات بنافذة صارمة: 3 صفحات كحد أقصى
   بالتوازي (الحالية ثم التالية)، ودائرة تحميل واحدة للصفحة الظاهرة
   فقط، والصفحات المفكوكة محفوظة للرجوع الفوري دون إعادة تحميل.
+  تمرير الويبتون ناعم بسقف سرعة للرميات السريعة حتى لا تتخطى
+  صفحات كثيرة، وتتبع صفحة مستقر دون تقطيع، وأشرطة الخيارات
+  الزجاجية تنزلق بنابض عند الضغط على منتصف الصفحة.
 - **330 مصدرًا مدمجًا جاهزًا**: المصادر العربية والإنجليزية التي ثبت
   بالاختبار أنها تعمل تأتي مثبتة داخل التطبيق وتظهر فورًا دون تثبيت
   يدوي أو اتصال، ويمكن إخفاء أي منها أو إزالته واسترجاعه. مستودع
@@ -156,6 +159,9 @@ stay on your device.
 - **Reader** with right-to-left or left-to-right paging, vertical and
   webtoon scrolling, zoom, tap zones, a progress slider, chapter
   navigation, and an incognito mode that records no progress.
+  Webtoon scrolling is smooth with a capped fling velocity so fast
+  scrolls do not skip many pages, stable current-page tracking,
+  and glass option bars that spring in/out on a centre tap.
 - **330 bundled sources, ready immediately**: the Arabic/English
   sources verified working by live testing ship installed inside the
   app and appear at once with no manual install or connection; any of

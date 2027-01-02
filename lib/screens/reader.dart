@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import '../core/app_scope.dart';
 import '../core/icons.dart';
+import '../core/motion.dart';
 import '../core/models.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
@@ -48,6 +49,60 @@ ReaderMode readerModeFor(AppSettings settings, String mangaId) {
     (m) => m.name == saved,
     orElse: () => settings.readerMode,
   );
+}
+
+/// Decode width cap for reader pages (Helio G100 frame budget):
+/// decode at display width, never the source's full resolution
+/// (webtoon pages are often 2000px+ wide). Clamped so low-DPI
+/// screens still get a sharp page and high-DPI ones stay bounded.
+int readerDecodeWidth(double viewportWidth, double devicePixelRatio) =>
+    (viewportWidth * devicePixelRatio).round().clamp(720, 1440);
+
+/// Webtoon fling physics (v2.2.2): a hard flick used to carry the
+/// list many pages before friction stopped it, especially upward
+/// where tall pages were still being built. Cap the ballistic
+/// velocity so one flick travels a readable distance, while normal
+/// drags and slow scrolls are untouched.
+class ReaderWebtoonPhysics extends BouncingScrollPhysics {
+  const ReaderWebtoonPhysics({super.parent});
+
+  static const double velocityCap = 3200;
+
+  @override
+  double get maxFlingVelocity => velocityCap;
+
+  @override
+  ReaderWebtoonPhysics applyTo(ScrollPhysics? ancestor) =>
+      ReaderWebtoonPhysics(parent: buildParent(ancestor));
+
+  @override
+  Simulation? createBallisticSimulation(
+    ScrollMetrics position,
+    double velocity,
+  ) {
+    final capped = velocity.clamp(-velocityCap, velocityCap);
+    return super.createBallisticSimulation(position, capped.toDouble());
+  }
+}
+
+/// Stable webtoon page estimate from scroll offset. Page heights
+/// vary, so the raw estimate is only accepted once it moves a full
+/// page away from the committed page (hysteresis), which stops the
+/// current-page state flapping — and rebuilding the whole reader —
+/// on every scroll tick near a boundary.
+int webtoonPageForOffset({
+  required double pixels,
+  required double viewportHeight,
+  required int currentPage,
+  required int pageCount,
+}) {
+  if (pageCount <= 0 || viewportHeight <= 0) return 0;
+  final estimate = (pixels / (viewportHeight * 0.9)).round().clamp(
+    0,
+    pageCount - 1,
+  );
+  if ((estimate - currentPage).abs() < 1) return currentPage;
+  return estimate;
 }
 
 /// Full-screen reader: black page, floating glass chrome, pager
@@ -103,6 +158,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
   bool _translating = false;
 
   Timer? _keepAwakeTimer;
+  Timer? _webtoonPageTimer;
+  int? _pendingWebtoonPage;
   String _deviceSyncKey = '';
 
   /// Finished + downloaded chapters to delete when leaving them
@@ -220,6 +277,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
     _flushReadingTime();
     _readingClock.stop();
     _keepAwakeTimer?.cancel();
+    _webtoonPageTimer?.cancel();
     unawaited(_invokeDevice('setKeepAwake', false));
     unawaited(_invokeDevice('setVolumeKeysEnabled', false));
     readerDeviceChannel.setMethodCallHandler(null);
@@ -262,13 +320,13 @@ class _ReaderScreenState extends State<ReaderScreen> {
       final index = window[delta];
       final page = _pages[index];
       if (page.isLocal) {
-        _decodedPages.retain(_pageKey(index), FileImage(File(page.filePath)));
+        _retainDecoded(index, File(page.filePath));
         continue;
       }
       if (page.imageUrl.isEmpty) continue;
       final loaded = _pageFiles[index];
       if (loaded != null) {
-        _decodedPages.retain(_pageKey(index), FileImage(loaded));
+        _retainDecoded(index, loaded);
         continue;
       }
       if (_pageErrors.containsKey(index)) continue;
@@ -284,7 +342,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                   _pageFiles[index] = file;
                   _pageErrors.remove(index);
                 });
-                _decodedPages.retain(_pageKey(index), FileImage(file));
+                _retainDecoded(index, file);
               }
               return file;
             })
@@ -297,6 +355,19 @@ class _ReaderScreenState extends State<ReaderScreen> {
             ),
       );
     }
+  }
+
+  /// Retains + prefetches the decoded page at display width, so the
+  /// next page is already decoded when it scrolls in and back
+  /// navigation never re-decodes.
+  void _retainDecoded(int index, File file) {
+    final mq = MediaQuery.of(context);
+    final provider = ResizeImage(
+      FileImage(file),
+      width: readerDecodeWidth(mq.size.width, mq.devicePixelRatio),
+    );
+    _decodedPages.retain(_pageKey(index), provider);
+    unawaited(precacheImage(provider, context).then((_) {}, onError: (_) {}));
   }
 
   void _retryPage(int index) {
@@ -692,7 +763,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
         final mode = _effectiveMode;
         final chromeDuration = _settings.reduceMotion
             ? Duration.zero
-            : const Duration(milliseconds: 220);
+            : const Duration(milliseconds: 380);
         return Scaffold(
           backgroundColor: _background(),
           body: Stack(
@@ -762,19 +833,30 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     ],
                   ),
                 ),
+              // Centre tap: glass bars spring in/out — top slides
+              // down, bottom slides up, both fading — instead of a
+              // plain opacity cut. Pixel translation (not
+              // AnimatedSlide, whose offset is relative to the
+              // full-screen child). Reduce-motion collapses this
+              // to an instant toggle via chromeDuration == 0.
               Positioned.fill(
                 child: IgnorePointer(
                   ignoring: !_chromeVisible,
-                  child: AnimatedOpacity(
-                    opacity: _chromeVisible ? 1 : 0,
-                    duration: chromeDuration,
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        _topBar(s, manga, chapter),
-                        if (_pages.isNotEmpty) _bottomBar(s, mode),
-                      ],
-                    ),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      _springChrome(
+                        dy: -140,
+                        duration: chromeDuration,
+                        child: _topBar(s, manga, chapter),
+                      ),
+                      if (_pages.isNotEmpty)
+                        _springChrome(
+                          dy: 140,
+                          duration: chromeDuration,
+                          child: _bottomBar(s, mode),
+                        ),
+                    ],
                   ),
                 ),
               ),
@@ -782,6 +864,28 @@ class _ReaderScreenState extends State<ReaderScreen> {
           ),
         );
       },
+    );
+  }
+
+  /// Spring slide+fade for one chrome bar: [dy] is its hidden
+  /// pixel offset (negative above, positive below).
+  Widget _springChrome({
+    required double dy,
+    required Duration duration,
+    required Widget child,
+  }) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: _chromeVisible ? 1.0 : 0.0),
+      duration: duration,
+      curve: Motion.spring,
+      builder: (context, t, child) => Opacity(
+        opacity: t.clamp(0.0, 1.0),
+        child: Transform.translate(
+          offset: Offset(0, dy * (1 - t)),
+          child: child,
+        ),
+      ),
+      child: Stack(fit: StackFit.expand, children: [child]),
     );
   }
 
@@ -815,6 +919,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
           onRetry: () => _retryPage(index),
           fit: readerPageFitBoxFit(settings.readerPageFit),
           doubleTapZoom: settings.doubleTapZoom,
+          cacheWidth: readerDecodeWidth(
+            MediaQuery.of(context).size.width,
+            MediaQuery.of(context).devicePixelRatio,
+          ),
         ),
       ),
     );
@@ -827,30 +935,67 @@ class _ReaderScreenState extends State<ReaderScreen> {
     final fit = settings.readerPageFit == 'original'
         ? BoxFit.none
         : BoxFit.fitWidth;
+    final viewportHeight = MediaQuery.of(context).size.height;
     return NotificationListener<ScrollNotification>(
       onNotification: (notification) {
-        final height = MediaQuery.of(context).size.height;
-        final approx = (notification.metrics.pixels / (height * 0.9))
-            .round()
-            .clamp(0, _pages.length - 1);
-        if (approx != _page) _onPageChanged(approx);
+        if (_pages.isEmpty) return false;
+        final candidate = webtoonPageForOffset(
+          pixels: notification.metrics.pixels,
+          viewportHeight: viewportHeight,
+          currentPage: _pendingWebtoonPage ?? _page,
+          pageCount: _pages.length,
+        );
+        if (notification is ScrollEndNotification) {
+          _webtoonPageTimer?.cancel();
+          _pendingWebtoonPage = null;
+          if (candidate != _page) _onPageChanged(candidate);
+        } else if (candidate != _page && candidate != _pendingWebtoonPage) {
+          // Debounce: committing a page rebuilds the reader, saves
+          // progress and reschedules loads. Doing that on every
+          // scroll tick was the downward stutter; commit at most
+          // once per settle window instead.
+          _pendingWebtoonPage = candidate;
+          _webtoonPageTimer?.cancel();
+          _webtoonPageTimer = Timer(const Duration(milliseconds: 140), () {
+            final pending = _pendingWebtoonPage;
+            _pendingWebtoonPage = null;
+            if (mounted && pending != null && pending != _page) {
+              _onPageChanged(pending);
+            }
+          });
+        }
         return false;
       },
       child: ListView.builder(
         controller: _scrollController,
-        // Build only what is on screen: far pages must not enqueue
-        // loads or show loading circles (Ahmed's screenshot bug).
-        scrollCacheExtent: const ScrollCacheExtent.pixels(0),
+        physics: const ReaderWebtoonPhysics(),
+        // Keep roughly a screen and a half of pages built on each
+        // side. Zero cache forced build/decode/dispose of every
+        // page as it crossed the edge (stutter down, skipped pages
+        // on a fast scroll back up). Built pages still cannot
+        // enqueue loads — the window loader owns that — so this
+        // does not revive the many-loading-circles bug.
+        scrollCacheExtent: ScrollCacheExtent.viewport(1.0),
+        addAutomaticKeepAlives: false,
+        addRepaintBoundaries: false,
+        addSemanticIndexes: false,
         itemCount: _pages.length,
-        itemBuilder: (context, index) => _withOverlay(
-          index,
-          _PageImage(
-            page: _pages[index],
-            file: _pageFiles[index],
-            error: _pageErrors[index],
-            showSpinner: index == _page,
-            onRetry: () => _retryPage(index),
-            fit: fit,
+        itemBuilder: (context, index) => RepaintBoundary(
+          child: _withOverlay(
+            index,
+            _PageImage(
+              page: _pages[index],
+              file: _pageFiles[index],
+              error: _pageErrors[index],
+              showSpinner: index == _page,
+              onRetry: () => _retryPage(index),
+              fit: fit,
+              placeholderHeight: viewportHeight * 1.35,
+              cacheWidth: readerDecodeWidth(
+                MediaQuery.of(context).size.width,
+                MediaQuery.of(context).devicePixelRatio,
+              ),
+            ),
           ),
         ),
       ),
@@ -894,6 +1039,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
             const SizedBox(width: 10),
             Expanded(
               child: GlassSurface(
+                qualityCap: 'minimal',
                 radius: 999,
                 tint: const Color(0xFF12172B),
                 padding: const EdgeInsets.symmetric(
@@ -971,6 +1117,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             GlassSurface(
+              qualityCap: 'minimal',
               radius: 30,
               tint: const Color(0xFF12172B),
               padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
@@ -1046,6 +1193,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
             const SizedBox(height: 10),
             // Second capsule toolbar: chapters / go-to-page / settings.
             GlassSurface(
+              qualityCap: 'minimal',
               radius: 999,
               tint: const Color(0xFF12172B),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -1437,6 +1585,8 @@ class _PageImage extends StatelessWidget {
     this.showSpinner = false,
     this.onRetry,
     this.fit = BoxFit.contain,
+    this.placeholderHeight,
+    this.cacheWidth,
   });
   final PageItem page;
   final File? file;
@@ -1444,6 +1594,11 @@ class _PageImage extends StatelessWidget {
   final bool showSpinner;
   final VoidCallback? onRetry;
   final BoxFit fit;
+
+  /// Reserved extent while a webtoon page loads, so the list does
+  /// not jump when the tall image lands (extent stability).
+  final double? placeholderHeight;
+  final int? cacheWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -1470,6 +1625,8 @@ class _PageImage extends StatelessWidget {
       return Image.file(
         File(page.filePath),
         fit: fit,
+        cacheWidth: cacheWidth,
+        filterQuality: FilterQuality.low,
         gaplessPlayback: true,
         errorBuilder: (_, _, _) => errorBox(),
       );
@@ -1479,12 +1636,17 @@ class _PageImage extends StatelessWidget {
       return Image.file(
         loaded,
         fit: fit,
+        cacheWidth: cacheWidth,
+        filterQuality: FilterQuality.low,
         gaplessPlayback: true,
         errorBuilder: (_, _, _) => errorBox(),
       );
     }
-    if (error != null) return errorBox();
+    if (error != null) {
+      return SizedBox(height: placeholderHeight, child: errorBox());
+    }
     return Container(
+      height: placeholderHeight,
       color: Colors.black,
       alignment: Alignment.center,
       // Exactly one spaced loading circle, on the visible page only.
@@ -1510,6 +1672,7 @@ class _ZoomablePage extends StatefulWidget {
     this.onRetry,
     required this.fit,
     required this.doubleTapZoom,
+    this.cacheWidth,
   });
 
   final PageItem page;
@@ -1519,6 +1682,7 @@ class _ZoomablePage extends StatefulWidget {
   final VoidCallback? onRetry;
   final BoxFit fit;
   final double doubleTapZoom;
+  final int? cacheWidth;
 
   @override
   State<_ZoomablePage> createState() => _ZoomablePageState();
@@ -1544,6 +1708,7 @@ class _ZoomablePageState extends State<_ZoomablePage> {
       showSpinner: widget.showSpinner,
       onRetry: widget.onRetry,
       fit: widget.fit,
+      cacheWidth: widget.cacheWidth,
     );
     return GestureDetector(
       onDoubleTapDown: (d) => _doubleTapDetails = d,
